@@ -181,7 +181,7 @@ function verifyRelease() {
     }
   }
 
-  // 2. Verify src/data/release.json matches the latest published release (v1.2.0)
+  // 2. Verify src/data/release.json matches the latest published release
   if (!fs.existsSync(singleReleaseDataPath)) {
     errors.push('src/data/release.json does not exist.');
   } else {
@@ -192,11 +192,26 @@ function verifyRelease() {
         if (singleData.version !== latest.version) {
           errors.push(`release.json version (${singleData.version}) does not match latest release in releases.json (${latest.version}).`);
         }
+        if (singleData.releaseTag !== latest.tag) {
+          errors.push(`release.json releaseTag (${singleData.releaseTag}) does not match latest release tag (${latest.tag}).`);
+        }
+        if (singleData.filename !== latest.package?.name) {
+          errors.push(`release.json filename (${singleData.filename}) does not match latest release package name (${latest.package?.name}).`);
+        }
         if (singleData.downloadUrl !== latest.package?.downloadUrl) {
           errors.push('release.json downloadUrl does not match latest release in releases.json.');
         }
         if (latest.checksum?.available && singleData.sha256 !== latest.checksum.sha256) {
           errors.push('release.json sha256 does not match latest release in releases.json.');
+        }
+        if ((singleData.portableFilename || null) !== (latest.portablePackage?.name || null)) {
+          errors.push('release.json portableFilename does not match latest release portablePackage in releases.json.');
+        }
+        if ((singleData.portableDownloadUrl || null) !== (latest.portablePackage?.downloadUrl || null)) {
+          errors.push('release.json portableDownloadUrl does not match latest release portablePackage in releases.json.');
+        }
+        if (latest.portableChecksum?.available && singleData.portableSha256 !== latest.portableChecksum.sha256) {
+          errors.push('release.json portableSha256 does not match latest release portableChecksum in releases.json.');
         }
       }
     } catch (e) {

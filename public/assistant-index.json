@@ -1,0 +1,4321 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T20:20:58.213Z",
+  "latestVersion": "1.6.0",
+  "latestTag": "v1.6.0",
+  "latestReleaseDate": "December 21, 2026",
+  "versions": [
+    {
+      "version": "1.6.0",
+      "tag": "v1.6.0",
+      "releaseDate": "December 21, 2026",
+      "isLatest": true,
+      "summary": "Interactive Presenter Workspace featuring a dedicated PowerPoint Slide Control view, visual Source Rack with categorized Add Source dialog, Region Zoom overlay, and synchronized drawing annotations.",
+      "highlights": [
+        "Added a dedicated PowerPoint Slide Control workspace with independent preview and live output states.",
+        "Redesigned Sources into a visual Source Rack grid with adjustable 2-6 column density and a categorized Add Source dialog.",
+        "Added Region Zoom with a floating toolbar, interactive selection, and persistent application-scoped overlay.",
+        "Synchronized live drawing annotations and proportional stroke thickness with zoomed Presentation Output.",
+        "Improved window thumbnail capture using non-intrusive GDI captures and expanded zoom diagnostics."
+      ],
+      "releaseNotesUrl": "/releases/v1.6.0/",
+      "hasInstaller": true,
+      "hasPortable": true,
+      "installerSize": "42.5 MB",
+      "portableSize": "64.3 MB"
+    },
+    {
+      "version": "1.5.5",
+      "tag": "v1.5.5",
+      "releaseDate": "December 17, 2026",
+      "isLatest": false,
+      "summary": "Modular Presenter Workspace with the redesigned SwitchDeck dock, capture-excluded live desktop annotation overlay, compact floating Music Player, session crash diagnostics, and GPU pipeline stability fixes.",
+      "highlights": [
+        "Redesigned SwitchDeck (1080 DIPs) with collapsible groups, top-edge hover reveal, and non-stealing focus stability.",
+        "Added a capture-excluded live desktop annotation overlay with Pointer and Draw input modes.",
+        "Added a compact floating Music Player (360 x 420 DIPs) with persistent background playback and in-window playlists.",
+        "Fixed GPU presentation pipeline teardown, swapchain release sequencing, and UI dispatch deadlocks.",
+        "Lowered minimum window size to 1000 x 620 DIPs with responsive navigation and added session crash diagnostics."
+      ],
+      "releaseNotesUrl": "/releases/v1.5.5/",
+      "hasInstaller": true,
+      "hasPortable": true,
+      "installerSize": "42.4 MB",
+      "portableSize": "64.2 MB"
+    },
+    {
+      "version": "1.5.0",
+      "tag": "v1.5.0",
+      "releaseDate": "October 20, 2026",
+      "isLatest": false,
+      "summary": "Automatic rendering optimization for different hardware configurations, zero-copy frame pipeline, self-healing graphics recovery, and live performance monitoring in Settings.",
+      "highlights": [
+        "Added automatic rendering optimization for different hardware configurations.",
+        "Improved presentation performance and responsiveness when switching between sources.",
+        "Added automatic graphics recovery during supported device interruptions.",
+        "Introduced live performance monitoring in Settings.",
+        "Improved source selection and floating dock stability."
+      ],
+      "releaseNotesUrl": "/releases/v1.5.0/",
+      "hasInstaller": true,
+      "hasPortable": true,
+      "installerSize": "44.5 MB",
+      "portableSize": "64.0 MB"
+    },
+    {
+      "version": "1.4.0",
+      "tag": "v1.4.0",
+      "releaseDate": "October 20, 2026",
+      "isLatest": false,
+      "summary": "Background music playback with custom playlists, SwitchDeck audio controls, responsive queued-only source filtering, and dedicated incident diagnostics in Settings.",
+      "highlights": [
+        "Added background music playback with custom playlists.",
+        "Added music and track controls to the Floating Dock.",
+        "Improved source filtering and queue management.",
+        "Added dedicated diagnostics management in Settings.",
+        "Improved audio playback stability."
+      ],
+      "releaseNotesUrl": "/releases/v1.4.0/",
+      "hasInstaller": false,
+      "hasPortable": true,
+      "installerSize": null,
+      "portableSize": "61.9 MB"
+    },
+    {
+      "version": "1.3.0",
+      "tag": "v1.3.0",
+      "releaseDate": "October 20, 2026",
+      "isLatest": false,
+      "summary": "PowerPoint slide decks and live slideshow support, USB webcam and camera sources, smart external display automation, and privacy-first local diagnostics.",
+      "highlights": [
+        "Added PowerPoint presentations and live slideshow support.",
+        "Added webcam and camera sources.",
+        "Added automatic external monitor/projector handling.",
+        "Introduced local diagnostics and error reporting.",
+        "Improved presentation and dock stability."
+      ],
+      "releaseNotesUrl": "/releases/v1.3.0/",
+      "hasInstaller": false,
+      "hasPortable": true,
+      "installerSize": null,
+      "portableSize": "64.0 MB"
+    },
+    {
+      "version": "1.2.1",
+      "tag": "v1.2.1",
+      "releaseDate": "October 10, 2026",
+      "isLatest": false,
+      "summary": "Improved media source activation across switching modes, enhanced Floating Presenter Dock with direct source removal, fixed mixed-source queue navigation, and updated application branding.",
+      "highlights": [
+        "Improved image and video source activation across different presentation switching modes.",
+        "Enhanced Floating Presenter Dock with direct source removal and smoother window switching.",
+        "Fixed Next/Previous navigation across applications, monitors, images, and videos.",
+        "Updated Windows application branding and improved presentation button feedback."
+      ],
+      "releaseNotesUrl": "/releases/v1.2.1/",
+      "hasInstaller": false,
+      "hasPortable": true,
+      "installerSize": null,
+      "portableSize": "63.8 MB"
+    },
+    {
+      "version": "1.2.0",
+      "tag": "v1.2.0",
+      "releaseDate": "October 10, 2026",
+      "isLatest": false,
+      "summary": "Fullscreen presentation output from the Presenter Dock, refined video playback and audio controls, improved dock dragging, and playback timeline stability fixes.",
+      "highlights": [
+        "Added fullscreen presentation output controlled from the Presenter Dock.",
+        "Improved video playback controls, seeking, and audio management.",
+        "Refined Floating Presenter Dock interactions and window dragging.",
+        "Fixed playback timeline stability issues."
+      ],
+      "releaseNotesUrl": "/releases/v1.2.0/",
+      "hasInstaller": false,
+      "hasPortable": true,
+      "installerSize": null,
+      "portableSize": "63.7 MB"
+    },
+    {
+      "version": "1.1.0",
+      "tag": "v1.1.0",
+      "releaseDate": "October 10, 2026",
+      "isLatest": false,
+      "summary": "Direct local image and video presentation sources, unified switching, native video playback inside presentation output, and local audio playback with media controls.",
+      "highlights": [
+        "Added image and video files as presentation sources.",
+        "Unified switching between apps, monitors, and media.",
+        "Added video playback directly inside the presentation output.",
+        "Introduced local audio playback and media controls."
+      ],
+      "releaseNotesUrl": "/releases/v1.1.0/",
+      "hasInstaller": false,
+      "hasPortable": true,
+      "installerSize": null,
+      "portableSize": "61.6 MB"
+    },
+    {
+      "version": "1.0.0",
+      "tag": "v1.0.0",
+      "releaseDate": "October 9, 2026",
+      "isLatest": false,
+      "summary": "Initial Windows release with hardware-accelerated window and monitor capture, dedicated presentation output window, floating presenter dock, and global keyboard shortcuts.",
+      "highlights": [
+        "Initial Windows release of SwitchCast.",
+        "Added application window and monitor capture.",
+        "Introduced one stable presentation output window.",
+        "Added source switching, floating presenter controls, and keyboard shortcuts."
+      ],
+      "releaseNotesUrl": "/releases/v1.0.0/",
+      "hasInstaller": false,
+      "hasPortable": true,
+      "installerSize": null,
+      "portableSize": "61.5 MB"
+    }
+  ],
+  "docs": [
+    {
+      "slug": "getting-started",
+      "title": "Introduction, Download & Installation",
+      "navLabel": "Getting Started",
+      "path": "/docs/getting-started/",
+      "category": "Getting Started",
+      "description": "Learn what SwitchCast does, choose the Windows Installer or Portable ZIP, install safely, and prepare your display for your first session.",
+      "difficulty": "Beginner",
+      "readTime": "4 min read",
+      "headings": [
+        {
+          "id": "what-is-switchcast",
+          "text": "What Is SwitchCast?"
+        },
+        {
+          "id": "one-output",
+          "text": "How One Presentation Output Works"
+        },
+        {
+          "id": "system-requirements",
+          "text": "Supported Windows Environments"
+        },
+        {
+          "id": "installer-vs-portable",
+          "text": "Installer vs Portable ZIP"
+        },
+        {
+          "id": "download-and-install",
+          "text": "Download & Install Step by Step"
+        },
+        {
+          "id": "initial-interface",
+          "text": "Understanding the Main Window"
+        },
+        {
+          "id": "display-preparation",
+          "text": "Basic Display Preparation"
+        }
+      ]
+    },
+    {
+      "slug": "first-presentation",
+      "title": "Your First Presentation",
+      "navLabel": "Your First Presentation",
+      "path": "/docs/first-presentation/",
+      "category": "Getting Started",
+      "description": "Follow a beginner-friendly 8-step walkthrough to add sources, open Presentation Output, switch smoothly, and run classroom, meeting, or projector sessions.",
+      "difficulty": "Beginner",
+      "readTime": "5 min read",
+      "headings": [
+        {
+          "id": "before-you-begin",
+          "text": "Before You Begin"
+        },
+        {
+          "id": "step-by-step",
+          "text": "8-Step First Presentation Walkthrough"
+        },
+        {
+          "id": "real-world-examples",
+          "text": "Real-World Presentation Examples"
+        },
+        {
+          "id": "classroom-example",
+          "text": "Classroom Teaching"
+        },
+        {
+          "id": "meeting-example",
+          "text": "Online Meetings"
+        },
+        {
+          "id": "projector-example",
+          "text": "Physical Events with a Projector"
+        }
+      ]
+    },
+    {
+      "slug": "sources-and-output",
+      "title": "Managing Sources & Presentation Output",
+      "navLabel": "Sources & Output",
+      "path": "/docs/sources-and-output/",
+      "category": "Core Workflows",
+      "description": "Use the visual Source Rack, Add Source dialog, and Presentation Output window for Zoom, Google Meet, Microsoft Teams, and external projectors.",
+      "difficulty": "Beginner",
+      "readTime": "6 min read",
+      "headings": [
+        {
+          "id": "what-is-a-source",
+          "text": "What Is a Source?"
+        },
+        {
+          "id": "source-rack",
+          "text": "Using the Source Rack"
+        },
+        {
+          "id": "adding-sources",
+          "text": "Adding Sources by Type"
+        },
+        {
+          "id": "managing-queue",
+          "text": "Renaming, Inspecting & Removing Sources"
+        },
+        {
+          "id": "presentation-output",
+          "text": "How Presentation Output Works"
+        },
+        {
+          "id": "meeting-apps",
+          "text": "Sharing in Zoom, Meet & Teams"
+        },
+        {
+          "id": "external-displays",
+          "text": "Using Projectors & External Displays"
+        },
+        {
+          "id": "fullscreen",
+          "text": "Fullscreen Output & Standby"
+        }
+      ]
+    },
+    {
+      "slug": "powerpoint",
+      "title": "PowerPoint Slide Control",
+      "navLabel": "PowerPoint Slide Control",
+      "path": "/docs/powerpoint/",
+      "category": "Core Workflows",
+      "description": "Import .pptx decks, use the Slide Control filmstrip, separate Preview from Live slides, and navigate static or live animated PowerPoint presentations.",
+      "difficulty": "Beginner",
+      "readTime": "4 min read",
+      "headings": [
+        {
+          "id": "requirements",
+          "text": "Requirements & Slide Modes"
+        },
+        {
+          "id": "importing-decks",
+          "text": "Importing a PowerPoint Deck"
+        },
+        {
+          "id": "slide-control-workspace",
+          "text": "Inside Slide Control"
+        },
+        {
+          "id": "preview-vs-live",
+          "text": "Preview vs Live Slides"
+        },
+        {
+          "id": "taking-and-advancing",
+          "text": "Taking & Advancing Slides"
+        },
+        {
+          "id": "multiple-decks",
+          "text": "Switching Between Multiple Decks"
+        }
+      ]
+    },
+    {
+      "slug": "switching-modes",
+      "title": "Switching Modes",
+      "navLabel": "Switching Modes",
+      "path": "/docs/switching-modes/",
+      "category": "Core Workflows",
+      "description": "Compare Live Only (L), Active + Live (A+L), and Active Only (A) switching modes and learn how each behaves for windows, displays, media, and slides.",
+      "difficulty": "Intermediate",
+      "readTime": "4 min read",
+      "headings": [
+        {
+          "id": "mode-overview",
+          "text": "The Three Switching Modes"
+        },
+        {
+          "id": "live-only",
+          "text": "Live Only (L)"
+        },
+        {
+          "id": "active-and-live",
+          "text": "Active + Live (A+L)"
+        },
+        {
+          "id": "active-only",
+          "text": "Active Only (A)"
+        },
+        {
+          "id": "behavior-by-source",
+          "text": "Behavior by Source Type"
+        },
+        {
+          "id": "where-to-change",
+          "text": "Where to Change Switching Mode"
+        }
+      ]
+    },
+    {
+      "slug": "presenter-controls",
+      "title": "SwitchDeck Presenter Controls",
+      "navLabel": "SwitchDeck Controls",
+      "path": "/docs/presenter-controls/",
+      "category": "Presenter Tools",
+      "description": "Master the floating SwitchDeck toolbar: source switching, collapsible control groups, Freeze vs Blackout, contextual slide/video controls, and auto-hide.",
+      "difficulty": "Beginner",
+      "readTime": "5 min read",
+      "headings": [
+        {
+          "id": "opening-switchdeck",
+          "text": "Opening & Positioning SwitchDeck"
+        },
+        {
+          "id": "control-reference",
+          "text": "Labeled Control Reference"
+        },
+        {
+          "id": "freeze-vs-blackout",
+          "text": "Pause/Freeze vs Blackout"
+        },
+        {
+          "id": "contextual-controls",
+          "text": "PowerPoint & Video Dock Controls"
+        },
+        {
+          "id": "auto-hide",
+          "text": "Auto-Hide & Top-Edge Reveal Handle"
+        },
+        {
+          "id": "closing-safely",
+          "text": "Stopping & Closing SwitchDeck"
+        }
+      ]
+    },
+    {
+      "slug": "annotations",
+      "title": "Live Drawing & Annotations",
+      "navLabel": "Drawing & Annotations",
+      "path": "/docs/annotations/",
+      "category": "Presenter Tools",
+      "description": "Draw directly on screen with Pencil, Ballpen, Highlighter, and Eraser tools, pick colors and stroke widths, clear strokes, and understand capture visibility.",
+      "difficulty": "Intermediate",
+      "readTime": "4 min read",
+      "headings": [
+        {
+          "id": "opening-drawing-tools",
+          "text": "Opening Drawing Tools"
+        },
+        {
+          "id": "tools-and-styles",
+          "text": "Tools, Colors & Stroke Widths"
+        },
+        {
+          "id": "drawing-workflow",
+          "text": "Drawing & Exiting Draw Mode"
+        },
+        {
+          "id": "undo-clear-persistence",
+          "text": "Undo, Redo, Clear All & Persistence"
+        },
+        {
+          "id": "source-zoom-behavior",
+          "text": "Behavior Across Sources & Region Zoom"
+        },
+        {
+          "id": "capture-visibility",
+          "text": "Screen Capture Visibility Caveats"
+        }
+      ]
+    },
+    {
+      "slug": "region-zoom",
+      "title": "Region Zoom",
+      "navLabel": "Region Zoom",
+      "path": "/docs/region-zoom/",
+      "category": "Presenter Tools",
+      "description": "Magnify part of an application or screen during software demos using the Region Zoom toolbar, adjustable handles, lock mode, and click-through overlay.",
+      "difficulty": "Intermediate",
+      "readTime": "4 min read",
+      "headings": [
+        {
+          "id": "what-is-region-zoom",
+          "text": "What Region Zoom Does"
+        },
+        {
+          "id": "toolbar-reference",
+          "text": "Region Zoom Toolbar Controls"
+        },
+        {
+          "id": "how-to-zoom",
+          "text": "Selecting & Applying a Zoom Region"
+        },
+        {
+          "id": "passive-tracking",
+          "text": "Lock, Click-Through & App Tracking"
+        },
+        {
+          "id": "zoom-with-annotations",
+          "text": "Using Region Zoom with Drawings"
+        },
+        {
+          "id": "fallback-selector",
+          "text": "Fallback Selector Window"
+        }
+      ]
+    },
+    {
+      "slug": "media-and-audio",
+      "title": "Music & Media Playback",
+      "navLabel": "Music & Media",
+      "path": "/docs/media-and-audio/",
+      "category": "Presenter Tools",
+      "description": "Import audio tracks, manage playlists, use the compact floating Music Player, control video playback, and share system audio in meeting apps.",
+      "difficulty": "Beginner",
+      "readTime": "4 min read",
+      "headings": [
+        {
+          "id": "supported-formats",
+          "text": "Supported Audio & Video Formats"
+        },
+        {
+          "id": "managing-playlists",
+          "text": "Creating & Managing Playlists"
+        },
+        {
+          "id": "floating-music-player",
+          "text": "Using the Floating Music Player"
+        },
+        {
+          "id": "video-playback",
+          "text": "Controlling Presentation Videos"
+        },
+        {
+          "id": "music-vs-video-audio",
+          "text": "Background Music vs Video Audio"
+        },
+        {
+          "id": "audio-routing-limits",
+          "text": "Sharing Audio in Online Meetings"
+        }
+      ]
+    },
+    {
+      "slug": "shortcuts",
+      "title": "Keyboard Shortcuts",
+      "navLabel": "Keyboard Shortcuts",
+      "path": "/docs/shortcuts/",
+      "category": "Reference & Help",
+      "description": "Complete verified reference of all 11 default global SwitchCast shortcuts, context-specific keys, Settings lookup, and conflict behavior.",
+      "difficulty": "Reference",
+      "readTime": "2 min read",
+      "headings": [
+        {
+          "id": "global-shortcuts",
+          "text": "Default Global Shortcuts"
+        },
+        {
+          "id": "context-shortcuts",
+          "text": "Context-Specific Keys"
+        },
+        {
+          "id": "enabling-and-conflicts",
+          "text": "Viewing, Disabling & Conflicts"
+        }
+      ]
+    },
+    {
+      "slug": "settings",
+      "title": "Settings & Customization",
+      "navLabel": "Settings",
+      "path": "/docs/settings/",
+      "category": "Reference & Help",
+      "description": "Reference for every verified option in SwitchCast Settings: General, Appearance, Window, Presenter, Shortcuts, Diagnostics & Logs, and Performance.",
+      "difficulty": "Reference",
+      "readTime": "4 min read",
+      "headings": [
+        {
+          "id": "general-appearance",
+          "text": "General & Appearance"
+        },
+        {
+          "id": "window-preferences",
+          "text": "Window Preferences"
+        },
+        {
+          "id": "presenter-settings",
+          "text": "Presenter Controls & Display Detection"
+        },
+        {
+          "id": "shortcuts-diagnostics",
+          "text": "Shortcuts, Diagnostics & Logs"
+        },
+        {
+          "id": "performance-rendering",
+          "text": "Performance & Adaptive Rendering"
+        },
+        {
+          "id": "local-data-paths",
+          "text": "Local Data & Log Storage Paths"
+        }
+      ]
+    },
+    {
+      "slug": "troubleshooting",
+      "title": "Troubleshooting",
+      "navLabel": "Troubleshooting",
+      "path": "/docs/troubleshooting/",
+      "category": "Reference & Help",
+      "description": "Actionable solutions for black screens, missing windows, PowerPoint issues, projector layout, meeting audio, video playback, hotkeys, and performance.",
+      "difficulty": "Reference",
+      "readTime": "6 min read",
+      "headings": [
+        {
+          "id": "window-not-appearing",
+          "text": "Application Window Not Appearing"
+        },
+        {
+          "id": "black-or-blank",
+          "text": "Source Showing Black or Blank Output"
+        },
+        {
+          "id": "powerpoint-issues",
+          "text": "PowerPoint Not Displaying Correctly"
+        },
+        {
+          "id": "projector-issues",
+          "text": "Projector Showing Wrong Output"
+        },
+        {
+          "id": "audio-issues",
+          "text": "Audience Cannot Hear Audio"
+        },
+        {
+          "id": "video-issues",
+          "text": "Video Playback Problems"
+        },
+        {
+          "id": "controls-not-appearing",
+          "text": "Presenter Controls Not Appearing"
+        },
+        {
+          "id": "shortcuts-issues",
+          "text": "Keyboard Shortcuts Not Responding"
+        },
+        {
+          "id": "performance-issues",
+          "text": "Performance or Lag Issues"
+        },
+        {
+          "id": "download-issues",
+          "text": "Problems Finding Downloaded Files"
+        }
+      ]
+    },
+    {
+      "slug": "faq",
+      "title": "Frequently Asked Questions",
+      "navLabel": "FAQ",
+      "path": "/docs/faq/",
+      "category": "Reference & Help",
+      "description": "Straightforward answers about pricing, offline privacy, projectors, Zoom/Google Meet/Teams, multiple PowerPoint decks, updates, and Installer vs Portable.",
+      "difficulty": "Reference",
+      "readTime": "3 min read",
+      "headings": [
+        {
+          "id": "general-faq",
+          "text": "General & Privacy"
+        },
+        {
+          "id": "presenting-faq",
+          "text": "Presenting & Compatibility"
+        },
+        {
+          "id": "downloads-faq",
+          "text": "Downloads & Updates"
+        }
+      ]
+    },
+    {
+      "slug": "glossary",
+      "title": "Glossary",
+      "navLabel": "Glossary",
+      "path": "/docs/glossary/",
+      "category": "Reference & Help",
+      "description": "Plain-language definitions of SwitchCast terms including Source, Presentation Output, Preview, Live, SwitchDeck, Freeze, Blackout, and Region Zoom.",
+      "difficulty": "Reference",
+      "readTime": "3 min read",
+      "headings": [
+        {
+          "id": "core-terms",
+          "text": "Core Concepts"
+        },
+        {
+          "id": "presenter-tool-terms",
+          "text": "Controls & Presenter Tools"
+        },
+        {
+          "id": "technical-terms",
+          "text": "Technical Terms (Plain Language)"
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "id": "core-capture",
+      "name": "Window & Monitor Capture + Presentation Output",
+      "introducedIn": "1.0.0",
+      "modifiedIn": [
+        "1.2.1",
+        "1.5.0"
+      ],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/sources-and-output/",
+      "releaseNotesTag": "v1.0.0",
+      "notes": "Core single-window Presentation Output, Pause/Freeze, and Blackout shipped in v1.0.0. Media activation was refined in v1.2.1 and the zero-copy GPU pipeline shipped in v1.5.0."
+    },
+    {
+      "id": "presenter-dock-legacy",
+      "name": "Floating Presenter Dock",
+      "introducedIn": "1.0.0",
+      "modifiedIn": [
+        "1.2.0",
+        "1.2.1",
+        "1.4.0",
+        "1.5.5"
+      ],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/presenter-controls/",
+      "releaseNotesTag": "v1.0.0",
+      "notes": "Original compact dock launched in v1.0.0 and was redesigned into the modular SwitchDeck workspace in v1.5.5."
+    },
+    {
+      "id": "global-shortcuts",
+      "name": "Global Keyboard Shortcuts",
+      "introducedIn": "1.0.0",
+      "modifiedIn": [
+        "1.5.5",
+        "1.6.0"
+      ],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/shortcuts/",
+      "releaseNotesTag": "v1.0.0",
+      "notes": "Earlier release notes (v1.0.0–v1.2.0) referenced direct source hotkeys 1–5; verified v1.6.0 code defaults register Sources 1–3 plus Ctrl+Shift+A."
+    },
+    {
+      "id": "image-video-sources",
+      "name": "Image & Video Sources",
+      "introducedIn": "1.1.0",
+      "modifiedIn": [
+        "1.2.0",
+        "1.2.1"
+      ],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/sources-and-output/",
+      "releaseNotesTag": "v1.1.0",
+      "notes": "Direct local image and video playback inside Presentation Output arrived in v1.1.0, with seek/audio refinements in v1.2.0."
+    },
+    {
+      "id": "fullscreen-output",
+      "name": "Dock-Controlled Fullscreen Output",
+      "introducedIn": "1.2.0",
+      "modifiedIn": [
+        "1.3.0"
+      ],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/sources-and-output/#fullscreen",
+      "releaseNotesTag": "v1.2.0",
+      "notes": "Borderless fullscreen toggling from the Presenter Dock arrived in v1.2.0; automatic fullscreen on external displays arrived in v1.3.0."
+    },
+    {
+      "id": "powerpoint-sources",
+      "name": "PowerPoint Slide Decks & Live Slideshow",
+      "introducedIn": "1.3.0",
+      "modifiedIn": [
+        "1.6.0"
+      ],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/powerpoint/",
+      "releaseNotesTag": "v1.3.0",
+      "notes": "Static .pptx decks and windowed live slideshow support arrived in v1.3.0. Dedicated Slide Control preview/live workspace was added in v1.6.0."
+    },
+    {
+      "id": "camera-sources",
+      "name": "Webcam & Camera Sources",
+      "introducedIn": "1.3.0",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/sources-and-output/#adding-sources",
+      "releaseNotesTag": "v1.3.0",
+      "notes": "Integrated webcam, USB capture card, and virtual camera sources were introduced in v1.3.0."
+    },
+    {
+      "id": "external-display-automation",
+      "name": "Smart External Display Automation",
+      "introducedIn": "1.3.0",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/sources-and-output/#external-displays",
+      "releaseNotesTag": "v1.3.0",
+      "notes": "Automatic external monitor/projector detection and optional auto-fullscreen were introduced in v1.3.0."
+    },
+    {
+      "id": "local-diagnostics",
+      "name": "Offline Diagnostics & Incident Logs",
+      "introducedIn": "1.3.0",
+      "modifiedIn": [
+        "1.4.0",
+        "1.5.5"
+      ],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/settings/#shortcuts-diagnostics",
+      "releaseNotesTag": "v1.3.0",
+      "notes": "Added in v1.3.0, relocated to Settings in v1.4.0, and expanded with session crash diagnostics in v1.5.5."
+    },
+    {
+      "id": "background-music",
+      "name": "Background Music & Playlists",
+      "introducedIn": "1.4.0",
+      "modifiedIn": [
+        "1.5.5"
+      ],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/media-and-audio/",
+      "releaseNotesTag": "v1.4.0",
+      "notes": "Independent background music engine and custom playlists arrived in v1.4.0; compact floating Music Player arrived in v1.5.5."
+    },
+    {
+      "id": "windows-installer",
+      "name": "Official Windows Setup Installer (.exe)",
+      "introducedIn": "1.5.0",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/getting-started/#installer-vs-portable",
+      "releaseNotesTag": "v1.5.0",
+      "notes": "Releases v1.0.0–v1.4.0 shipped only as portable ZIP archives. The Setup Installer (.exe) began in v1.5.0."
+    },
+    {
+      "id": "adaptive-rendering",
+      "name": "Adaptive Rendering & Live Performance Monitor",
+      "introducedIn": "1.5.0",
+      "modifiedIn": [
+        "1.5.5"
+      ],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/settings/#performance-rendering",
+      "releaseNotesTag": "v1.5.0",
+      "notes": "Auto / Prefer Hardware / Compatibility Mode (WARP) and Settings performance telemetry arrived in v1.5.0."
+    },
+    {
+      "id": "switchdeck-redesign",
+      "name": "Modular SwitchDeck Workspace (Collapsible Groups & Auto-Hide)",
+      "introducedIn": "1.5.5",
+      "modifiedIn": [
+        "1.6.0"
+      ],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/presenter-controls/",
+      "releaseNotesTag": "v1.5.5",
+      "notes": "Collapsible Presentation/Tools/Navigation groups and the top-edge hover reveal handle were introduced in v1.5.5. Region Zoom integration was added in v1.6.0."
+    },
+    {
+      "id": "live-annotations",
+      "name": "Live Desktop Annotation Overlay (Drawing Tools)",
+      "introducedIn": "1.5.5",
+      "modifiedIn": [
+        "1.6.0"
+      ],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/annotations/",
+      "releaseNotesTag": "v1.5.5",
+      "notes": "Capture-excluded drawing overlay with Pointer/Draw tools arrived in v1.5.5; synchronized scaling with Region Zoom arrived in v1.6.0."
+    },
+    {
+      "id": "floating-music-player",
+      "name": "Compact Floating Music Player",
+      "introducedIn": "1.5.5",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/media-and-audio/#floating-music-player",
+      "releaseNotesTag": "v1.5.5",
+      "notes": "Fixed 360 × 420 DIP always-on-top Music Player window with in-window playlist view was introduced in v1.5.5."
+    },
+    {
+      "id": "source-rack",
+      "name": "Visual Source Rack & Categorized Add Source Dialog",
+      "introducedIn": "1.6.0",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/sources-and-output/#source-rack",
+      "releaseNotesTag": "v1.6.0",
+      "notes": "Replaced the earlier Sources catalog list with a 2–6 column thumbnail Source Rack and categorized Add Source dialog in v1.6.0."
+    },
+    {
+      "id": "powerpoint-slide-control",
+      "name": "PowerPoint Slide Control Workspace (Preview vs Live)",
+      "introducedIn": "1.6.0",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/powerpoint/",
+      "releaseNotesTag": "v1.6.0",
+      "notes": "Dedicated sidebar Slide Control page with thumbnail filmstrip, independent Preview/Live state, and Take Slide button arrived in v1.6.0."
+    },
+    {
+      "id": "region-zoom",
+      "name": "Region Zoom & Application-Scoped Overlay",
+      "introducedIn": "1.6.0",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/region-zoom/",
+      "releaseNotesTag": "v1.6.0",
+      "notes": "Floating Region Zoom toolbar, interactive selection handles, passive click-through overlay, and synchronized annotation scaling arrived in v1.6.0."
+    },
+    {
+      "id": "presentation-cursor-toggle",
+      "name": "Presentation Cursor Toggle",
+      "introducedIn": "unknown",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/presenter-controls/#control-reference",
+      "releaseNotesTag": null,
+      "notes": "Present in SwitchCast v1.6.0 SwitchDeck controls; exact introduction release is not explicitly stated in official release notes."
+    },
+    {
+      "id": "hotkey-draw-mode",
+      "name": "Global Draw Mode Shortcut (Ctrl+Shift+A)",
+      "introducedIn": "unknown",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/shortcuts/#global-shortcuts",
+      "releaseNotesTag": null,
+      "notes": "Verified in v1.6.0 default hotkeys; exact introduction release (v1.5.5 vs v1.6.0) is not explicitly specified in published release notes."
+    }
+  ],
+  "docPages": {
+    "getting-started": {
+      "primaryFeatureId": null,
+      "changedIn": [
+        "1.5.0",
+        "1.6.0"
+      ],
+      "changeNote": "Setup Installer (.exe) started in v1.5.0. Slide Control and visual Source Rack UI labels reflect v1.6.0."
+    },
+    "first-presentation": {
+      "primaryFeatureId": null,
+      "changedIn": [
+        "1.6.0"
+      ],
+      "changeNote": "Steps use v1.6.0 Add Source and Source Rack labels. Earlier versions use the Sources list with queue checkboxes."
+    },
+    "sources-and-output": {
+      "primaryFeatureId": "source-rack",
+      "changedIn": [
+        "1.1.0",
+        "1.2.0",
+        "1.3.0",
+        "1.6.0"
+      ],
+      "changeNote": "The visual Source Rack and categorized Add Source dialog apply to v1.6.0+. Core window/monitor capture exists since v1.0.0."
+    },
+    "powerpoint": {
+      "primaryFeatureId": "powerpoint-sources",
+      "changedIn": [
+        "1.6.0"
+      ],
+      "changeNote": "PowerPoint decks arrived in v1.3.0. The dedicated Slide Control workspace with Preview vs Live filmstrip requires v1.6.0+."
+    },
+    "switching-modes": {
+      "primaryFeatureId": "core-capture",
+      "changedIn": [
+        "1.2.1",
+        "1.5.5"
+      ],
+      "changeNote": "Media source activation across switching modes improved in v1.2.1; mode selection lives in SwitchDeck."
+    },
+    "presenter-controls": {
+      "primaryFeatureId": "presenter-dock-legacy",
+      "changedIn": [
+        "1.2.0",
+        "1.2.1",
+        "1.4.0",
+        "1.5.5",
+        "1.6.0"
+      ],
+      "changeNote": "Collapsible groups and top-edge auto-hide require v1.5.5+. Region Zoom toolbar button requires v1.6.0+."
+    },
+    "annotations": {
+      "primaryFeatureId": "live-annotations",
+      "changedIn": [
+        "1.6.0"
+      ],
+      "changeNote": "Live desktop annotations arrived in v1.5.5. Synchronized scaling inside zoomed Presentation Output requires v1.6.0+."
+    },
+    "region-zoom": {
+      "primaryFeatureId": "region-zoom",
+      "changedIn": [],
+      "changeNote": null
+    },
+    "media-and-audio": {
+      "primaryFeatureId": "background-music",
+      "changedIn": [
+        "1.5.5"
+      ],
+      "changeNote": "Background music playlists arrived in v1.4.0. The compact floating Music Player (360 × 420 DIPs) requires v1.5.5+."
+    },
+    "shortcuts": {
+      "primaryFeatureId": "global-shortcuts",
+      "changedIn": [
+        "1.5.5",
+        "1.6.0"
+      ],
+      "changeNote": "Default bindings verified for v1.6.0. Older versions may register different default subsets (e.g., Sources 1–5 noted in v1.0.0–v1.2.0)."
+    },
+    "settings": {
+      "primaryFeatureId": null,
+      "changedIn": [
+        "1.3.0",
+        "1.4.0",
+        "1.5.0",
+        "1.5.5"
+      ],
+      "changeNote": "Diagnostics moved to Settings in v1.4.0; Adaptive Rendering and Performance Telemetry arrived in v1.5.0."
+    },
+    "troubleshooting": {
+      "primaryFeatureId": null,
+      "changedIn": [],
+      "changeNote": null
+    },
+    "faq": {
+      "primaryFeatureId": null,
+      "changedIn": [],
+      "changeNote": null
+    },
+    "glossary": {
+      "primaryFeatureId": null,
+      "changedIn": [],
+      "changeNote": null
+    }
+  },
+  "plannedFeatures": [
+    {
+      "id": "stages",
+      "name": "Stages",
+      "aliases": [
+        "stage mode",
+        "stages",
+        "multi-stage",
+        "custom stages"
+      ],
+      "note": "Stages is not part of any published SwitchCast release and is not available to download. Use the Source Rack and PowerPoint Slide Control for current multi-source workflows.",
+      "alternatives": [
+        "/docs/sources-and-output/",
+        "/docs/switching-modes/"
+      ]
+    },
+    {
+      "id": "saved-presets",
+      "name": "Saved Presets",
+      "aliases": [
+        "saved presets",
+        "presets",
+        "scene presets",
+        "layout presets"
+      ],
+      "note": "Saved Presets is not part of any published SwitchCast release and is not available in current builds. Sources are managed in the Source Rack.",
+      "alternatives": [
+        "/docs/sources-and-output/#source-rack",
+        "/docs/first-presentation/"
+      ]
+    },
+    {
+      "id": "split-view",
+      "name": "Split View",
+      "aliases": [
+        "split view",
+        "split screen",
+        "side by side sources",
+        "picture in picture"
+      ],
+      "note": "Split View is not part of any published SwitchCast release. Presentation Output displays one active source at a time.",
+      "alternatives": [
+        "/docs/sources-and-output/#presentation-output",
+        "/docs/region-zoom/"
+      ]
+    },
+    {
+      "id": "grid-layouts",
+      "name": "Grid Layouts",
+      "aliases": [
+        "grid layout",
+        "grid layouts",
+        "multi-view grid",
+        "quad view"
+      ],
+      "note": "Grid Layouts (showing multiple live sources simultaneously on Presentation Output) is not released. The Source Rack grid controls source selection density (2–6 columns), not multi-source output composition.",
+      "alternatives": [
+        "/docs/sources-and-output/#source-rack"
+      ]
+    }
+  ],
+  "allowedUrls": [
+    "/",
+    "/#download",
+    "/#features",
+    "/docs/",
+    "/docs/annotations/",
+    "/docs/annotations/#capture-visibility",
+    "/docs/annotations/#drawing-workflow",
+    "/docs/annotations/#opening-drawing-tools",
+    "/docs/annotations/#source-zoom-behavior",
+    "/docs/annotations/#tools-and-styles",
+    "/docs/annotations/#undo-clear-persistence",
+    "/docs/faq/",
+    "/docs/faq/#downloads-faq",
+    "/docs/faq/#general-faq",
+    "/docs/faq/#presenting-faq",
+    "/docs/first-presentation/",
+    "/docs/first-presentation/#before-you-begin",
+    "/docs/first-presentation/#real-world-examples",
+    "/docs/first-presentation/#step-by-step",
+    "/docs/getting-started/",
+    "/docs/getting-started/#display-preparation",
+    "/docs/getting-started/#download-and-install",
+    "/docs/getting-started/#initial-interface",
+    "/docs/getting-started/#installer-vs-portable",
+    "/docs/getting-started/#one-output",
+    "/docs/getting-started/#system-requirements",
+    "/docs/getting-started/#what-is-switchcast",
+    "/docs/glossary/",
+    "/docs/glossary/#core-terms",
+    "/docs/glossary/#presenter-tool-terms",
+    "/docs/glossary/#technical-terms",
+    "/docs/media-and-audio/",
+    "/docs/media-and-audio/#audio-routing-limits",
+    "/docs/media-and-audio/#floating-music-player",
+    "/docs/media-and-audio/#managing-playlists",
+    "/docs/media-and-audio/#music-vs-video-audio",
+    "/docs/media-and-audio/#supported-formats",
+    "/docs/media-and-audio/#video-playback",
+    "/docs/powerpoint/",
+    "/docs/powerpoint/#importing-decks",
+    "/docs/powerpoint/#multiple-decks",
+    "/docs/powerpoint/#preview-vs-live",
+    "/docs/powerpoint/#requirements",
+    "/docs/powerpoint/#slide-control-workspace",
+    "/docs/powerpoint/#taking-and-advancing",
+    "/docs/presenter-controls/",
+    "/docs/presenter-controls/#auto-hide",
+    "/docs/presenter-controls/#closing-safely",
+    "/docs/presenter-controls/#contextual-controls",
+    "/docs/presenter-controls/#control-reference",
+    "/docs/presenter-controls/#freeze-vs-blackout",
+    "/docs/presenter-controls/#opening-switchdeck",
+    "/docs/region-zoom/",
+    "/docs/region-zoom/#fallback-selector",
+    "/docs/region-zoom/#how-to-zoom",
+    "/docs/region-zoom/#passive-tracking",
+    "/docs/region-zoom/#toolbar-reference",
+    "/docs/region-zoom/#what-is-region-zoom",
+    "/docs/region-zoom/#zoom-with-annotations",
+    "/docs/settings/",
+    "/docs/settings/#general-appearance",
+    "/docs/settings/#local-data-paths",
+    "/docs/settings/#performance-rendering",
+    "/docs/settings/#presenter-settings",
+    "/docs/settings/#shortcuts-diagnostics",
+    "/docs/settings/#window-preferences",
+    "/docs/shortcuts/",
+    "/docs/shortcuts/#context-shortcuts",
+    "/docs/shortcuts/#enabling-and-conflicts",
+    "/docs/shortcuts/#global-shortcuts",
+    "/docs/sources-and-output/",
+    "/docs/sources-and-output/#adding-sources",
+    "/docs/sources-and-output/#external-displays",
+    "/docs/sources-and-output/#fullscreen",
+    "/docs/sources-and-output/#managing-queue",
+    "/docs/sources-and-output/#meeting-apps",
+    "/docs/sources-and-output/#presentation-output",
+    "/docs/sources-and-output/#source-rack",
+    "/docs/sources-and-output/#what-is-a-source",
+    "/docs/switching-modes/",
+    "/docs/switching-modes/#active-and-live",
+    "/docs/switching-modes/#active-only",
+    "/docs/switching-modes/#behavior-by-source",
+    "/docs/switching-modes/#live-only",
+    "/docs/switching-modes/#mode-overview",
+    "/docs/switching-modes/#where-to-change",
+    "/docs/troubleshooting/",
+    "/releases/",
+    "/releases/v1.0.0/",
+    "/releases/v1.1.0/",
+    "/releases/v1.2.0/",
+    "/releases/v1.2.1/",
+    "/releases/v1.3.0/",
+    "/releases/v1.4.0/",
+    "/releases/v1.5.0/",
+    "/releases/v1.5.5/",
+    "/releases/v1.6.0/"
+  ],
+  "chunks": [
+    {
+      "id": "getting-started#overview",
+      "docId": "getting-started",
+      "type": "doc",
+      "title": "Introduction, Download & Installation",
+      "navLabel": "Getting Started",
+      "section": "Overview",
+      "category": "Getting Started",
+      "url": "/docs/getting-started/",
+      "content": "Learn what SwitchCast does, choose the Windows Installer or Portable ZIP, install safely, and prepare your display for your first session.",
+      "keywords": [
+        "install",
+        "download",
+        "setup",
+        "installer",
+        "portable",
+        "zip",
+        "exe",
+        "windows 10",
+        "windows 11",
+        "x64",
+        "offline",
+        "local",
+        "smartscreen",
+        "checksum",
+        "sha256",
+        "requirements",
+        "uninstall",
+        "introduction",
+        "overview"
+      ],
+      "minVersion": null,
+      "featureIds": [
+        "windows-installer"
+      ]
+    },
+    {
+      "id": "getting-started#what-is-switchcast",
+      "docId": "getting-started",
+      "type": "doc",
+      "title": "Introduction, Download & Installation",
+      "navLabel": "Getting Started",
+      "section": "What Is SwitchCast?",
+      "category": "Getting Started",
+      "url": "/docs/getting-started/#what-is-switchcast",
+      "content": "SwitchCast is a free, standalone Windows presentation manager created by John Christopher King Zamora under Jeizi Productions.\nNormally, when you share your screen in Zoom, Google Meet, or Microsoft Teams, you either share your entire desktop (which exposes notifications, open tabs, and private files) or you repeatedly stop and restart screen sharing every time you switch from PowerPoint to a browser or video.\nSwitchCast solves that by sitting between your apps and your audience. You choose the windows, screens, PowerPoint decks, cameras, images, and videos you want to present, then switch between them cleanly inside a single window your audience watches.\nSwitchCast works 100% offline and locally . It does not require an account, does not collect remote telemetry, and does not upload or record your screen anywhere.",
+      "keywords": [
+        "install",
+        "download",
+        "setup",
+        "installer",
+        "portable",
+        "zip",
+        "exe",
+        "windows 10",
+        "windows 11",
+        "x64",
+        "offline",
+        "local",
+        "smartscreen",
+        "checksum",
+        "sha256",
+        "requirements",
+        "uninstall",
+        "introduction",
+        "overview",
+        "what",
+        "switchcast"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "getting-started#one-output",
+      "docId": "getting-started",
+      "type": "doc",
+      "title": "Introduction, Download & Installation",
+      "navLabel": "Getting Started",
+      "section": "How One Presentation Output Works",
+      "category": "Getting Started",
+      "url": "/docs/getting-started/#one-output",
+      "content": "Think of SwitchCast like a small TV control room with two separate windows:\nYour control interface ( SwitchCast — Screen Sharing Manager and the floating SwitchDeck toolbar): only you see these on your presenter screen. Here you line up sources, preview slides, control music, and trigger tools.\nThe audience window ( SwitchCast Presentation Output ): a clean 16:9 presentation window showing only the content you send live. This is the single window you share in a meeting app or move onto a projector.\nBecause the audience always watches that same SwitchCast Presentation Output window, you can jump from a slide deck to a live browser demo, play a video, or show a camera feed without ever stopping your share.\nDiagram: Your prepared sources stay organized while one constant Presentation Output faces your audience..",
+      "keywords": [
+        "install",
+        "download",
+        "setup",
+        "installer",
+        "portable",
+        "zip",
+        "exe",
+        "windows 10",
+        "windows 11",
+        "x64",
+        "offline",
+        "local",
+        "smartscreen",
+        "checksum",
+        "sha256",
+        "requirements",
+        "uninstall",
+        "introduction",
+        "overview",
+        "how",
+        "one",
+        "presentation",
+        "output",
+        "works"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "getting-started#system-requirements",
+      "docId": "getting-started",
+      "type": "doc",
+      "title": "Introduction, Download & Installation",
+      "navLabel": "Getting Started",
+      "section": "Supported Windows Environments",
+      "category": "Getting Started",
+      "url": "/docs/getting-started/#system-requirements",
+      "content": "Requirement\nVerified Specification\nOperating System\nWindows 10 (64-bit, version 1809 / build 17763 or later) or Windows 11 (64-bit)\nArchitecture\nx64 (64-bit Windows)\nRuntime\nSelf-contained .NET 8 and Windows App SDK — no extra runtime installs required\nGraphics\nDirect3D 11 compatible GPU, or built-in WARP software rendering fallback\nPowerPoint Support\nMicrosoft PowerPoint desktop app is required for rendering .pptx slides and running live slideshows\nInternet Connection\nNot required to run SwitchCast (only needed to download releases)",
+      "keywords": [
+        "install",
+        "download",
+        "setup",
+        "installer",
+        "portable",
+        "zip",
+        "exe",
+        "windows 10",
+        "windows 11",
+        "x64",
+        "offline",
+        "local",
+        "smartscreen",
+        "checksum",
+        "sha256",
+        "requirements",
+        "uninstall",
+        "introduction",
+        "overview",
+        "supported",
+        "windows",
+        "environments"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "getting-started#installer-vs-portable",
+      "docId": "getting-started",
+      "type": "doc",
+      "title": "Introduction, Download & Installation",
+      "navLabel": "Getting Started",
+      "section": "Installer vs Portable ZIP",
+      "category": "Getting Started",
+      "url": "/docs/getting-started/#installer-vs-portable",
+      "content": "Most presenters should pick the Windows Installer for a Start Menu shortcut and clean upgrades. Choose the Portable ZIP if you want to run SwitchCast from a folder or USB drive without installing. Both share the same local settings folder ( %LOCALAPPDATA%\\SwitchCast\\ ).\nFeature\nWindows Installer (Recommended)\nPortable ZIP\nLatest File\n(42.5 MB)\n(64.3 MB))` : ''}\nBest For\nMost users who want normal Windows installation and clean upgrades\nUSB drives, locked-down PCs, or trying SwitchCast without installing\nShortcuts\nCreates Start Menu shortcut automatically; optional Desktop shortcut (unchecked by default)\nNo Start Menu or Desktop shortcuts created\nPermissions\nInstalls per-user by default ( %LOCALAPPDATA%\\Programs\\SwitchCast ) with no admin prompt required\nExtract to any folder you can write to\nUninstalling\nRemove through Windows Settings → Apps → Installed Apps",
+      "keywords": [
+        "install",
+        "download",
+        "setup",
+        "installer",
+        "portable",
+        "zip",
+        "exe",
+        "windows 10",
+        "windows 11",
+        "x64",
+        "offline",
+        "local",
+        "smartscreen",
+        "checksum",
+        "sha256",
+        "requirements",
+        "uninstall",
+        "introduction",
+        "overview"
+      ],
+      "minVersion": "1.5.0",
+      "featureIds": [
+        "windows-installer"
+      ]
+    },
+    {
+      "id": "getting-started#download-and-install",
+      "docId": "getting-started",
+      "type": "doc",
+      "title": "Introduction, Download & Installation",
+      "navLabel": "Getting Started",
+      "section": "Download & Install Step by Step",
+      "category": "Getting Started",
+      "url": "/docs/getting-started/#download-and-install",
+      "content": "Always download SwitchCast from the official website or GitHub Releases page.\nDownload the latest release package\nFor most presenters, download the official installer:\n(42.5 MB).\nIf you prefer no installer, download the portable archive instead:\n(64.3 MB).\n)}\nYou can also browse previous builds and checksum files on the Releases page .\nYou should see: The downloaded file in your browser's Downloads folder.\nOptionally verify the SHA-256 checksum\nTo confirm your download matches the official GitHub release file, open PowerShell in your Downloads folder and run:\nGet-FileHash .\\ -Algorithm SHA256\nCompare the output hash against the official v1.6.0 value: .\n)}\nInstall (or extract) SwitchCast\nIf using the Installer: Double-click . Follow the setup wizard, choose whether to create a Desktop shortcut, and finish installation. SwitchCast will not force-close a running copy during upgrades.",
+      "keywords": [
+        "install",
+        "download",
+        "setup",
+        "installer",
+        "portable",
+        "zip",
+        "exe",
+        "windows 10",
+        "windows 11",
+        "x64",
+        "offline",
+        "local",
+        "smartscreen",
+        "checksum",
+        "sha256",
+        "requirements",
+        "uninstall",
+        "introduction",
+        "overview",
+        "step"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "getting-started#initial-interface",
+      "docId": "getting-started",
+      "type": "doc",
+      "title": "Introduction, Download & Installation",
+      "navLabel": "Getting Started",
+      "section": "Understanding the Main Window",
+      "category": "Getting Started",
+      "url": "/docs/getting-started/#initial-interface",
+      "content": "The left sidebar in SwitchCast gives you access to five areas in this exact order:\nSidebar Item\nWhat It Is For\nDashboard\nStart or stop presenting, open the Output Window and Presenter Dock , check live status, preview a source, and use quick video or music controls.\nSources\nView your visual Source Rack , click Add Source to queue windows, displays, PowerPoint files, cameras, videos, or images, and activate or organize inputs.\nSlide Control\nDedicated PowerPoint workspace with a horizontal slide filmstrip, separate orange Preview and green LIVE indicators, Take Slide , and live slide buttons.\nMusic & Playlists\nImport audio tracks, organize custom playlists, and control background music independently from your visual presentation sources.\nSettings\nConfigure theme, window behavior, presenter options, global hotkeys overview, offline diagnostics logs, and graphics rendering mode.",
+      "keywords": [
+        "install",
+        "download",
+        "setup",
+        "installer",
+        "portable",
+        "zip",
+        "exe",
+        "windows 10",
+        "windows 11",
+        "x64",
+        "offline",
+        "local",
+        "smartscreen",
+        "checksum",
+        "sha256",
+        "requirements",
+        "uninstall",
+        "introduction",
+        "overview",
+        "understanding",
+        "the",
+        "main",
+        "window"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "getting-started#display-preparation",
+      "docId": "getting-started",
+      "type": "doc",
+      "title": "Introduction, Download & Installation",
+      "navLabel": "Getting Started",
+      "section": "Basic Display Preparation",
+      "category": "Getting Started",
+      "url": "/docs/getting-started/#display-preparation",
+      "content": "Before starting a live session, take 30 seconds to prepare your workspace:\nSingle screen (laptop only): SwitchCast works fine on one monitor. Keep your meeting app and SwitchCast controls accessible while sharing the SwitchCast Presentation Output window.\nTwo screens or a projector: Press Win + P in Windows and select Extend (not Duplicate). By default, SwitchCast detects extended displays and sends SwitchCast Presentation Output to the projector in fullscreen while keeping your controls on your main screen.\nKeep captured apps un-minimized: Windows pauses screen-capture frames for minimized windows. Leave apps you plan to present open behind SwitchCast rather than minimizing them to the taskbar.",
+      "keywords": [
+        "install",
+        "download",
+        "setup",
+        "installer",
+        "portable",
+        "zip",
+        "exe",
+        "windows 10",
+        "windows 11",
+        "x64",
+        "offline",
+        "local",
+        "smartscreen",
+        "checksum",
+        "sha256",
+        "requirements",
+        "uninstall",
+        "introduction",
+        "overview",
+        "basic",
+        "display",
+        "preparation"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "first-presentation#overview",
+      "docId": "first-presentation",
+      "type": "doc",
+      "title": "Your First Presentation",
+      "navLabel": "Your First Presentation",
+      "section": "Overview",
+      "category": "Getting Started",
+      "url": "/docs/first-presentation/",
+      "content": "Follow a beginner-friendly 8-step walkthrough to add sources, open Presentation Output, switch smoothly, and run classroom, meeting, or projector sessions.",
+      "keywords": [
+        "first presentation",
+        "tutorial",
+        "beginner",
+        "quickstart",
+        "step by step",
+        "classroom",
+        "teaching",
+        "online meeting",
+        "zoom",
+        "google meet",
+        "teams",
+        "projector",
+        "start presenting",
+        "stop presenting",
+        "output window"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "first-presentation#before-you-begin",
+      "docId": "first-presentation",
+      "type": "doc",
+      "title": "Your First Presentation",
+      "navLabel": "Your First Presentation",
+      "section": "Before You Begin",
+      "category": "Getting Started",
+      "url": "/docs/first-presentation/#before-you-begin",
+      "content": "Make sure you have installed and launched SwitchCast , and open one or two apps you want to test with—for example, a web browser and a PDF or PowerPoint file. You do not need a projector or meeting call running to practice this walkthrough.",
+      "keywords": [
+        "first presentation",
+        "tutorial",
+        "beginner",
+        "quickstart",
+        "step by step",
+        "classroom",
+        "teaching",
+        "online meeting",
+        "zoom",
+        "google meet",
+        "teams",
+        "projector",
+        "start presenting",
+        "stop presenting",
+        "output window",
+        "before",
+        "you",
+        "begin"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "first-presentation#step-by-step",
+      "docId": "first-presentation",
+      "type": "doc",
+      "title": "Your First Presentation",
+      "navLabel": "Your First Presentation",
+      "section": "8-Step First Presentation Walkthrough",
+      "category": "Getting Started",
+      "url": "/docs/first-presentation/#step-by-step",
+      "content": "Diagram: Prepare once, then switch cleanly inside the same shared output window..\nOpen SwitchCast\nLaunch SwitchCast from the Start Menu or your extracted Portable folder.\nYou should see: The Dashboard view with STATUS set to Not Started and OUTPUT WINDOW set to Window Closed .\nPrepare an application or presentation\nOpen the browser, document, video, or PowerPoint file you plan to show. Do not minimize application windows to the taskbar, because Windows suspends frame capture for minimized windows.\nYou should see: Your app window open normally on your desktop (it can sit behind SwitchCast).\nAdd the required sources in SwitchCast\nClick Sources in the left sidebar, then click Add Source . Choose a category (for example, Application Windows , PowerPoint , Image , Video , Camera , or Displays ). Select an item and click Add to Queue . Repeat for a second source so you can practice switching.",
+      "keywords": [
+        "first presentation",
+        "tutorial",
+        "beginner",
+        "quickstart",
+        "step by step",
+        "classroom",
+        "teaching",
+        "online meeting",
+        "zoom",
+        "google meet",
+        "teams",
+        "projector",
+        "start presenting",
+        "stop presenting",
+        "output window",
+        "8-step",
+        "first",
+        "presentation",
+        "walkthrough"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "first-presentation#real-world-examples",
+      "docId": "first-presentation",
+      "type": "doc",
+      "title": "Your First Presentation",
+      "navLabel": "Your First Presentation",
+      "section": "Real-World Presentation Examples",
+      "category": "Getting Started",
+      "url": "/docs/first-presentation/#real-world-examples",
+      "content": "Classroom Teaching\nQueue a PowerPoint lesson deck, a browser tab with an interactive exercise, and a webcam feed. Start on the slides, use Drawing Tools to highlight formulas, switch to the browser for live Q&A, and toggle Blackout while taking attendance on your main screen.\nOnline Meetings\nQueue your slide deck, spreadsheet, and product demo browser window. Share only SwitchCast Presentation Output in Zoom, Meet, or Teams. Use Region Zoom so remote colleagues can read small numbers without you resizing windows.\nPhysical Events with a Projector\nConnect the projector and press Win + P → Extend . Queue a welcome image, event slides, and walk-in music in Music & Playlists . Let SwitchCast send the output fullscreen to the projector while you run everything from your laptop.",
+      "keywords": [
+        "first presentation",
+        "tutorial",
+        "beginner",
+        "quickstart",
+        "step by step",
+        "classroom",
+        "teaching",
+        "online meeting",
+        "zoom",
+        "google meet",
+        "teams",
+        "projector",
+        "start presenting",
+        "stop presenting",
+        "output window",
+        "real-world",
+        "presentation",
+        "examples"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "sources-and-output#overview",
+      "docId": "sources-and-output",
+      "type": "doc",
+      "title": "Managing Sources & Presentation Output",
+      "navLabel": "Sources & Output",
+      "section": "Overview",
+      "category": "Core Workflows",
+      "url": "/docs/sources-and-output/",
+      "content": "Use the visual Source Rack, Add Source dialog, and Presentation Output window for Zoom, Google Meet, Microsoft Teams, and external projectors.",
+      "keywords": [
+        "sources",
+        "source rack",
+        "add source",
+        "application windows",
+        "displays",
+        "camera",
+        "webcam",
+        "video",
+        "image",
+        "pptx",
+        "formats",
+        "activate",
+        "queue",
+        "thumbnail",
+        "rename",
+        "remove",
+        "presentation output",
+        "fullscreen",
+        "external display",
+        "projector",
+        "zoom",
+        "google meet",
+        "microsoft teams",
+        "standby"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": [
+        "core-capture",
+        "image-video-sources",
+        "fullscreen-output",
+        "camera-sources",
+        "external-display-automation",
+        "source-rack"
+      ]
+    },
+    {
+      "id": "sources-and-output#what-is-a-source",
+      "docId": "sources-and-output",
+      "type": "doc",
+      "title": "Managing Sources & Presentation Output",
+      "navLabel": "Sources & Output",
+      "section": "What Is a Source?",
+      "category": "Core Workflows",
+      "url": "/docs/sources-and-output/#what-is-a-source",
+      "content": "A source is any piece of content you prepare to show your audience through SwitchCast. Preparing a source adds it to your presentation queue—it does not immediately show it on air.\nThis separation lets you organize everything calmly before the meeting starts. You can inspect a card, rename its label, or queue a new browser tab mid-presentation without altering what the audience is currently watching.",
+      "keywords": [
+        "sources",
+        "source rack",
+        "add source",
+        "application windows",
+        "displays",
+        "camera",
+        "webcam",
+        "video",
+        "image",
+        "pptx",
+        "formats",
+        "activate",
+        "queue",
+        "thumbnail",
+        "rename",
+        "remove",
+        "presentation output",
+        "fullscreen",
+        "external display",
+        "projector",
+        "zoom",
+        "google meet",
+        "microsoft teams",
+        "standby",
+        "what",
+        "source"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": [
+        "source-rack"
+      ]
+    },
+    {
+      "id": "sources-and-output#source-rack",
+      "docId": "sources-and-output",
+      "type": "doc",
+      "title": "Managing Sources & Presentation Output",
+      "navLabel": "Sources & Output",
+      "section": "Using the Source Rack",
+      "category": "Core Workflows",
+      "url": "/docs/sources-and-output/#source-rack",
+      "content": "Diagram: Single-click selects a source privately; clicking Activate sends it to Presentation Output..\nIn v1.6.0, the Sources page uses a visual Source Rack grid showing compact 16:9 thumbnail cards for every queued input.\nInput number (top-left): Shows the source's order in the queue ( 1 , 2 , 3 , …). Your first three sources match the default Ctrl + Shift + 1 – 3 hotkeys.\nLIVE badge (top-right): A green LIVE badge marks the source currently shown in SwitchCast Presentation Output .\nUnavailable badge (bottom-left): Shown at dimmed opacity if a window was closed, a camera was unplugged, or a file was moved or deleted.\nCard footer: Displays the source's title (or your custom label), type label ( Window , Display , Image , Video , PowerPoint , or Camera ), and the … actions button.\nColumn density (2–6 per row): Use the − and + buttons next to Source Rack to adjust how many cards fit per row (default is 3 ).",
+      "keywords": [
+        "sources",
+        "source rack",
+        "add source",
+        "application windows",
+        "displays",
+        "camera",
+        "webcam",
+        "video",
+        "image",
+        "pptx",
+        "formats",
+        "activate",
+        "queue",
+        "thumbnail",
+        "rename",
+        "remove",
+        "presentation output",
+        "fullscreen",
+        "external display",
+        "projector",
+        "zoom",
+        "google meet",
+        "microsoft teams",
+        "standby",
+        "using",
+        "the",
+        "source",
+        "rack"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": [
+        "source-rack"
+      ]
+    },
+    {
+      "id": "sources-and-output#adding-sources",
+      "docId": "sources-and-output",
+      "type": "doc",
+      "title": "Managing Sources & Presentation Output",
+      "navLabel": "Sources & Output",
+      "section": "Adding Sources by Type",
+      "category": "Core Workflows",
+      "url": "/docs/sources-and-output/#adding-sources",
+      "content": "Click Add Source in the Sources header (or the trailing tile at the end of the rack) to open the Add Source dialog. Use the category dropdown to choose a type, optionally type in Filter available sources… , select an item, and click Add to Queue . Already-queued items show a Queued badge to prevent duplicates.\nCategory\nHow to Add\nVerified Formats & Notes\nApplication Windows\nPick any open desktop window from the list and click Add to Queue .\nLeave the window open (not minimized) during capture. Uses lightweight thumbnails while queued.\nDisplays\nPick a connected monitor from the list.\nShares that entire screen. Avoid choosing the monitor holding your private controls during a live call.\nPowerPoint\nClick Import .pptx… and pick a presentation file.\nSupports .pptx files (not legacy .ppt ). See PowerPoint Slide Control .\nCamera\nPick a connected integrated webcam, USB camera, or virtual camera.",
+      "keywords": [
+        "sources",
+        "source rack",
+        "add source",
+        "application windows",
+        "displays",
+        "camera",
+        "webcam",
+        "video",
+        "image",
+        "pptx",
+        "formats",
+        "activate",
+        "queue",
+        "thumbnail",
+        "rename",
+        "remove",
+        "presentation output",
+        "fullscreen",
+        "external display",
+        "projector",
+        "zoom",
+        "google meet",
+        "microsoft teams",
+        "standby",
+        "adding",
+        "type"
+      ],
+      "minVersion": "1.3.0",
+      "featureIds": [
+        "camera-sources"
+      ]
+    },
+    {
+      "id": "sources-and-output#managing-queue",
+      "docId": "sources-and-output",
+      "type": "doc",
+      "title": "Managing Sources & Presentation Output",
+      "navLabel": "Sources & Output",
+      "section": "Renaming, Inspecting & Removing Sources",
+      "category": "Core Workflows",
+      "url": "/docs/sources-and-output/#managing-queue",
+      "content": "Right-click any source card or click its … button to open the source actions menu (also available as icon buttons in the selected source bar):\nActivate: Starts presenting or switches to this source (shown when available and not already live).\nRename label: Opens Rename Source Label so you can give a clear presenter-friendly name (for example, \"Q4 Demo Browser\" ). Saving a blank label resets it to the default name.\nProperties: Opens Source Properties showing Display Label, Type, Status, Source ID, Details, and the file path for media or PowerPoint sources.\nRefresh thumbnail: Re-captures the card preview (available for Window, Image, Video, and PowerPoint sources).\nRemove from Queue: Removes the card from your rack. This does not delete your files or close your application windows. If the removed source is currently live, SwitchCast stops the presentation first.",
+      "keywords": [
+        "sources",
+        "source rack",
+        "add source",
+        "application windows",
+        "displays",
+        "camera",
+        "webcam",
+        "video",
+        "image",
+        "pptx",
+        "formats",
+        "activate",
+        "queue",
+        "thumbnail",
+        "rename",
+        "remove",
+        "presentation output",
+        "fullscreen",
+        "external display",
+        "projector",
+        "zoom",
+        "google meet",
+        "microsoft teams",
+        "standby",
+        "renaming",
+        "inspecting",
+        "removing"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": [
+        "source-rack"
+      ]
+    },
+    {
+      "id": "sources-and-output#presentation-output",
+      "docId": "sources-and-output",
+      "type": "doc",
+      "title": "Managing Sources & Presentation Output",
+      "navLabel": "Sources & Output",
+      "section": "How Presentation Output Works",
+      "category": "Core Workflows",
+      "url": "/docs/sources-and-output/#presentation-output",
+      "content": "SwitchCast Presentation Output is a separate, borderless-friendly 16:9 canvas window (default 1280 × 720 DIPs). Keeping this single window open and shared means your audience never sees your private SwitchCast Dashboard, chat messages, file explorer, or email notifications.\nIf you close SwitchCast Presentation Output while presenting live, SwitchCast safely stops the presentation and closes floating presenter tools.",
+      "keywords": [
+        "sources",
+        "source rack",
+        "add source",
+        "application windows",
+        "displays",
+        "camera",
+        "webcam",
+        "video",
+        "image",
+        "pptx",
+        "formats",
+        "activate",
+        "queue",
+        "thumbnail",
+        "rename",
+        "remove",
+        "presentation output",
+        "fullscreen",
+        "external display",
+        "projector",
+        "zoom",
+        "google meet",
+        "microsoft teams",
+        "standby",
+        "how",
+        "presentation",
+        "output",
+        "works"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": [
+        "source-rack"
+      ]
+    },
+    {
+      "id": "sources-and-output#meeting-apps",
+      "docId": "sources-and-output",
+      "type": "doc",
+      "title": "Managing Sources & Presentation Output",
+      "navLabel": "Sources & Output",
+      "section": "Sharing in Zoom, Meet & Teams",
+      "category": "Core Workflows",
+      "url": "/docs/sources-and-output/#meeting-apps",
+      "content": "SwitchCast works with any conferencing app that lets you share a single Windows window—no plugin or integration is required.\nStart your presentation in SwitchCast first\nOpen SwitchCast Presentation Output and click Start Presenting so the window has live content visible.\nShare the specific window in your meeting app\nZoom: Click Share Screen → choose the Basic tab → select SwitchCast Presentation Output → click Share .\nGoogle Meet: Click Present now → choose A window → select SwitchCast Presentation Output → click Share .\nMicrosoft Teams: Click Share → choose Window → select SwitchCast Presentation Output .\nMeeting app button names vary slightly by version and platform, so look for the option to share a single window rather than your full screen.\nEnable system audio if playing videos or music\nCheck the meeting app's Share sound / Include computer sound / Share system audio option if attendees need to hear audio.",
+      "keywords": [
+        "sources",
+        "source rack",
+        "add source",
+        "application windows",
+        "displays",
+        "camera",
+        "webcam",
+        "video",
+        "image",
+        "pptx",
+        "formats",
+        "activate",
+        "queue",
+        "thumbnail",
+        "rename",
+        "remove",
+        "presentation output",
+        "fullscreen",
+        "external display",
+        "projector",
+        "zoom",
+        "google meet",
+        "microsoft teams",
+        "standby",
+        "sharing",
+        "meet",
+        "teams"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": [
+        "source-rack"
+      ]
+    },
+    {
+      "id": "sources-and-output#external-displays",
+      "docId": "sources-and-output",
+      "type": "doc",
+      "title": "Managing Sources & Presentation Output",
+      "navLabel": "Sources & Output",
+      "section": "Using Projectors & External Displays",
+      "category": "Core Workflows",
+      "url": "/docs/sources-and-output/#external-displays",
+      "content": "SwitchCast includes automatic external display routing managed under Settings → Presenter :\nAuto-Detect External Display (on by default): Automatically detects connected TVs, second monitors, or projectors in Windows Extend mode and moves SwitchCast Presentation Output onto that screen.\nAutomatically Fullscreen on External Display (on by default): Expands the output window to borderless fullscreen on the external display while keeping your Dashboard and SwitchDeck on your presenter screen.\nPreferred Presentation Display: Choose Auto (Recommended) or pick a specific monitor if you use three or more displays.\nFigure: Controls stay on your laptop while clean Presentation Output moves to the projector..",
+      "keywords": [
+        "sources",
+        "source rack",
+        "add source",
+        "application windows",
+        "displays",
+        "camera",
+        "webcam",
+        "video",
+        "image",
+        "pptx",
+        "formats",
+        "activate",
+        "queue",
+        "thumbnail",
+        "rename",
+        "remove",
+        "presentation output",
+        "fullscreen",
+        "external display",
+        "projector",
+        "zoom",
+        "google meet",
+        "microsoft teams",
+        "standby",
+        "using",
+        "projectors",
+        "external"
+      ],
+      "minVersion": "1.3.0",
+      "featureIds": [
+        "external-display-automation"
+      ]
+    },
+    {
+      "id": "sources-and-output#fullscreen",
+      "docId": "sources-and-output",
+      "type": "doc",
+      "title": "Managing Sources & Presentation Output",
+      "navLabel": "Sources & Output",
+      "section": "Fullscreen Output & Standby",
+      "category": "Core Workflows",
+      "url": "/docs/sources-and-output/#fullscreen",
+      "content": "When no source is active yet, SwitchCast Presentation Output shows a clean Standby screen reading \"Ready to Present\" so you can open and share the window before your talk begins.\nTo toggle borderless fullscreen manually on any display, click the Fullscreen button inside SwitchDeck → Presentation . To exit fullscreen quickly, click that button again or press Esc while the Presentation Output window is focused. SwitchCast keeps the same window handle alive during the transition so your meeting share never drops.",
+      "keywords": [
+        "sources",
+        "source rack",
+        "add source",
+        "application windows",
+        "displays",
+        "camera",
+        "webcam",
+        "video",
+        "image",
+        "pptx",
+        "formats",
+        "activate",
+        "queue",
+        "thumbnail",
+        "rename",
+        "remove",
+        "presentation output",
+        "fullscreen",
+        "external display",
+        "projector",
+        "zoom",
+        "google meet",
+        "microsoft teams",
+        "standby",
+        "output"
+      ],
+      "minVersion": "1.2.0",
+      "featureIds": [
+        "fullscreen-output"
+      ]
+    },
+    {
+      "id": "powerpoint#overview",
+      "docId": "powerpoint",
+      "type": "doc",
+      "title": "PowerPoint Slide Control",
+      "navLabel": "PowerPoint Slide Control",
+      "section": "Overview",
+      "category": "Core Workflows",
+      "url": "/docs/powerpoint/",
+      "content": "Import .pptx decks, use the Slide Control filmstrip, separate Preview from Live slides, and navigate static or live animated PowerPoint presentations.",
+      "keywords": [
+        "powerpoint",
+        "pptx",
+        "slides",
+        "slide control",
+        "filmstrip",
+        "thumbnail",
+        "preview",
+        "live",
+        "take slide",
+        "next slide",
+        "previous slide",
+        "live controls",
+        "static deck",
+        "animated slideshow",
+        "multiple decks"
+      ],
+      "minVersion": "1.3.0",
+      "featureIds": [
+        "powerpoint-sources",
+        "powerpoint-slide-control"
+      ]
+    },
+    {
+      "id": "powerpoint#requirements",
+      "docId": "powerpoint",
+      "type": "doc",
+      "title": "PowerPoint Slide Control",
+      "navLabel": "PowerPoint Slide Control",
+      "section": "Requirements & Slide Modes",
+      "category": "Core Workflows",
+      "url": "/docs/powerpoint/#requirements",
+      "content": "SwitchCast supports .pptx PowerPoint files (legacy .ppt files are not supported). Microsoft PowerPoint desktop must be installed on your Windows computer because SwitchCast uses PowerPoint automation both to render slide thumbnails and to run live animated slideshows.\nMode Badge\nHow It Works\nWhen to Use It\nStatic Slide Deck\nSwitchCast renders each slide to a cached .png image stored locally in %TEMP%\\SwitchCast\\PowerPointCache\\ and displays them directly.\nFast, rock-solid slide switching with zero animation delays or PowerPoint window management.\nPowerPoint Live (Animated)\nSwitchCast launches PowerPoint in windowed slideshow mode (so it does not hijack your external projector) and captures it through Windows Graphics Capture.\nWhen your deck relies on PowerPoint animations, transitions, or embedded slideshow effects.",
+      "keywords": [
+        "powerpoint",
+        "pptx",
+        "slides",
+        "slide control",
+        "filmstrip",
+        "thumbnail",
+        "preview",
+        "live",
+        "take slide",
+        "next slide",
+        "previous slide",
+        "live controls",
+        "static deck",
+        "animated slideshow",
+        "multiple decks",
+        "requirements",
+        "slide",
+        "modes"
+      ],
+      "minVersion": "1.3.0",
+      "featureIds": [
+        "powerpoint-sources"
+      ]
+    },
+    {
+      "id": "powerpoint#importing-decks",
+      "docId": "powerpoint",
+      "type": "doc",
+      "title": "PowerPoint Slide Control",
+      "navLabel": "PowerPoint Slide Control",
+      "section": "Importing a PowerPoint Deck",
+      "category": "Core Workflows",
+      "url": "/docs/powerpoint/#importing-decks",
+      "content": "Open Add Source from the Sources tab\nClick Sources in the sidebar, then click Add Source .\nChoose PowerPoint and import your file\nSelect PowerPoint from the category dropdown, click Import .pptx… , and pick your presentation file. Click Add to Queue if it is not already queued.\nYou should see: Your presentation card in the Source Rack with the type label PowerPoint .\nOpen Slide Control\nClick Slide Control in the left sidebar (located between Sources and Music & Playlists ).\nYou should see: The Slide Control workspace showing your deck selector, mode badge, Preview and Live panels, and the horizontal SLIDE FILMSTRIP .",
+      "keywords": [
+        "powerpoint",
+        "pptx",
+        "slides",
+        "slide control",
+        "filmstrip",
+        "thumbnail",
+        "preview",
+        "live",
+        "take slide",
+        "next slide",
+        "previous slide",
+        "live controls",
+        "static deck",
+        "animated slideshow",
+        "multiple decks",
+        "importing",
+        "deck"
+      ],
+      "minVersion": "1.3.0",
+      "featureIds": [
+        "powerpoint-sources"
+      ]
+    },
+    {
+      "id": "powerpoint#slide-control-workspace",
+      "docId": "powerpoint",
+      "type": "doc",
+      "title": "PowerPoint Slide Control",
+      "navLabel": "PowerPoint Slide Control",
+      "section": "Inside Slide Control",
+      "category": "Core Workflows",
+      "url": "/docs/powerpoint/#slide-control-workspace",
+      "content": "Diagram: Preview slides privately (coral) while your audience watches the Live slide (green). Click Take Slide when ready..\nThe v1.6.0 Slide Control workspace separates what you are looking at from what the audience sees:\nDeck selector: Dropdown at the top ( \"Select PowerPoint deck…\" ) lets you browse any imported deck without interrupting what is currently on air.\nSELECTED SLIDE (center panel): Outlined in SwitchCast orange. Shows the slide you clicked to preview, the counter ( Slide X of Y ), and the primary Take Slide button.\nLIVE OUTPUT (right panel): Shows the real status badge ( LIVE , LIVE ANIMATED , PAUSED , BLACKOUT , NON-PPT LIVE , or OFF AIR ) and the LIVE CONTROLS buttons: Previous Slide and Next Slide .\nSLIDE FILMSTRIP (bottom): Horizontal scrolling strip of 16:9 slide thumbnails. An orange border marks your Preview selection; a green LIVE badge marks the slide the audience currently sees.",
+      "keywords": [
+        "powerpoint",
+        "pptx",
+        "slides",
+        "slide control",
+        "filmstrip",
+        "thumbnail",
+        "preview",
+        "live",
+        "take slide",
+        "next slide",
+        "previous slide",
+        "live controls",
+        "static deck",
+        "animated slideshow",
+        "multiple decks",
+        "inside",
+        "slide",
+        "control"
+      ],
+      "minVersion": "1.3.0",
+      "featureIds": [
+        "powerpoint-sources"
+      ]
+    },
+    {
+      "id": "powerpoint#preview-vs-live",
+      "docId": "powerpoint",
+      "type": "doc",
+      "title": "PowerPoint Slide Control",
+      "navLabel": "PowerPoint Slide Control",
+      "section": "Preview vs Live Slides",
+      "category": "Core Workflows",
+      "url": "/docs/powerpoint/#preview-vs-live",
+      "content": "Previewing a slide never exposes it to your audience. Consider a common scenario during a talk:\nYour audience is currently watching Slide 3 (marked with the green LIVE badge in the filmstrip). Someone asks a question that relates to Slide 5 . You click Slide 5 in the filmstrip to inspect it inside your orange SELECTED SLIDE preview panel. The audience still sees Slide 3. When you are ready, click Take Slide —Slide 5 immediately appears inside SwitchCast Presentation Output .",
+      "keywords": [
+        "powerpoint",
+        "pptx",
+        "slides",
+        "slide control",
+        "filmstrip",
+        "thumbnail",
+        "preview",
+        "live",
+        "take slide",
+        "next slide",
+        "previous slide",
+        "live controls",
+        "static deck",
+        "animated slideshow",
+        "multiple decks"
+      ],
+      "minVersion": "1.3.0",
+      "featureIds": [
+        "powerpoint-sources"
+      ]
+    },
+    {
+      "id": "powerpoint#taking-and-advancing",
+      "docId": "powerpoint",
+      "type": "doc",
+      "title": "PowerPoint Slide Control",
+      "navLabel": "PowerPoint Slide Control",
+      "section": "Taking & Advancing Slides",
+      "category": "Core Workflows",
+      "url": "/docs/powerpoint/#taking-and-advancing",
+      "content": "Jump to any previewed slide: Click the slide thumbnail in SLIDE FILMSTRIP , then click Take Slide . If that deck is already live, SwitchCast jumps directly to that slide; otherwise it starts or switches the presentation to that deck at the chosen slide.\nStep live without changing your preview: Use Previous Slide and Next Slide under LIVE CONTROLS . For a PowerPoint Live (Animated) deck, these buttons advance slide animations as well as slides.\nAdvance while working in another app: When a PowerPoint deck is the active live source, SwitchDeck automatically shows a contextual slide row with Previous Slide , progress text ( Slide X of Y or PowerPoint Live ), and Next Slide .\nNote (Slide State Continuity):\nIf you switch away from a PowerPoint deck to show a live browser window or video, then return to that deck later, SwitchCast remembers the slide index you were on so you can pick up right where you left off.",
+      "keywords": [
+        "powerpoint",
+        "pptx",
+        "slides",
+        "slide control",
+        "filmstrip",
+        "thumbnail",
+        "preview",
+        "live",
+        "take slide",
+        "next slide",
+        "previous slide",
+        "live controls",
+        "static deck",
+        "animated slideshow",
+        "multiple decks",
+        "taking",
+        "advancing"
+      ],
+      "minVersion": "1.3.0",
+      "featureIds": [
+        "powerpoint-sources"
+      ]
+    },
+    {
+      "id": "powerpoint#multiple-decks",
+      "docId": "powerpoint",
+      "type": "doc",
+      "title": "PowerPoint Slide Control",
+      "navLabel": "PowerPoint Slide Control",
+      "section": "Switching Between Multiple Decks",
+      "category": "Core Workflows",
+      "url": "/docs/powerpoint/#multiple-decks",
+      "content": "You can import more than one .pptx deck into the Source Rack . While Deck A is live on air, use the Deck dropdown inside Slide Control to inspect slides in Deck B privately. When it is time to transition, select the slide you want from Deck B and click Take Slide —the audience output switches smoothly through the same shared window.\nIf no decks are imported yet, Slide Control displays a quick Go to Sources button so you can import your first presentation.",
+      "keywords": [
+        "powerpoint",
+        "pptx",
+        "slides",
+        "slide control",
+        "filmstrip",
+        "thumbnail",
+        "preview",
+        "live",
+        "take slide",
+        "next slide",
+        "previous slide",
+        "live controls",
+        "static deck",
+        "animated slideshow",
+        "multiple decks",
+        "switching",
+        "between",
+        "multiple",
+        "decks"
+      ],
+      "minVersion": "1.3.0",
+      "featureIds": [
+        "powerpoint-sources"
+      ]
+    },
+    {
+      "id": "switching-modes#overview",
+      "docId": "switching-modes",
+      "type": "doc",
+      "title": "Switching Modes",
+      "navLabel": "Switching Modes",
+      "section": "Overview",
+      "category": "Core Workflows",
+      "url": "/docs/switching-modes/",
+      "content": "Compare Live Only (L), Active + Live (A+L), and Active Only (A) switching modes and learn how each behaves for windows, displays, media, and slides.",
+      "keywords": [
+        "switching mode",
+        "switch mode",
+        "live only",
+        "active + live",
+        "active only",
+        "a+l",
+        "focus",
+        "window activation",
+        "stage",
+        "preview mode",
+        "settings mismatch"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": []
+    },
+    {
+      "id": "switching-modes#mode-overview",
+      "docId": "switching-modes",
+      "type": "doc",
+      "title": "Switching Modes",
+      "navLabel": "Switching Modes",
+      "section": "The Three Switching Modes",
+      "category": "Core Workflows",
+      "url": "/docs/switching-modes/#mode-overview",
+      "content": "Switching modes control two separate actions when you select or activate a source:\n(1) whether SwitchCast brings that application window to the front on your desktop ( Active ), and\n(2) whether SwitchCast sends that source to your audience in SwitchCast Presentation Output ( Live ).\nBadge\nMode Name\nDesktop Window Focus\nAudience Output\nL\nLive Only (L) (default)\nDoes not change focus\nSwitches immediately to the chosen source\nA+L\nActive + Live (A+L)\nBrings the target app window to the front\nSwitches immediately to the chosen source\nA\nActive Only (A)\nBrings the target app window (or Presentation Output) to the front\nDoes not change what the audience sees",
+      "keywords": [
+        "switching mode",
+        "switch mode",
+        "live only",
+        "active + live",
+        "active only",
+        "a+l",
+        "focus",
+        "window activation",
+        "stage",
+        "preview mode",
+        "settings mismatch",
+        "the",
+        "three",
+        "switching",
+        "modes"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "core-capture"
+      ]
+    },
+    {
+      "id": "switching-modes#live-only",
+      "docId": "switching-modes",
+      "type": "doc",
+      "title": "Switching Modes",
+      "navLabel": "Switching Modes",
+      "section": "Live Only (L)",
+      "category": "Core Workflows",
+      "url": "/docs/switching-modes/#live-only",
+      "content": "What it does: Switches SwitchCast Presentation Output to the selected source without changing which window has keyboard and mouse focus on your computer.\nWhen to use it: Ideal when you are typing notes, monitoring chat, or preparing your next action in another window while changing what attendees see in the background.\nExample: You are reading speaker notes in Notepad while advancing from a slide deck to a looping video. With Live Only (L) , the video goes live and your cursor stays right inside Notepad.",
+      "keywords": [
+        "switching mode",
+        "switch mode",
+        "live only",
+        "active + live",
+        "active only",
+        "a+l",
+        "focus",
+        "window activation",
+        "stage",
+        "preview mode",
+        "settings mismatch",
+        "live",
+        "only"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "core-capture"
+      ]
+    },
+    {
+      "id": "switching-modes#active-and-live",
+      "docId": "switching-modes",
+      "type": "doc",
+      "title": "Switching Modes",
+      "navLabel": "Switching Modes",
+      "section": "Active + Live (A+L)",
+      "category": "Core Workflows",
+      "url": "/docs/switching-modes/#active-and-live",
+      "content": "What it does: For application windows, SwitchCast brings that app window to the foreground and switches the audience output to it, keeping SwitchDeck pinned on top.\nWhen to use it: Best for live software demonstrations where you want to interact with the app (click buttons, scroll, type) the instant the audience sees it.\nExample: You are showing slides and need to demo a web browser next. With Active + Live (A+L) , switching to the browser puts Chrome both in front of your audience and ready under your mouse.",
+      "keywords": [
+        "switching mode",
+        "switch mode",
+        "live only",
+        "active + live",
+        "active only",
+        "a+l",
+        "focus",
+        "window activation",
+        "stage",
+        "preview mode",
+        "settings mismatch",
+        "active",
+        "live"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "core-capture"
+      ]
+    },
+    {
+      "id": "switching-modes#active-only",
+      "docId": "switching-modes",
+      "type": "doc",
+      "title": "Switching Modes",
+      "navLabel": "Switching Modes",
+      "section": "Active Only (A)",
+      "category": "Core Workflows",
+      "url": "/docs/switching-modes/#active-only",
+      "content": "What it does: Focuses the target window on your desktop without altering the live audience stream.\nWhen to use it: Useful when you want to log in, scroll to the right section, or prepare an app backstage while the audience keeps watching the previous source (or a paused frame).\nExample: Your audience is still watching your welcome slide. You switch to a spreadsheet using Active Only (A) , scroll to the exact chart you need, and then switch to A+L or L to take it live.",
+      "keywords": [
+        "switching mode",
+        "switch mode",
+        "live only",
+        "active + live",
+        "active only",
+        "a+l",
+        "focus",
+        "window activation",
+        "stage",
+        "preview mode",
+        "settings mismatch",
+        "active",
+        "only"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "core-capture"
+      ]
+    },
+    {
+      "id": "switching-modes#behavior-by-source",
+      "docId": "switching-modes",
+      "type": "doc",
+      "title": "Switching Modes",
+      "navLabel": "Switching Modes",
+      "section": "Behavior by Source Type",
+      "category": "Core Workflows",
+      "url": "/docs/switching-modes/#behavior-by-source",
+      "content": "Source Type\nLive Only (L)\nActive + Live (A+L)\nActive Only (A)\nApplication Window\nSwitches audience output; leaves focus unchanged\nBrings app window to front and switches audience output\nBrings app window to front; audience output unchanged\nDisplay (Monitor)\nSwitches audience output to that monitor\nSwitches audience output (no app window focus)\nLeaves audience output unchanged\nImage / Video / PowerPoint / Camera\nSwitches audience output immediately\nSwitches audience output immediately (no app window focus)\nBrings SwitchCast Presentation Output to front; live source unchanged\nNote: If you select a source that is already active and live, SwitchCast skips reloading it and simply ensures SwitchCast Presentation Output stays visible.",
+      "keywords": [
+        "switching mode",
+        "switch mode",
+        "live only",
+        "active + live",
+        "active only",
+        "a+l",
+        "focus",
+        "window activation",
+        "stage",
+        "preview mode",
+        "settings mismatch",
+        "behavior",
+        "source",
+        "type"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "core-capture"
+      ]
+    },
+    {
+      "id": "switching-modes#where-to-change",
+      "docId": "switching-modes",
+      "type": "doc",
+      "title": "Switching Modes",
+      "navLabel": "Switching Modes",
+      "section": "Where to Change Switching Mode",
+      "category": "Core Workflows",
+      "url": "/docs/switching-modes/#where-to-change",
+      "content": "Click the mode badge button ( L , A+L , or A ) directly on SwitchDeck to open the Switching Mode popup menu and choose:\nActive + Live (A+L) — Focus app window & switch live output\nActive Only (A) — Focus app window without changing output\nLive Only (L) — Switch live output without focusing app\nNote (Known UI Discrepancy in v1.6.0 Settings):\nIn SwitchCast v1.6.0 , the radio button list under Settings → Presenter → Source Switching Mode has a label-order mismatch relative to the underlying mode values. Until that is corrected in a future SwitchCast desktop release, always change and verify your switching mode using the Switching Mode button on SwitchDeck ( L / A+L / A ), which reflects the true active mode.",
+      "keywords": [
+        "switching mode",
+        "switch mode",
+        "live only",
+        "active + live",
+        "active only",
+        "a+l",
+        "focus",
+        "window activation",
+        "stage",
+        "preview mode",
+        "settings mismatch",
+        "where",
+        "change",
+        "switching",
+        "mode"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "core-capture"
+      ]
+    },
+    {
+      "id": "presenter-controls#overview",
+      "docId": "presenter-controls",
+      "type": "doc",
+      "title": "SwitchDeck Presenter Controls",
+      "navLabel": "SwitchDeck Controls",
+      "section": "Overview",
+      "category": "Presenter Tools",
+      "url": "/docs/presenter-controls/",
+      "content": "Master the floating SwitchDeck toolbar: source switching, collapsible control groups, Freeze vs Blackout, contextual slide/video controls, and auto-hide.",
+      "keywords": [
+        "switchdeck",
+        "presenter dock",
+        "dock",
+        "floating bar",
+        "pause",
+        "freeze",
+        "blackout",
+        "privacy",
+        "cursor",
+        "fullscreen",
+        "auto hide",
+        "hover handle",
+        "stop presentation",
+        "confirmation",
+        "queued sources",
+        "tools group"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "presenter-dock-legacy",
+        "switchdeck-redesign",
+        "presentation-cursor-toggle"
+      ]
+    },
+    {
+      "id": "presenter-controls#opening-switchdeck",
+      "docId": "presenter-controls",
+      "type": "doc",
+      "title": "SwitchDeck Presenter Controls",
+      "navLabel": "SwitchDeck Controls",
+      "section": "Opening & Positioning SwitchDeck",
+      "category": "Presenter Tools",
+      "url": "/docs/presenter-controls/#opening-switchdeck",
+      "content": "SwitchDeck (window title: SwitchCast Presenter Dock ) is SwitchCast's compact, always-on-top floating control bar. It opens automatically when you start presenting (when Auto-Open Presenter Dock is on in Settings). You can also toggle it manually by clicking Presenter Dock on the Dashboard or pressing Ctrl + Shift + D .\nSwitchDeck is designed not to steal keyboard or mouse focus when shown above other applications, so you can keep presenting in PowerPoint, a browser, or a demo app without interruption.",
+      "keywords": [
+        "switchdeck",
+        "presenter dock",
+        "dock",
+        "floating bar",
+        "pause",
+        "freeze",
+        "blackout",
+        "privacy",
+        "cursor",
+        "fullscreen",
+        "auto hide",
+        "hover handle",
+        "stop presentation",
+        "confirmation",
+        "queued sources",
+        "tools group",
+        "opening",
+        "positioning"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "presenter-dock-legacy"
+      ]
+    },
+    {
+      "id": "presenter-controls#control-reference",
+      "docId": "presenter-controls",
+      "type": "doc",
+      "title": "SwitchDeck Presenter Controls",
+      "navLabel": "SwitchDeck Controls",
+      "section": "Labeled Control Reference",
+      "category": "Presenter Tools",
+      "url": "/docs/presenter-controls/#control-reference",
+      "content": "Diagram: Overview of the collapsible SwitchDeck control groups and top-edge auto-hide handle..\nSwitchDeck organizes controls into always-visible source navigation plus three collapsible groups ( Presentation , Tools , and Navigation ).\nGroup\nControl / Button\nWhat It Does\nStatus\nStatus pill\nDisplays LIVE , PAUSED , BLACKOUT , STARTING… , ERROR , or STANDBY .\nSource Navigation (always visible)\nPrevious / Next Source chevrons\nSteps backward or forward through your queued sources.\nSource Navigation\nActive Source dropdown\nOpens the Queued Sources menu to switch straight to any item or unqueue an item via its remove checkbox.\nSource Navigation\nMode badge ( L / A+L / A )\nOpens the Switching Mode popup menu. See Switching Modes .\nPresentation (expanded by default)\nPause / Resume\nFreezes the audience output on the current frame (and pauses active video playback).\nPresentation\nStop",
+      "keywords": [
+        "switchdeck",
+        "presenter dock",
+        "dock",
+        "floating bar",
+        "pause",
+        "freeze",
+        "blackout",
+        "privacy",
+        "cursor",
+        "fullscreen",
+        "auto hide",
+        "hover handle",
+        "stop presentation",
+        "confirmation",
+        "queued sources",
+        "tools group",
+        "labeled",
+        "control",
+        "reference"
+      ],
+      "minVersion": "unknown",
+      "featureIds": [
+        "presentation-cursor-toggle"
+      ]
+    },
+    {
+      "id": "presenter-controls#freeze-vs-blackout",
+      "docId": "presenter-controls",
+      "type": "doc",
+      "title": "SwitchDeck Presenter Controls",
+      "navLabel": "SwitchDeck Controls",
+      "section": "Pause/Freeze vs Blackout",
+      "category": "Presenter Tools",
+      "url": "/docs/presenter-controls/#freeze-vs-blackout",
+      "content": "Both Pause and Blackout give you privacy backstage, but your audience sees something very different:\nFeature\nPause / Freeze ( Ctrl + Shift + P )\nBlackout ( Ctrl + Shift + B )\nWhat the audience sees\nThe last frame stays visible , frozen in place, with a PAUSED — Content Frozen pill in the output window.\nA 100% solid black screen covering everything on the output canvas.\nVideo playback\nPauses the active video.\nPauses the active video; resumes when leaving Blackout if it was previously active.\nBest time to use it\nHolding a chart or slide steady while you briefly navigate backstage or prepare the next app.\nTaking a break, handling sensitive logins/messages, or redirecting attention to the speaker.",
+      "keywords": [
+        "switchdeck",
+        "presenter dock",
+        "dock",
+        "floating bar",
+        "pause",
+        "freeze",
+        "blackout",
+        "privacy",
+        "cursor",
+        "fullscreen",
+        "auto hide",
+        "hover handle",
+        "stop presentation",
+        "confirmation",
+        "queued sources",
+        "tools group"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "presenter-dock-legacy"
+      ]
+    },
+    {
+      "id": "presenter-controls#contextual-controls",
+      "docId": "presenter-controls",
+      "type": "doc",
+      "title": "SwitchDeck Presenter Controls",
+      "navLabel": "SwitchDeck Controls",
+      "section": "PowerPoint & Video Dock Controls",
+      "category": "Presenter Tools",
+      "url": "/docs/presenter-controls/#contextual-controls",
+      "content": "SwitchDeck reveals extra controls automatically when those source types are live on air:\nWhen PowerPoint is live: Shows a slide bar with Previous Slide , progress readout ( Slide X of Y or PowerPoint Live ), and Next Slide .\nWhen Video is live: Shows a transport bar with Seek −10s , Play / Pause / Replay Video , Seek +10s , current time code ( mm:ss / mm:ss ), and Mute / Unmute Video Audio .",
+      "keywords": [
+        "switchdeck",
+        "presenter dock",
+        "dock",
+        "floating bar",
+        "pause",
+        "freeze",
+        "blackout",
+        "privacy",
+        "cursor",
+        "fullscreen",
+        "auto hide",
+        "hover handle",
+        "stop presentation",
+        "confirmation",
+        "queued sources",
+        "tools group",
+        "powerpoint",
+        "video",
+        "controls"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "presenter-dock-legacy"
+      ]
+    },
+    {
+      "id": "presenter-controls#auto-hide",
+      "docId": "presenter-controls",
+      "type": "doc",
+      "title": "SwitchDeck Presenter Controls",
+      "navLabel": "SwitchDeck Controls",
+      "section": "Auto-Hide & Top-Edge Reveal Handle",
+      "category": "Presenter Tools",
+      "url": "/docs/presenter-controls/#auto-hide",
+      "content": "Click the Hide SwitchDeck button ( — ) to clear SwitchDeck off your desktop while keeping your presentation live. A compact dark pill with a downward chevron appears centered along the top edge of your screen ( 120 × 20 DIPs). Move your mouse over that top-edge pill to reveal SwitchDeck again immediately without stealing focus.",
+      "keywords": [
+        "switchdeck",
+        "presenter dock",
+        "dock",
+        "floating bar",
+        "pause",
+        "freeze",
+        "blackout",
+        "privacy",
+        "cursor",
+        "fullscreen",
+        "auto hide",
+        "hover handle",
+        "stop presentation",
+        "confirmation",
+        "queued sources",
+        "tools group",
+        "auto-hide",
+        "top-edge",
+        "reveal",
+        "handle"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "presenter-dock-legacy"
+      ]
+    },
+    {
+      "id": "presenter-controls#closing-safely",
+      "docId": "presenter-controls",
+      "type": "doc",
+      "title": "SwitchDeck Presenter Controls",
+      "navLabel": "SwitchDeck Controls",
+      "section": "Stopping & Closing SwitchDeck",
+      "category": "Presenter Tools",
+      "url": "/docs/presenter-controls/#closing-safely",
+      "content": "Clicking the close button ( × ) while a presentation is live opens a centered confirmation dialog titled \"Stop presentation and close Dock?\" with two options:\nCancel: Keeps your presentation running and SwitchDeck open.\nStop & Close: Ends the presentation cleanly, closes SwitchCast Presentation Output and presenter tools, and brings back the main Dashboard.\nIf no presentation is active, closing SwitchDeck dismisses it immediately and returns focus to the Dashboard.",
+      "keywords": [
+        "switchdeck",
+        "presenter dock",
+        "dock",
+        "floating bar",
+        "pause",
+        "freeze",
+        "blackout",
+        "privacy",
+        "cursor",
+        "fullscreen",
+        "auto hide",
+        "hover handle",
+        "stop presentation",
+        "confirmation",
+        "queued sources",
+        "tools group",
+        "stopping",
+        "closing"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "presenter-dock-legacy"
+      ]
+    },
+    {
+      "id": "annotations#overview",
+      "docId": "annotations",
+      "type": "doc",
+      "title": "Live Drawing & Annotations",
+      "navLabel": "Drawing & Annotations",
+      "section": "Overview",
+      "category": "Presenter Tools",
+      "url": "/docs/annotations/",
+      "content": "Draw directly on screen with Pencil, Ballpen, Highlighter, and Eraser tools, pick colors and stroke widths, clear strokes, and understand capture visibility.",
+      "keywords": [
+        "drawing",
+        "annotation",
+        "annotations",
+        "pencil",
+        "ballpen",
+        "highlighter",
+        "eraser",
+        "pointer mode",
+        "colors",
+        "stroke width",
+        "thickness",
+        "undo",
+        "redo",
+        "clear all",
+        "esc",
+        "ctrl+shift+a",
+        "wda_excludefromcapture",
+        "overlay"
+      ],
+      "minVersion": "1.5.5",
+      "featureIds": [
+        "live-annotations"
+      ]
+    },
+    {
+      "id": "annotations#opening-drawing-tools",
+      "docId": "annotations",
+      "type": "doc",
+      "title": "Live Drawing & Annotations",
+      "navLabel": "Drawing & Annotations",
+      "section": "Opening Drawing Tools",
+      "category": "Presenter Tools",
+      "url": "/docs/annotations/#opening-drawing-tools",
+      "content": "Live annotations let you circle items, underline text, and highlight details directly over your demonstrated app or PowerPoint slideshow without modifying your files.\nTo open the floating SwitchCast Drawing Tools toolbar, click the Drawing Tools button inside SwitchDeck → Tools . By default, the vertical toolbar appears near the left edge of your presenter monitor and can be dragged anywhere using its top grip handle. Its position is remembered for the current session.\nYou can also toggle Draw mode directly using the global shortcut Ctrl + Shift + A .",
+      "keywords": [
+        "drawing",
+        "annotation",
+        "annotations",
+        "pencil",
+        "ballpen",
+        "highlighter",
+        "eraser",
+        "pointer mode",
+        "colors",
+        "stroke width",
+        "thickness",
+        "undo",
+        "redo",
+        "clear all",
+        "esc",
+        "ctrl+shift+a",
+        "wda_excludefromcapture",
+        "overlay",
+        "opening",
+        "tools"
+      ],
+      "minVersion": "1.5.5",
+      "featureIds": [
+        "live-annotations"
+      ]
+    },
+    {
+      "id": "annotations#tools-and-styles",
+      "docId": "annotations",
+      "type": "doc",
+      "title": "Live Drawing & Annotations",
+      "navLabel": "Drawing & Annotations",
+      "section": "Tools, Colors & Stroke Widths",
+      "category": "Presenter Tools",
+      "url": "/docs/annotations/#tools-and-styles",
+      "content": "Diagram: Pick a drawing tool to draw live; press Esc or right-click to return to Pointer Mode..\nExact toolbar controls verified in v1.6.0:\nTool Button\nBehavior\nPointer Mode (Esc)\nPass-through mode. Mouse clicks go straight to the underlying app while your existing drawings remain visible.\nPencil (Fine stroke)\nFine ink stroke (width capped at 2.5px for crisp detail).\nBallpen (Smooth opaque)\nSolid opaque drawing line using the full selected stroke width.\nHighlighter (Translucent marker)\nSemi-transparent marker (45% opacity, flat edge, minimum width 16px ) for highlighting text without hiding it.\nEraser (Remove strokes)\nRemoves whole strokes that intersect the eraser area ( 24px radius).\nDrawing Color Palette\nClick the color swatch button ( Drawing Color ) to pick from 7 verified colors:\nRed ( #FF3B30 )\nYellow ( #FFCC00 )\nGreen ( #34C759 )\nBlue ( #007AFF )\nPurple ( #AF52DE )\nWhite ( #FFFFFF )\nBlack ( #1C1C1E )\nStroke Width",
+      "keywords": [
+        "drawing",
+        "annotation",
+        "annotations",
+        "pencil",
+        "ballpen",
+        "highlighter",
+        "eraser",
+        "pointer mode",
+        "colors",
+        "stroke width",
+        "thickness",
+        "undo",
+        "redo",
+        "clear all",
+        "esc",
+        "ctrl+shift+a",
+        "wda_excludefromcapture",
+        "overlay",
+        "tools",
+        "stroke",
+        "widths"
+      ],
+      "minVersion": "1.5.5",
+      "featureIds": [
+        "live-annotations"
+      ]
+    },
+    {
+      "id": "annotations#drawing-workflow",
+      "docId": "annotations",
+      "type": "doc",
+      "title": "Live Drawing & Annotations",
+      "navLabel": "Drawing & Annotations",
+      "section": "Drawing & Exiting Draw Mode",
+      "category": "Presenter Tools",
+      "url": "/docs/annotations/#drawing-workflow",
+      "content": "Select a drawing tool\nClick Pencil , Ballpen , Highlighter , or Eraser . Selecting any drawing tool automatically enters Draw mode—your mouse now draws over the presentation source instead of clicking through.\nDraw on your content\nClick and drag over the window or slideshow. SwitchCast keeps SwitchDeck , the Drawing Tools toolbar, and the Music Player clickable even while Draw mode is active.\nExit Draw mode to use your app again\nDo any of the following:\nClick Pointer Mode (Esc) on the toolbar.\nPress Esc on your keyboard.\nRight-click anywhere on the drawing overlay.\nPress Ctrl + Shift + A .\nYou should see: Normal mouse clicking returns to your app, and your annotations stay visible on screen.\nSwitchCast also exits Draw mode automatically when you stop presenting, turn on Blackout, have no active source, or minimize/close the tracked window.",
+      "keywords": [
+        "drawing",
+        "annotation",
+        "annotations",
+        "pencil",
+        "ballpen",
+        "highlighter",
+        "eraser",
+        "pointer mode",
+        "colors",
+        "stroke width",
+        "thickness",
+        "undo",
+        "redo",
+        "clear all",
+        "esc",
+        "ctrl+shift+a",
+        "wda_excludefromcapture",
+        "overlay",
+        "exiting",
+        "draw",
+        "mode"
+      ],
+      "minVersion": "1.5.5",
+      "featureIds": [
+        "live-annotations"
+      ]
+    },
+    {
+      "id": "annotations#undo-clear-persistence",
+      "docId": "annotations",
+      "type": "doc",
+      "title": "Live Drawing & Annotations",
+      "navLabel": "Drawing & Annotations",
+      "section": "Undo, Redo, Clear All & Persistence",
+      "category": "Presenter Tools",
+      "url": "/docs/annotations/#undo-clear-persistence",
+      "content": "Undo: Removes the most recent stroke or action (button tooltip notes Ctrl+Z , though use the toolbar button reliably since a dedicated keyboard handler inside the toolbar is not confirmed).\nRedo: Restores an undone stroke (button tooltip notes Ctrl+Y ; click the toolbar button directly).\nClear All: Clears every drawing on the current source or slide. Clearing is undoable via the Undo button.\nMinimize / Close Toolbar: Hides or closes the toolbar without deleting your strokes for the current session.\nMemory-only storage: Annotations live in memory for the current session and are not saved to disk when you close SwitchCast.",
+      "keywords": [
+        "drawing",
+        "annotation",
+        "annotations",
+        "pencil",
+        "ballpen",
+        "highlighter",
+        "eraser",
+        "pointer mode",
+        "colors",
+        "stroke width",
+        "thickness",
+        "undo",
+        "redo",
+        "clear all",
+        "esc",
+        "ctrl+shift+a",
+        "wda_excludefromcapture",
+        "overlay",
+        "clear",
+        "all",
+        "persistence"
+      ],
+      "minVersion": "1.5.5",
+      "featureIds": [
+        "live-annotations"
+      ]
+    },
+    {
+      "id": "annotations#source-zoom-behavior",
+      "docId": "annotations",
+      "type": "doc",
+      "title": "Live Drawing & Annotations",
+      "navLabel": "Drawing & Annotations",
+      "section": "Behavior Across Sources & Region Zoom",
+      "category": "Presenter Tools",
+      "url": "/docs/annotations/#source-zoom-behavior",
+      "content": "Isolated per source and slide: Each source keeps its own separate drawings and undo/redo history. For PowerPoint decks, each slide has its own separate annotation layer. Switching sources swaps cleanly to that source's drawings instead of leaving stray marks over unrelated content.\nWorks with Region Zoom: In v1.6.0, annotations inside SwitchCast Presentation Output magnify, pan, and clip together with zoomed content, with stroke thickness scaled proportionally.\nSource availability note: The desktop drawing overlay activates for captured application windows, monitors, and live PowerPoint slideshow windows. Camera, Video, and Image sources do not use the desktop overlay.",
+      "keywords": [
+        "drawing",
+        "annotation",
+        "annotations",
+        "pencil",
+        "ballpen",
+        "highlighter",
+        "eraser",
+        "pointer mode",
+        "colors",
+        "stroke width",
+        "thickness",
+        "undo",
+        "redo",
+        "clear all",
+        "esc",
+        "ctrl+shift+a",
+        "wda_excludefromcapture",
+        "overlay",
+        "behavior",
+        "across",
+        "sources",
+        "region",
+        "zoom"
+      ],
+      "minVersion": "1.5.5",
+      "featureIds": [
+        "live-annotations"
+      ]
+    },
+    {
+      "id": "annotations#capture-visibility",
+      "docId": "annotations",
+      "type": "doc",
+      "title": "Live Drawing & Annotations",
+      "navLabel": "Drawing & Annotations",
+      "section": "Screen Capture Visibility Caveats",
+      "category": "Presenter Tools",
+      "url": "/docs/annotations/#capture-visibility",
+      "content": "Note (Floating Toolbar vs Drawing Overlay):\nThe transparent drawing overlay itself is excluded from Windows screen capture (so strokes aren't captured twice). However, the floating SwitchCast Drawing Tools toolbar window is not excluded from full-display capture in v1.6.0. If you capture an entire monitor or take standard Windows screenshots, the toolbar can appear in the capture. Share only the SwitchCast Presentation Output window in meeting apps.",
+      "keywords": [
+        "drawing",
+        "annotation",
+        "annotations",
+        "pencil",
+        "ballpen",
+        "highlighter",
+        "eraser",
+        "pointer mode",
+        "colors",
+        "stroke width",
+        "thickness",
+        "undo",
+        "redo",
+        "clear all",
+        "esc",
+        "ctrl+shift+a",
+        "wda_excludefromcapture",
+        "overlay",
+        "screen",
+        "capture",
+        "visibility",
+        "caveats"
+      ],
+      "minVersion": "1.5.5",
+      "featureIds": [
+        "live-annotations"
+      ]
+    },
+    {
+      "id": "region-zoom#overview",
+      "docId": "region-zoom",
+      "type": "doc",
+      "title": "Region Zoom",
+      "navLabel": "Region Zoom",
+      "section": "Overview",
+      "category": "Presenter Tools",
+      "url": "/docs/region-zoom/",
+      "content": "Magnify part of an application or screen during software demos using the Region Zoom toolbar, adjustable handles, lock mode, and click-through overlay.",
+      "keywords": [
+        "region zoom",
+        "zoom",
+        "magnify",
+        "select region",
+        "edit region",
+        "lock",
+        "unlock",
+        "apply zoom",
+        "reset zoom",
+        "resize handles",
+        "click-through",
+        "software demo",
+        "small text",
+        "annotations",
+        "enter",
+        "esc"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": [
+        "region-zoom"
+      ]
+    },
+    {
+      "id": "region-zoom#what-is-region-zoom",
+      "docId": "region-zoom",
+      "type": "doc",
+      "title": "Region Zoom",
+      "navLabel": "Region Zoom",
+      "section": "What Region Zoom Does",
+      "category": "Presenter Tools",
+      "url": "/docs/region-zoom/#what-is-region-zoom",
+      "content": "Diagram: Frame any area on your screen with 8 resize handles and press Enter to magnify it for your audience..\nRegion Zoom lets you magnify a chosen rectangle of your active source inside SwitchCast Presentation Output without changing Windows display scaling or shrinking your working window.\nExample: You are demonstrating a dense software dashboard, spreadsheet, or code editor during a webinar. Remote viewers on laptops cannot read the tiny menu numbers. With Region Zoom, you draw a box around just the table you are explaining—your audience sees a crisp zoomed-in view while you continue clicking normally inside the original app.",
+      "keywords": [
+        "region zoom",
+        "zoom",
+        "magnify",
+        "select region",
+        "edit region",
+        "lock",
+        "unlock",
+        "apply zoom",
+        "reset zoom",
+        "resize handles",
+        "click-through",
+        "software demo",
+        "small text",
+        "annotations",
+        "enter",
+        "esc",
+        "what",
+        "region",
+        "does"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": [
+        "region-zoom"
+      ]
+    },
+    {
+      "id": "region-zoom#toolbar-reference",
+      "docId": "region-zoom",
+      "type": "doc",
+      "title": "Region Zoom",
+      "navLabel": "Region Zoom",
+      "section": "Region Zoom Toolbar Controls",
+      "category": "Presenter Tools",
+      "url": "/docs/region-zoom/#toolbar-reference",
+      "content": "Once a presentation is live, click Region Zoom inside SwitchDeck → Tools to open the floating SwitchCast Region Zoom Tools toolbar (default position: right edge of your presenter monitor).\nButton / Control\nWhat It Does\nSelect Region\nOpens interactive selection mode so you can drag a rectangle over the area to magnify.\nEdit Region\nRe-opens resize handles on an existing or pending region (disabled when locked or when no region exists).\nLock / Unlock Region\nLocks the region to prevent accidental edits and keeps mouse clicks passing through to your app. Unlock to resize or reposition.\nZoom In (+)\nTightens the zoom rectangle around its center (magnifies further, down to 5% normalized area).\nZoom Out (−)\nExpands the zoom rectangle around its center (resets zoom automatically when expanded back to nearly full frame).\nZoom Level Badge\nDisplays the current magnification estimate (for example, 2.0x ) while zoom is active.\nApply Pending Zoom",
+      "keywords": [
+        "region zoom",
+        "zoom",
+        "magnify",
+        "select region",
+        "edit region",
+        "lock",
+        "unlock",
+        "apply zoom",
+        "reset zoom",
+        "resize handles",
+        "click-through",
+        "software demo",
+        "small text",
+        "annotations",
+        "enter",
+        "esc",
+        "region",
+        "toolbar",
+        "controls"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": [
+        "region-zoom"
+      ]
+    },
+    {
+      "id": "region-zoom#how-to-zoom",
+      "docId": "region-zoom",
+      "type": "doc",
+      "title": "Region Zoom",
+      "navLabel": "Region Zoom",
+      "section": "Selecting & Applying a Zoom Region",
+      "category": "Presenter Tools",
+      "url": "/docs/region-zoom/#how-to-zoom",
+      "content": "Start presenting and open Region Zoom\nRegion Zoom requires an active presentation. Open SwitchDeck → Tools → Region Zoom .\nClick Select Region and drag over the target area\nDrag to draw an orange rectangle over the area you want your audience to see up close. Drag inside the rectangle to move it, or use the 8 resize handles around its border to fine-tune the framing. Right-click or press Esc to cancel selection.\nYou should see: An orange outline highlighting your target area with the rest of the source gently dimmed on your screen (audience view has not changed yet).\nApply the zoom\nPress Enter or click Apply Pending Zoom on the toolbar.\nYou should see: SwitchCast Presentation Output smoothly magnifies to show only the selected region, and the toolbar displays the magnification badge (e.g., 2.0x ).\nAdjust or return to normal view\nUse Zoom In (+) / Zoom Out (−) or Edit Region to reframe.",
+      "keywords": [
+        "region zoom",
+        "zoom",
+        "magnify",
+        "select region",
+        "edit region",
+        "lock",
+        "unlock",
+        "apply zoom",
+        "reset zoom",
+        "resize handles",
+        "click-through",
+        "software demo",
+        "small text",
+        "annotations",
+        "enter",
+        "esc",
+        "selecting",
+        "applying",
+        "region"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": [
+        "region-zoom"
+      ]
+    },
+    {
+      "id": "region-zoom#passive-tracking",
+      "docId": "region-zoom",
+      "type": "doc",
+      "title": "Region Zoom",
+      "navLabel": "Region Zoom",
+      "section": "Lock, Click-Through & App Tracking",
+      "category": "Presenter Tools",
+      "url": "/docs/region-zoom/#passive-tracking",
+      "content": "After applying zoom on an application window or monitor source, SwitchCast keeps a passive click-through overlay showing the orange frame and dimmed exterior for your reference only. All mouse clicks and keyboard typing pass right through to the original app so you can keep working normally.\nApplication-scoped tracking: For a captured application window, if you switch to an unrelated app (like email or chat) or minimize the captured window, SwitchCast automatically hides the orange frame overlay until you bring the captured app back to the foreground.\nExcluded from capture: Both the SwitchCast Region Zoom Tools toolbar and the desktop zoom overlay enforce Windows capture exclusion ( WDA_EXCLUDEFROMCAPTURE ), so they stay private and invisible in screenshots and full-display captures.",
+      "keywords": [
+        "region zoom",
+        "zoom",
+        "magnify",
+        "select region",
+        "edit region",
+        "lock",
+        "unlock",
+        "apply zoom",
+        "reset zoom",
+        "resize handles",
+        "click-through",
+        "software demo",
+        "small text",
+        "annotations",
+        "enter",
+        "esc",
+        "app",
+        "tracking"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": [
+        "region-zoom"
+      ]
+    },
+    {
+      "id": "region-zoom#zoom-with-annotations",
+      "docId": "region-zoom",
+      "type": "doc",
+      "title": "Region Zoom",
+      "navLabel": "Region Zoom",
+      "section": "Using Region Zoom with Drawings",
+      "category": "Presenter Tools",
+      "url": "/docs/region-zoom/#zoom-with-annotations",
+      "content": "In v1.6.0, live annotations sit inside the zoomed output container in SwitchCast Presentation Output . When you zoom in on a region that has drawings, your annotations magnify, move, and clip cleanly alongside the zoomed content, with proportional stroke scaling.\nNote (Tip When Using Both Toolbars Together):\nWhen using Drawing Tools in Draw mode, exit Draw mode ( Esc or Pointer Mode ) before clicking buttons on the Region Zoom toolbar so your clicks reach the zoom controls directly.",
+      "keywords": [
+        "region zoom",
+        "zoom",
+        "magnify",
+        "select region",
+        "edit region",
+        "lock",
+        "unlock",
+        "apply zoom",
+        "reset zoom",
+        "resize handles",
+        "click-through",
+        "software demo",
+        "small text",
+        "annotations",
+        "enter",
+        "esc",
+        "using",
+        "region",
+        "with",
+        "drawings"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": [
+        "region-zoom"
+      ]
+    },
+    {
+      "id": "region-zoom#fallback-selector",
+      "docId": "region-zoom",
+      "type": "doc",
+      "title": "Region Zoom",
+      "navLabel": "Region Zoom",
+      "section": "Fallback Selector Window",
+      "category": "Presenter Tools",
+      "url": "/docs/region-zoom/#fallback-selector",
+      "content": "For non-window sources (such as PowerPoint , Camera , Video , or Image ), or if your system prevents the transparent desktop overlay from excluding itself from capture, SwitchCast automatically opens the dedicated Region Zoom — Presenter Only window ( 960 × 620 ). Drag or resize the rectangle inside that preview window, then click Apply Zoom (or press Enter ), Reset Zoom , or Cancel (Esc) .",
+      "keywords": [
+        "region zoom",
+        "zoom",
+        "magnify",
+        "select region",
+        "edit region",
+        "lock",
+        "unlock",
+        "apply zoom",
+        "reset zoom",
+        "resize handles",
+        "click-through",
+        "software demo",
+        "small text",
+        "annotations",
+        "enter",
+        "esc",
+        "fallback",
+        "selector",
+        "window"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": [
+        "region-zoom"
+      ]
+    },
+    {
+      "id": "media-and-audio#overview",
+      "docId": "media-and-audio",
+      "type": "doc",
+      "title": "Music & Media Playback",
+      "navLabel": "Music & Media",
+      "section": "Overview",
+      "category": "Presenter Tools",
+      "url": "/docs/media-and-audio/",
+      "content": "Import audio tracks, manage playlists, use the compact floating Music Player, control video playback, and share system audio in meeting apps.",
+      "keywords": [
+        "music",
+        "audio",
+        "playlists",
+        "mp3",
+        "wav",
+        "flac",
+        "ogg",
+        "m4a",
+        "aac",
+        "wma",
+        "floating music player",
+        "volume",
+        "mute",
+        "shuffle",
+        "repeat",
+        "video playback",
+        "loop",
+        "seek",
+        "share system audio",
+        "playlists.json"
+      ],
+      "minVersion": "1.4.0",
+      "featureIds": [
+        "background-music",
+        "floating-music-player"
+      ]
+    },
+    {
+      "id": "media-and-audio#supported-formats",
+      "docId": "media-and-audio",
+      "type": "doc",
+      "title": "Music & Media Playback",
+      "navLabel": "Music & Media",
+      "section": "Supported Audio & Video Formats",
+      "category": "Presenter Tools",
+      "url": "/docs/media-and-audio/#supported-formats",
+      "content": "Verified directly from SwitchCast's file pickers in v1.6.0:\nMedia Type\nWhere Added\nSupported Extensions\nBackground Music (Audio)\nMusic & Playlists → Import Audio\n.mp3 , .wav , .wma , .m4a , .aac , .flac , .ogg\nPresentation Videos\nSources → Add Source → Video\n.mp4 , .m4v , .wmv , .mov , .avi , .mkv",
+      "keywords": [
+        "music",
+        "audio",
+        "playlists",
+        "mp3",
+        "wav",
+        "flac",
+        "ogg",
+        "m4a",
+        "aac",
+        "wma",
+        "floating music player",
+        "volume",
+        "mute",
+        "shuffle",
+        "repeat",
+        "video playback",
+        "loop",
+        "seek",
+        "share system audio",
+        "playlists.json",
+        "supported",
+        "video",
+        "formats"
+      ],
+      "minVersion": "1.4.0",
+      "featureIds": [
+        "background-music"
+      ]
+    },
+    {
+      "id": "media-and-audio#managing-playlists",
+      "docId": "media-and-audio",
+      "type": "doc",
+      "title": "Music & Media Playback",
+      "navLabel": "Music & Media",
+      "section": "Creating & Managing Playlists",
+      "category": "Presenter Tools",
+      "url": "/docs/media-and-audio/#managing-playlists",
+      "content": "Open Music & Playlists in the left sidebar to build walk-in music, break tracks, or background beds.\nCreate or choose a playlist\nSwitchCast provides a Default Playlist . Click New Playlist / Add Playlist to create additional playlists (for example, \"Walk-In Music\" or \"Q&A Background\" ). You can also rename, delete (audio files on your disk are never deleted), or reload playlists.\nImport audio files\nSelect a playlist and click Import Audio . Choose one or more supported audio files. Duplicate paths within the same playlist are skipped automatically. If a file is later moved or deleted, SwitchCast marks it as Missing File .\nOrder tracks & set your active playlist\nUse the up/down arrows to reorder tracks, the trash button to remove a track from the playlist, and click Set Active so the playlist displays the ON AIR PLAYLIST badge. Playlists save locally to %LOCALAPPDATA%\\SwitchCast\\playlists.json .",
+      "keywords": [
+        "music",
+        "audio",
+        "playlists",
+        "mp3",
+        "wav",
+        "flac",
+        "ogg",
+        "m4a",
+        "aac",
+        "wma",
+        "floating music player",
+        "volume",
+        "mute",
+        "shuffle",
+        "repeat",
+        "video playback",
+        "loop",
+        "seek",
+        "share system audio",
+        "playlists.json",
+        "creating",
+        "managing"
+      ],
+      "minVersion": "1.4.0",
+      "featureIds": [
+        "background-music"
+      ]
+    },
+    {
+      "id": "media-and-audio#floating-music-player",
+      "docId": "media-and-audio",
+      "type": "doc",
+      "title": "Music & Media Playback",
+      "navLabel": "Music & Media",
+      "section": "Using the Floating Music Player",
+      "category": "Presenter Tools",
+      "url": "/docs/media-and-audio/#floating-music-player",
+      "content": "During a live session, click Music & Playlists inside SwitchDeck → Tools to toggle the compact floating SwitchCast Music & Playlists window (fixed 360 × 420 DIPs, opens in the lower-right corner of your presenter monitor).\nMain Player View: Shows Now Playing info, seek slider, Shuffle / Previous / Play-Pause / Next / Repeat controls, Mute + Volume slider, and the scrollable CURRENT PLAYLIST QUEUE . (Stop is available on the main Music & Playlists page.)\nPlaylists & Tracks View: Click View Playlists & Tracks in the header to browse DEFAULT PLAYLIST and USER-CREATED PLAYLISTS , switch active playlists, import tracks, or create a new playlist right from the floating window.\nHide without stopping music: Hiding or minimizing the floating Music Player keeps playback running seamlessly in the background.",
+      "keywords": [
+        "music",
+        "audio",
+        "playlists",
+        "mp3",
+        "wav",
+        "flac",
+        "ogg",
+        "m4a",
+        "aac",
+        "wma",
+        "floating music player",
+        "volume",
+        "mute",
+        "shuffle",
+        "repeat",
+        "video playback",
+        "loop",
+        "seek",
+        "share system audio",
+        "playlists.json",
+        "using",
+        "the",
+        "floating",
+        "player"
+      ],
+      "minVersion": "1.5.5",
+      "featureIds": [
+        "floating-music-player"
+      ]
+    },
+    {
+      "id": "media-and-audio#video-playback",
+      "docId": "media-and-audio",
+      "type": "doc",
+      "title": "Music & Media Playback",
+      "navLabel": "Music & Media",
+      "section": "Controlling Presentation Videos",
+      "category": "Presenter Tools",
+      "url": "/docs/media-and-audio/#video-playback",
+      "content": "Videos added through Sources → Add Source → Video play directly inside SwitchCast Presentation Output —no external media player opens.\nFrom the Dashboard (VIDEO ON AIR bar): Play Video / Pause Video / Replay Video , Restart , Loop: On / Off , Mute , and Volume (0–100%).\nFrom SwitchDeck: Contextual row with Seek −10s , Play / Pause / Replay , Seek +10s , time code ( mm:ss / mm:ss ), and Mute / Unmute Video Audio .",
+      "keywords": [
+        "music",
+        "audio",
+        "playlists",
+        "mp3",
+        "wav",
+        "flac",
+        "ogg",
+        "m4a",
+        "aac",
+        "wma",
+        "floating music player",
+        "volume",
+        "mute",
+        "shuffle",
+        "repeat",
+        "video playback",
+        "loop",
+        "seek",
+        "share system audio",
+        "playlists.json",
+        "controlling",
+        "presentation",
+        "videos"
+      ],
+      "minVersion": "1.4.0",
+      "featureIds": [
+        "background-music"
+      ]
+    },
+    {
+      "id": "media-and-audio#music-vs-video-audio",
+      "docId": "media-and-audio",
+      "type": "doc",
+      "title": "Music & Media Playback",
+      "navLabel": "Music & Media",
+      "section": "Background Music vs Video Audio",
+      "category": "Presenter Tools",
+      "url": "/docs/media-and-audio/#music-vs-video-audio",
+      "content": "Diagram: Background music runs independently of presentation video audio..\nSwitchCast uses two completely separate audio players so your walk-in music and video clips never fight each other:\nBackground Music plays independently of whatever visual source is on air, with its own saved volume (default 50% ) and mute toggle.\nPresentation Video Audio plays only with the active video source and has its own saved volume (default 100% ) and mute toggle.\nWhen you trigger Pause or Blackout , the active video pauses automatically; background music continues running independently unless you pause it in the Music Player or Dashboard strip. Stopping the presentation stops both video and background music.",
+      "keywords": [
+        "music",
+        "audio",
+        "playlists",
+        "mp3",
+        "wav",
+        "flac",
+        "ogg",
+        "m4a",
+        "aac",
+        "wma",
+        "floating music player",
+        "volume",
+        "mute",
+        "shuffle",
+        "repeat",
+        "video playback",
+        "loop",
+        "seek",
+        "share system audio",
+        "playlists.json",
+        "background",
+        "video"
+      ],
+      "minVersion": "1.4.0",
+      "featureIds": [
+        "background-music"
+      ]
+    },
+    {
+      "id": "media-and-audio#audio-routing-limits",
+      "docId": "media-and-audio",
+      "type": "doc",
+      "title": "Music & Media Playback",
+      "navLabel": "Music & Media",
+      "section": "Sharing Audio in Online Meetings",
+      "category": "Presenter Tools",
+      "url": "/docs/media-and-audio/#audio-routing-limits",
+      "content": "Note (Enable System Audio Sharing in Your Meeting App):\nSwitchCast plays both background music and presentation video audio through your default Windows audio output device . It does not install a virtual audio cable or send audio directly into meeting apps.\nTo let Zoom, Google Meet, or Microsoft Teams participants hear videos or music, you must enable your conferencing app's system audio sharing option (for example, \"Share sound\" , \"Include computer sound\" , or \"Share system audio\" ). Test audio before your live event!",
+      "keywords": [
+        "music",
+        "audio",
+        "playlists",
+        "mp3",
+        "wav",
+        "flac",
+        "ogg",
+        "m4a",
+        "aac",
+        "wma",
+        "floating music player",
+        "volume",
+        "mute",
+        "shuffle",
+        "repeat",
+        "video playback",
+        "loop",
+        "seek",
+        "share system audio",
+        "playlists.json",
+        "sharing",
+        "online",
+        "meetings"
+      ],
+      "minVersion": "1.4.0",
+      "featureIds": [
+        "background-music"
+      ]
+    },
+    {
+      "id": "shortcuts#overview",
+      "docId": "shortcuts",
+      "type": "doc",
+      "title": "Keyboard Shortcuts",
+      "navLabel": "Keyboard Shortcuts",
+      "section": "Overview",
+      "category": "Reference & Help",
+      "url": "/docs/shortcuts/",
+      "content": "Complete verified reference of all 11 default global SwitchCast shortcuts, context-specific keys, Settings lookup, and conflict behavior.",
+      "keywords": [
+        "keyboard shortcuts",
+        "hotkeys",
+        "ctrl+shift",
+        "global hotkeys",
+        "conflicts",
+        "reset to defaults",
+        "esc",
+        "enter",
+        "settings shortcuts"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "global-shortcuts",
+        "hotkey-draw-mode"
+      ]
+    },
+    {
+      "id": "shortcuts#global-shortcuts",
+      "docId": "shortcuts",
+      "type": "doc",
+      "title": "Keyboard Shortcuts",
+      "navLabel": "Keyboard Shortcuts",
+      "section": "Default Global Shortcuts",
+      "category": "Reference & Help",
+      "url": "/docs/shortcuts/#global-shortcuts",
+      "content": "These 11 shortcuts work system-wide—even while another application (like Chrome, PowerPoint, or Zoom) is in the foreground—as long as Enable Global Hotkeys is turned on under Settings → Presenter .\nAction\nDefault Shortcut\nExplanation\nNext Presentation Source\nCtrl + Shift + →\nSwitches presentation to the next queued source.\nPrevious Presentation Source\nCtrl + Shift + ←\nSwitches presentation to the previous queued source.\nToggle Pause / Freeze Frame\nCtrl + Shift + P\nFreezes the current audience frame or resumes live output.\nToggle Privacy Blackout\nCtrl + Shift + B\nCovers output with a solid black privacy curtain or restores it.\nStop Presenting\nCtrl + Shift + S\nStops the live presentation and closes Presentation Output.\nShow / Hide Presenter Dock\nCtrl + Shift + D\nToggles visibility of the floating SwitchDeck toolbar.\nToggle Screen Annotation Draw Mode\nCtrl + Shift + A\nToggles live desktop drawing mode over your demonstrated app.",
+      "keywords": [
+        "keyboard shortcuts",
+        "hotkeys",
+        "ctrl+shift",
+        "global hotkeys",
+        "conflicts",
+        "reset to defaults",
+        "esc",
+        "enter",
+        "settings shortcuts",
+        "default",
+        "global",
+        "shortcuts"
+      ],
+      "minVersion": "unknown",
+      "featureIds": [
+        "hotkey-draw-mode"
+      ]
+    },
+    {
+      "id": "shortcuts#context-shortcuts",
+      "docId": "shortcuts",
+      "type": "doc",
+      "title": "Keyboard Shortcuts",
+      "navLabel": "Keyboard Shortcuts",
+      "section": "Context-Specific Keys",
+      "category": "Reference & Help",
+      "url": "/docs/shortcuts/#context-shortcuts",
+      "content": "These keys work only while the corresponding window or overlay is active:\nKey\nWhere It Works\nAction\nEsc\nDrawing overlay (Draw mode)\nExits Draw mode and returns to Pointer pass-through mode.\nEnter\nRegion Zoom selection / fallback selector\nApplies the selected zoom region live to Presentation Output.\nEsc\nRegion Zoom selection / fallback selector\nCancels interactive selection or closes the selector without applying.\nEsc\nPresentation Output (Fullscreen)\nExits borderless fullscreen back to windowed mode.",
+      "keywords": [
+        "keyboard shortcuts",
+        "hotkeys",
+        "ctrl+shift",
+        "global hotkeys",
+        "conflicts",
+        "reset to defaults",
+        "esc",
+        "enter",
+        "settings shortcuts",
+        "context-specific",
+        "keys"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "global-shortcuts"
+      ]
+    },
+    {
+      "id": "shortcuts#enabling-and-conflicts",
+      "docId": "shortcuts",
+      "type": "doc",
+      "title": "Keyboard Shortcuts",
+      "navLabel": "Keyboard Shortcuts",
+      "section": "Viewing, Disabling & Conflicts",
+      "category": "Reference & Help",
+      "url": "/docs/shortcuts/#enabling-and-conflicts",
+      "content": "Viewing shortcuts in the app: Open Settings → Shortcuts and type in \"Filter shortcuts by name or keys…\" to search the list. In v1.6.0, shortcuts in the Settings UI are read-only reference badges (no interactive key-rebinding UI is available yet).\nTurning off all global hotkeys: Open Settings → Presenter and toggle Enable Global Hotkeys off if another app conflicts with them.\nIf another app already uses a shortcut: Windows refuses to register that specific binding. SwitchCast continues running normally—the other shortcuts keep working, and you can still trigger every action from SwitchDeck or the Dashboard .",
+      "keywords": [
+        "keyboard shortcuts",
+        "hotkeys",
+        "ctrl+shift",
+        "global hotkeys",
+        "conflicts",
+        "reset to defaults",
+        "esc",
+        "enter",
+        "settings shortcuts",
+        "viewing",
+        "disabling"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": [
+        "global-shortcuts"
+      ]
+    },
+    {
+      "id": "settings#overview",
+      "docId": "settings",
+      "type": "doc",
+      "title": "Settings & Customization",
+      "navLabel": "Settings",
+      "section": "Overview",
+      "category": "Reference & Help",
+      "url": "/docs/settings/",
+      "content": "Reference for every verified option in SwitchCast Settings: General, Appearance, Window, Presenter, Shortcuts, Diagnostics & Logs, and Performance.",
+      "keywords": [
+        "settings",
+        "general",
+        "appearance",
+        "theme",
+        "window",
+        "presenter",
+        "shortcuts",
+        "diagnostics",
+        "logs",
+        "performance",
+        "rendering mode",
+        "warp",
+        "direct3d",
+        "gpu presentation",
+        "telemetry",
+        "external display"
+      ],
+      "minVersion": null,
+      "featureIds": [
+        "local-diagnostics",
+        "adaptive-rendering"
+      ]
+    },
+    {
+      "id": "settings#general-appearance",
+      "docId": "settings",
+      "type": "doc",
+      "title": "Settings & Customization",
+      "navLabel": "Settings",
+      "section": "General & Appearance",
+      "category": "Reference & Help",
+      "url": "/docs/settings/#general-appearance",
+      "content": "Section\nSetting / Item\nDefault & Description\nGeneral & About\nApp info, OS & Privacy badge\nRead-only details showing SwitchCast version, creator, framework info, website link, and local-only offline architecture summary.\nAppearance & Theme\nApp Theme\nSystem (default) , Light , or Dark . Controls the color theme of the SwitchCast interface.",
+      "keywords": [
+        "settings",
+        "general",
+        "appearance",
+        "theme",
+        "window",
+        "presenter",
+        "shortcuts",
+        "diagnostics",
+        "logs",
+        "performance",
+        "rendering mode",
+        "warp",
+        "direct3d",
+        "gpu presentation",
+        "telemetry",
+        "external display"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "settings#window-preferences",
+      "docId": "settings",
+      "type": "doc",
+      "title": "Settings & Customization",
+      "navLabel": "Settings",
+      "section": "Window Preferences",
+      "category": "Reference & Help",
+      "url": "/docs/settings/#window-preferences",
+      "content": "Remember Window Dimensions (default: Enabled ): Saves your main SwitchCast window size and restores it the next time you launch the app.",
+      "keywords": [
+        "settings",
+        "general",
+        "appearance",
+        "theme",
+        "window",
+        "presenter",
+        "shortcuts",
+        "diagnostics",
+        "logs",
+        "performance",
+        "rendering mode",
+        "warp",
+        "direct3d",
+        "gpu presentation",
+        "telemetry",
+        "external display",
+        "preferences"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "settings#presenter-settings",
+      "docId": "settings",
+      "type": "doc",
+      "title": "Settings & Customization",
+      "navLabel": "Settings",
+      "section": "Presenter Controls & Display Detection",
+      "category": "Reference & Help",
+      "url": "/docs/settings/#presenter-settings",
+      "content": "Setting\nDefault\nWhat It Controls\nEnable Global Hotkeys\nOn\nEnables or disables system-wide keyboard shortcuts when SwitchCast is in the background.\nAuto-Open Presenter Dock\nOn\nAutomatically opens SwitchDeck whenever you start presenting.\nDock Always on Top\nOn\nKeeps SwitchDeck floating above fullscreen windows and demo apps.\nSource Switching Mode\nLive Only\nControls window focus vs live output on switch. See the warning below about v1.6.0 radio button order.\nAuto-Detect External Display\nOn\nAutomatically routes SwitchCast Presentation Output to a connected projector, TV, or extended monitor.\nAutomatically Fullscreen on External Display\nOn\nEnters borderless fullscreen automatically when placed on an external display (available when Auto-Detect is on).\nPreferred Presentation Display\nAuto (Recommended)\nLet SwitchCast pick the extended display automatically, or choose a specific monitor if you use 3+ displays.",
+      "keywords": [
+        "settings",
+        "general",
+        "appearance",
+        "theme",
+        "window",
+        "presenter",
+        "shortcuts",
+        "diagnostics",
+        "logs",
+        "performance",
+        "rendering mode",
+        "warp",
+        "direct3d",
+        "gpu presentation",
+        "telemetry",
+        "external display",
+        "controls",
+        "display",
+        "detection"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "settings#shortcuts-diagnostics",
+      "docId": "settings",
+      "type": "doc",
+      "title": "Settings & Customization",
+      "navLabel": "Settings",
+      "section": "Shortcuts, Diagnostics & Logs",
+      "category": "Reference & Help",
+      "url": "/docs/settings/#shortcuts-diagnostics",
+      "content": "Shortcuts: Searchable list of default global shortcuts plus Reset to Defaults . See Keyboard Shortcuts .\nDiagnostics & Logs: 100% offline local incident history showing Recent Incidents , Last Recorded Error , and Log Storage Location . Buttons include Open Logs Folder , Refresh Incidents , Clear Incident History , and per-incident View Report / Copy . Nothing is uploaded automatically.",
+      "keywords": [
+        "settings",
+        "general",
+        "appearance",
+        "theme",
+        "window",
+        "presenter",
+        "shortcuts",
+        "diagnostics",
+        "logs",
+        "performance",
+        "rendering mode",
+        "warp",
+        "direct3d",
+        "gpu presentation",
+        "telemetry",
+        "external display"
+      ],
+      "minVersion": "1.3.0",
+      "featureIds": [
+        "local-diagnostics"
+      ]
+    },
+    {
+      "id": "settings#performance-rendering",
+      "docId": "settings",
+      "type": "doc",
+      "title": "Settings & Customization",
+      "navLabel": "Settings",
+      "section": "Performance & Adaptive Rendering",
+      "category": "Reference & Help",
+      "url": "/docs/settings/#performance-rendering",
+      "content": "Most users can leave Performance settings at their defaults. Adjust them only when running inside a remote desktop, virtual machine, or on older graphics hardware:\nSetting\nDefault\nWhat It Does\nRendering Mode\nAuto (Recommended)\nAuto picks Direct3D 11 hardware rendering on capable GPUs and falls back to WARP software rasterization when needed. Choose Prefer Hardware for dedicated GPUs, or Compatibility Mode (WARP) if you see driver glitches, blank output in VMs, or Remote Desktop issues.\nGPU-Resident Presentation (EXPERIMENTAL)\nOff\nEnables the Direct3D 11 SwapChainPanel output path instead of the default SoftwareBitmap compatibility path. Can only be toggled when no presentation is active.\nEnable Performance Telemetry\nOff\nShows live in-memory metrics (CPU, RAM, Output/Preview FPS, dropped frames, switch latency) while the Settings page is open. Zero data is written to disk or sent over the network.\nRefresh Hardware Info\nButton",
+      "keywords": [
+        "settings",
+        "general",
+        "appearance",
+        "theme",
+        "window",
+        "presenter",
+        "shortcuts",
+        "diagnostics",
+        "logs",
+        "performance",
+        "rendering mode",
+        "warp",
+        "direct3d",
+        "gpu presentation",
+        "telemetry",
+        "external display",
+        "adaptive",
+        "rendering"
+      ],
+      "minVersion": "1.5.0",
+      "featureIds": [
+        "adaptive-rendering"
+      ]
+    },
+    {
+      "id": "settings#local-data-paths",
+      "docId": "settings",
+      "type": "doc",
+      "title": "Settings & Customization",
+      "navLabel": "Settings",
+      "section": "Local Data & Log Storage Paths",
+      "category": "Reference & Help",
+      "url": "/docs/settings/#local-data-paths",
+      "content": "Both the Installer and Portable ZIP share these local folders on your Windows user profile:\nPath\nContents\n%LOCALAPPDATA%\\SwitchCast\\settings.json\nUser preferences and hotkey bindings\n%LOCALAPPDATA%\\SwitchCast\\playlists.json\nSaved music playlists and track references\n%LOCALAPPDATA%\\SwitchCast\\Logs\\\nDaily logs ( switchcast-YYYYMMDD.log ) and incident reports ( incident-*.json / .txt )\n%LOCALAPPDATA%\\SwitchCast\\Sessions\\\nLocal session diagnostics JSON files\n%TEMP%\\SwitchCast\\PowerPointCache\\\nCached PNG slide renders for static PowerPoint decks",
+      "keywords": [
+        "settings",
+        "general",
+        "appearance",
+        "theme",
+        "window",
+        "presenter",
+        "shortcuts",
+        "diagnostics",
+        "logs",
+        "performance",
+        "rendering mode",
+        "warp",
+        "direct3d",
+        "gpu presentation",
+        "telemetry",
+        "external display",
+        "local",
+        "data",
+        "log",
+        "storage",
+        "paths"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "troubleshooting#overview",
+      "docId": "troubleshooting",
+      "type": "doc",
+      "title": "Troubleshooting",
+      "navLabel": "Troubleshooting",
+      "section": "Overview",
+      "category": "Reference & Help",
+      "url": "/docs/troubleshooting/",
+      "content": "Every issue below follows the same quick checklist. Try the steps in order—none of them require disabling antivirus software or modifying Windows system security.\nApplication Window Not Appearing\nProblem\nAn app you want to present does not show up inside Add Source → Application Windows .\nPossible Cause\nThe app was opened after the dialog loaded, is minimized to the system tray, or is running as a background process without a normal window.\nWhat to Try\nRestore the app so it is visible on your desktop (not minimized).\nClick Refresh inside the Add Source dialog.\nClear any text inside Filter available sources… .\nExpected Result\nThe open application window appears in the list and can be selected and added to the queue.\nWhen to Report\nIf a standard visible desktop window still never appears after clicking Refresh, copy a diagnostic report from Settings → Diagnostics & Logs and open an issue on GitHub Issues .",
+      "keywords": [
+        "troubleshooting",
+        "problem",
+        "fix",
+        "black screen",
+        "blank",
+        "window missing",
+        "minimized",
+        "powerpoint",
+        "projector",
+        "audio",
+        "no sound",
+        "video",
+        "switchdeck missing",
+        "hotkeys not working",
+        "slow",
+        "lag",
+        "warp",
+        "download"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "faq#overview",
+      "docId": "faq",
+      "type": "doc",
+      "title": "Frequently Asked Questions",
+      "navLabel": "FAQ",
+      "section": "Overview",
+      "category": "Reference & Help",
+      "url": "/docs/faq/",
+      "content": "Straightforward answers about pricing, offline privacy, projectors, Zoom/Google Meet/Teams, multiple PowerPoint decks, updates, and Installer vs Portable.",
+      "keywords": [
+        "faq",
+        "questions",
+        "free",
+        "internet",
+        "offline",
+        "projector",
+        "zoom",
+        "google meet",
+        "teams",
+        "privacy",
+        "recording",
+        "upload",
+        "updates",
+        "installer",
+        "portable"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "faq#general-faq",
+      "docId": "faq",
+      "type": "doc",
+      "title": "Frequently Asked Questions",
+      "navLabel": "FAQ",
+      "section": "General & Privacy",
+      "category": "Reference & Help",
+      "url": "/docs/faq/#general-faq",
+      "content": "Is SwitchCast free?\nYes. SwitchCast is free to download and use on Windows with no account, subscription, or license key required. An optional \"Buy me a coffee\" link in the app sidebar supports ongoing development.\nDoes SwitchCast require an internet connection?\nNo. You only need internet access to download SwitchCast or updates from GitHub Releases. Everything inside the desktop app runs locally and offline.\nDoes SwitchCast upload or record my screen?\nNo. SwitchCast operates 100% offline and locally. It does not upload frames, record your screen to cloud storage, or send remote telemetry. Even diagnostic logs stay strictly in %LOCALAPPDATA%\\SwitchCast\\Logs\\ on your computer.",
+      "keywords": [
+        "faq",
+        "questions",
+        "free",
+        "internet",
+        "offline",
+        "projector",
+        "zoom",
+        "google meet",
+        "teams",
+        "privacy",
+        "recording",
+        "upload",
+        "updates",
+        "installer",
+        "portable",
+        "general"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "faq#presenting-faq",
+      "docId": "faq",
+      "type": "doc",
+      "title": "Frequently Asked Questions",
+      "navLabel": "FAQ",
+      "section": "Presenting & Compatibility",
+      "category": "Reference & Help",
+      "url": "/docs/faq/#presenting-faq",
+      "content": "Can I use SwitchCast without a projector or second monitor?\nYes. SwitchCast works on a single laptop screen. You can open SwitchCast Presentation Output alongside your meeting app and share that window directly without needing any external hardware.\nCan I use SwitchCast with Zoom, Google Meet, or Microsoft Teams?\nYes. Because SwitchCast presents everything through a normal Windows window titled SwitchCast Presentation Output , it works with any conferencing platform that supports sharing a single window. No plugin is required.\nCan I share only the presentation output window?\nYes—that is the recommended workflow. When sharing a single window in your meeting app, select SwitchCast Presentation Output . Your audience will not see your Dashboard, Source Rack, SwitchDeck bar, or private apps.\nCan I use multiple PowerPoint presentations in one session?\nYes.",
+      "keywords": [
+        "faq",
+        "questions",
+        "free",
+        "internet",
+        "offline",
+        "projector",
+        "zoom",
+        "google meet",
+        "teams",
+        "privacy",
+        "recording",
+        "upload",
+        "updates",
+        "installer",
+        "portable",
+        "presenting",
+        "compatibility"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "faq#downloads-faq",
+      "docId": "faq",
+      "type": "doc",
+      "title": "Frequently Asked Questions",
+      "navLabel": "FAQ",
+      "section": "Downloads & Updates",
+      "category": "Reference & Help",
+      "url": "/docs/faq/#downloads-faq",
+      "content": "What is the difference between the Installer and Portable version?\nThe Installer  installs SwitchCast per-user, adds a Start Menu shortcut (plus optional Desktop shortcut), and supports clean upgrades and uninstallation through Windows Settings. The Portable ZIP  simply extracts to any folder and runs without installing. Both share the same local settings and playlists folder ( %LOCALAPPDATA%\\SwitchCast\\ ).\nWhere can I download updates and previous versions?\nVisit the SwitchCast Releases page or the official GitHub Releases portal . You can download the latest release (currently v1.6.0 ) and verify SHA-256 checksums for every package.\nDoes uninstalling SwitchCast delete my playlists or presentations?\nNo. Uninstalling removes only the SwitchCast program files and shortcuts. Your original videos, images, PowerPoint files, audio tracks, and your local settings/playlists in %LOCALAPPDATA%\\SwitchCast\\ are preserved.",
+      "keywords": [
+        "faq",
+        "questions",
+        "free",
+        "internet",
+        "offline",
+        "projector",
+        "zoom",
+        "google meet",
+        "teams",
+        "privacy",
+        "recording",
+        "upload",
+        "updates",
+        "installer",
+        "portable",
+        "downloads"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "glossary#overview",
+      "docId": "glossary",
+      "type": "doc",
+      "title": "Glossary",
+      "navLabel": "Glossary",
+      "section": "Overview",
+      "category": "Reference & Help",
+      "url": "/docs/glossary/",
+      "content": "Plain-language definitions of SwitchCast terms including Source, Presentation Output, Preview, Live, SwitchDeck, Freeze, Blackout, and Region Zoom.",
+      "keywords": [
+        "glossary",
+        "terms",
+        "definitions",
+        "source",
+        "presentation output",
+        "preview",
+        "live",
+        "switchdeck",
+        "freeze",
+        "blackout",
+        "region zoom",
+        "warp"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "glossary#core-terms",
+      "docId": "glossary",
+      "type": "doc",
+      "title": "Glossary",
+      "navLabel": "Glossary",
+      "section": "Core Concepts",
+      "category": "Reference & Help",
+      "url": "/docs/glossary/#core-terms",
+      "content": "Term\nPlain-Language Meaning\nSource\nAny item you queue to show your audience—an application window, monitor display, PowerPoint deck ( .pptx ), camera/webcam, video, or image.\nSource Rack\nThe visual grid of 16:9 thumbnail cards inside the Sources tab (introduced in v1.6.0), adjustable from 2 to 6 cards per row.\nPresentation Output\nThe single clean window ( SwitchCast Presentation Output ) that displays whatever you send live. Share this window in meetings or place it on a projector.\nPreview\nContent you are inspecting privately before showing it to the audience—for example, selecting a slide inside Slide Control (orange border) before clicking Take Slide .\nLive\nContent currently visible to your audience inside SwitchCast Presentation Output , marked with a green LIVE badge.\nStandby\nThe clean \"Ready to Present\" screen shown in SwitchCast Presentation Output before any source is sent live.",
+      "keywords": [
+        "glossary",
+        "terms",
+        "definitions",
+        "source",
+        "presentation output",
+        "preview",
+        "live",
+        "switchdeck",
+        "freeze",
+        "blackout",
+        "region zoom",
+        "warp",
+        "core",
+        "concepts"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "glossary#presenter-tool-terms",
+      "docId": "glossary",
+      "type": "doc",
+      "title": "Glossary",
+      "navLabel": "Glossary",
+      "section": "Controls & Presenter Tools",
+      "category": "Reference & Help",
+      "url": "/docs/glossary/#presenter-tool-terms",
+      "content": "Term\nPlain-Language Meaning\nSwitchDeck\nThe floating, always-on-top presenter toolbar ( SwitchCast Presenter Dock ) for switching sources, pausing, blackout, fullscreen, and launching presenter tools without returning to the main window.\nFreeze / Pause\nLocks the audience view on the last visible frame (and pauses active videos) so you can move around privately without the screen going black.\nBlackout\nCovers the audience output with a 100% solid black privacy screen (and pauses active videos) during breaks or sensitive moments.\nRegion Zoom\nA presenter tool that magnifies a chosen rectangular area inside SwitchCast Presentation Output so audiences can read small text or UI details.\nStatic Slide Deck\nA PowerPoint presentation rendered into cached PNG images for instant, reliable slide switching without animations.\nPowerPoint Live (Animated)",
+      "keywords": [
+        "glossary",
+        "terms",
+        "definitions",
+        "source",
+        "presentation output",
+        "preview",
+        "live",
+        "switchdeck",
+        "freeze",
+        "blackout",
+        "region zoom",
+        "warp",
+        "controls",
+        "presenter",
+        "tools"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "glossary#technical-terms",
+      "docId": "glossary",
+      "type": "doc",
+      "title": "Glossary",
+      "navLabel": "Glossary",
+      "section": "Technical Terms (Plain Language)",
+      "category": "Reference & Help",
+      "url": "/docs/glossary/#technical-terms",
+      "content": "Term\nPlain-Language Meaning\nSHA-256 Checksum\nA unique digital fingerprint published alongside each release download so you can verify your downloaded file is genuine and uncorrupted.\nWARP (Compatibility Mode)\nA built-in Windows software graphics renderer used as a safe fallback when a PC's graphics driver or virtual machine does not work smoothly with Direct3D 11 hardware rendering.\nCapture Exclusion ( WDA_EXCLUDEFROMCAPTURE )\nA Windows feature that hides private overlays (such as the Region Zoom selector/toolbar and the transparent drawing overlay) from screen captures and screenshots.\nDIPs\nDevice-independent pixels—Windows' way of keeping toolbar and window sizes consistent across standard and high-DPI (4K/Retina-style) displays.",
+      "keywords": [
+        "glossary",
+        "terms",
+        "definitions",
+        "source",
+        "presentation output",
+        "preview",
+        "live",
+        "switchdeck",
+        "freeze",
+        "blackout",
+        "region zoom",
+        "warp",
+        "technical",
+        "plain",
+        "language"
+      ],
+      "minVersion": null,
+      "featureIds": []
+    },
+    {
+      "id": "release:v1.6.0",
+      "docId": "releases",
+      "type": "release",
+      "title": "SwitchCast v1.6.0 Release Notes",
+      "navLabel": "v1.6.0 (Latest)",
+      "section": "Latest Release (December 21, 2026)",
+      "category": "Releases",
+      "url": "/releases/v1.6.0/",
+      "content": "Interactive Presenter Workspace featuring a dedicated PowerPoint Slide Control view, visual Source Rack with categorized Add Source dialog, Region Zoom overlay, and synchronized drawing annotations.\n- Added a dedicated PowerPoint Slide Control workspace with independent preview and live output states.\n- Redesigned Sources into a visual Source Rack grid with adjustable 2-6 column density and a categorized Add Source dialog.\n- Added Region Zoom with a floating toolbar, interactive selection, and persistent application-scoped overlay.\n- Synchronized live drawing annotations and proportional stroke thickness with zoomed Presentation Output.\n- Improved window thumbnail capture using non-intrusive GDI captures and expanded zoom diagnostics.",
+      "keywords": [
+        "release",
+        "version",
+        "v1.6.0",
+        "1.6.0",
+        "changelog",
+        "update",
+        "notes",
+        "latest",
+        "newest",
+        "current"
+      ],
+      "minVersion": "1.6.0",
+      "featureIds": []
+    },
+    {
+      "id": "release:v1.5.5",
+      "docId": "releases",
+      "type": "release",
+      "title": "SwitchCast v1.5.5 Release Notes",
+      "navLabel": "v1.5.5",
+      "section": "Released December 17, 2026",
+      "category": "Releases",
+      "url": "/releases/v1.5.5/",
+      "content": "Modular Presenter Workspace with the redesigned SwitchDeck dock, capture-excluded live desktop annotation overlay, compact floating Music Player, session crash diagnostics, and GPU pipeline stability fixes.\n- Redesigned SwitchDeck (1080 DIPs) with collapsible groups, top-edge hover reveal, and non-stealing focus stability.\n- Added a capture-excluded live desktop annotation overlay with Pointer and Draw input modes.\n- Added a compact floating Music Player (360 x 420 DIPs) with persistent background playback and in-window playlists.\n- Fixed GPU presentation pipeline teardown, swapchain release sequencing, and UI dispatch deadlocks.\n- Lowered minimum window size to 1000 x 620 DIPs with responsive navigation and added session crash diagnostics.",
+      "keywords": [
+        "release",
+        "version",
+        "v1.5.5",
+        "1.5.5",
+        "changelog",
+        "update",
+        "notes"
+      ],
+      "minVersion": "1.5.5",
+      "featureIds": []
+    },
+    {
+      "id": "release:v1.5.0",
+      "docId": "releases",
+      "type": "release",
+      "title": "SwitchCast v1.5.0 Release Notes",
+      "navLabel": "v1.5.0",
+      "section": "Released October 20, 2026",
+      "category": "Releases",
+      "url": "/releases/v1.5.0/",
+      "content": "Automatic rendering optimization for different hardware configurations, zero-copy frame pipeline, self-healing graphics recovery, and live performance monitoring in Settings.\n- Added automatic rendering optimization for different hardware configurations.\n- Improved presentation performance and responsiveness when switching between sources.\n- Added automatic graphics recovery during supported device interruptions.\n- Introduced live performance monitoring in Settings.\n- Improved source selection and floating dock stability.",
+      "keywords": [
+        "release",
+        "version",
+        "v1.5.0",
+        "1.5.0",
+        "changelog",
+        "update",
+        "notes"
+      ],
+      "minVersion": "1.5.0",
+      "featureIds": []
+    },
+    {
+      "id": "release:v1.4.0",
+      "docId": "releases",
+      "type": "release",
+      "title": "SwitchCast v1.4.0 Release Notes",
+      "navLabel": "v1.4.0",
+      "section": "Released October 20, 2026",
+      "category": "Releases",
+      "url": "/releases/v1.4.0/",
+      "content": "Background music playback with custom playlists, SwitchDeck audio controls, responsive queued-only source filtering, and dedicated incident diagnostics in Settings.\n- Added background music playback with custom playlists.\n- Added music and track controls to the Floating Dock.\n- Improved source filtering and queue management.\n- Added dedicated diagnostics management in Settings.\n- Improved audio playback stability.",
+      "keywords": [
+        "release",
+        "version",
+        "v1.4.0",
+        "1.4.0",
+        "changelog",
+        "update",
+        "notes"
+      ],
+      "minVersion": "1.4.0",
+      "featureIds": []
+    },
+    {
+      "id": "release:v1.3.0",
+      "docId": "releases",
+      "type": "release",
+      "title": "SwitchCast v1.3.0 Release Notes",
+      "navLabel": "v1.3.0",
+      "section": "Released October 20, 2026",
+      "category": "Releases",
+      "url": "/releases/v1.3.0/",
+      "content": "PowerPoint slide decks and live slideshow support, USB webcam and camera sources, smart external display automation, and privacy-first local diagnostics.\n- Added PowerPoint presentations and live slideshow support.\n- Added webcam and camera sources.\n- Added automatic external monitor/projector handling.\n- Introduced local diagnostics and error reporting.\n- Improved presentation and dock stability.",
+      "keywords": [
+        "release",
+        "version",
+        "v1.3.0",
+        "1.3.0",
+        "changelog",
+        "update",
+        "notes"
+      ],
+      "minVersion": "1.3.0",
+      "featureIds": []
+    },
+    {
+      "id": "release:v1.2.1",
+      "docId": "releases",
+      "type": "release",
+      "title": "SwitchCast v1.2.1 Release Notes",
+      "navLabel": "v1.2.1",
+      "section": "Released October 10, 2026",
+      "category": "Releases",
+      "url": "/releases/v1.2.1/",
+      "content": "Improved media source activation across switching modes, enhanced Floating Presenter Dock with direct source removal, fixed mixed-source queue navigation, and updated application branding.\n- Improved image and video source activation across different presentation switching modes.\n- Enhanced Floating Presenter Dock with direct source removal and smoother window switching.\n- Fixed Next/Previous navigation across applications, monitors, images, and videos.\n- Updated Windows application branding and improved presentation button feedback.",
+      "keywords": [
+        "release",
+        "version",
+        "v1.2.1",
+        "1.2.1",
+        "changelog",
+        "update",
+        "notes"
+      ],
+      "minVersion": "1.2.1",
+      "featureIds": []
+    },
+    {
+      "id": "release:v1.2.0",
+      "docId": "releases",
+      "type": "release",
+      "title": "SwitchCast v1.2.0 Release Notes",
+      "navLabel": "v1.2.0",
+      "section": "Released October 10, 2026",
+      "category": "Releases",
+      "url": "/releases/v1.2.0/",
+      "content": "Fullscreen presentation output from the Presenter Dock, refined video playback and audio controls, improved dock dragging, and playback timeline stability fixes.\n- Added fullscreen presentation output controlled from the Presenter Dock.\n- Improved video playback controls, seeking, and audio management.\n- Refined Floating Presenter Dock interactions and window dragging.\n- Fixed playback timeline stability issues.",
+      "keywords": [
+        "release",
+        "version",
+        "v1.2.0",
+        "1.2.0",
+        "changelog",
+        "update",
+        "notes"
+      ],
+      "minVersion": "1.2.0",
+      "featureIds": []
+    },
+    {
+      "id": "release:v1.1.0",
+      "docId": "releases",
+      "type": "release",
+      "title": "SwitchCast v1.1.0 Release Notes",
+      "navLabel": "v1.1.0",
+      "section": "Released October 10, 2026",
+      "category": "Releases",
+      "url": "/releases/v1.1.0/",
+      "content": "Direct local image and video presentation sources, unified switching, native video playback inside presentation output, and local audio playback with media controls.\n- Added image and video files as presentation sources.\n- Unified switching between apps, monitors, and media.\n- Added video playback directly inside the presentation output.\n- Introduced local audio playback and media controls.",
+      "keywords": [
+        "release",
+        "version",
+        "v1.1.0",
+        "1.1.0",
+        "changelog",
+        "update",
+        "notes"
+      ],
+      "minVersion": "1.1.0",
+      "featureIds": []
+    },
+    {
+      "id": "release:v1.0.0",
+      "docId": "releases",
+      "type": "release",
+      "title": "SwitchCast v1.0.0 Release Notes",
+      "navLabel": "v1.0.0",
+      "section": "Released October 9, 2026",
+      "category": "Releases",
+      "url": "/releases/v1.0.0/",
+      "content": "Initial Windows release with hardware-accelerated window and monitor capture, dedicated presentation output window, floating presenter dock, and global keyboard shortcuts.\n- Initial Windows release of SwitchCast.\n- Added application window and monitor capture.\n- Introduced one stable presentation output window.\n- Added source switching, floating presenter controls, and keyboard shortcuts.",
+      "keywords": [
+        "release",
+        "version",
+        "v1.0.0",
+        "1.0.0",
+        "changelog",
+        "update",
+        "notes"
+      ],
+      "minVersion": "1.0.0",
+      "featureIds": []
+    }
+  ]
+}

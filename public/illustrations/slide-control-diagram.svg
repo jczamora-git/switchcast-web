@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" fill="none">
+  <rect width="640" height="400" fill="#09090D" />
+  <g stroke="#FFFFFF" stroke-opacity="0.03" stroke-width="1">
+    <path d="M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400" />
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640" />
+  </g>
+
+  <!-- Preview Panel (Left) -->
+  <g transform="translate(46, 58)">
+    <rect width="232" height="176" rx="10" fill="#16161F" stroke="#FF795B" stroke-width="1.8" />
+    <text x="16" y="28" fill="#FF795B" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700">PREVIEW · SLIDE 5</text>
+    <rect x="16" y="42" width="200" height="114" rx="6" fill="#0D0D14" stroke="#FFFFFF" stroke-opacity="0.08" />
+    <rect x="34" y="64" width="90" height="9" rx="4.5" fill="#FF795B" fill-opacity="0.8" />
+    <rect x="34" y="84" width="152" height="6" rx="3" fill="#8990A6" fill-opacity="0.4" />
+    <rect x="34" y="98" width="128" height="6" rx="3" fill="#8990A6" fill-opacity="0.3" />
+    <rect x="34" y="118" width="60" height="22" rx="4" fill="#FF795B" fill-opacity="0.22" stroke="#FF795B" stroke-opacity="0.5" />
+  </g>
+
+  <!-- Center Transition: Take Slide -->
+  <g transform="translate(288, 124)">
+    <line x1="0" y1="22" x2="54" y2="22" stroke="#FF795B" stroke-width="2" />
+    <polygon points="54,17 64,22 54,27" fill="#FF795B" />
+    <rect x="-8" y="-12" width="80" height="22" rx="11" fill="#FF795B" fill-opacity="0.16" stroke="#FF795B" stroke-opacity="0.5" />
+    <text x="32" y="3" text-anchor="middle" fill="#FF795B" font-family="JetBrains Mono, Consolas, monospace" font-size="8.5" font-weight="700">TAKE SLIDE</text>
+  </g>
+
+  <!-- Live Panel (Right) -->
+  <g transform="translate(362, 58)">
+    <rect width="232" height="176" rx="10" fill="#16161F" stroke="#22C55E" stroke-width="1.8" />
+    <circle cx="24" cy="24" r="4" fill="#22C55E" />
+    <text x="35" y="28" fill="#4ADE80" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700">LIVE · SLIDE 3</text>
+    <rect x="16" y="42" width="200" height="114" rx="6" fill="#0D0D14" stroke="#FFFFFF" stroke-opacity="0.08" />
+    <rect x="34" y="64" width="110" height="9" rx="4.5" fill="#EDEDF2" fill-opacity="0.85" />
+    <rect x="34" y="88" width="44" height="50" rx="4" fill="#22C55E" fill-opacity="0.24" stroke="#22C55E" stroke-opacity="0.45" />
+    <rect x="88" y="88" width="108" height="18" rx="4" fill="#8990A6" fill-opacity="0.22" />
+    <rect x="88" y="114" width="84" height="10" rx="3" fill="#8990A6" fill-opacity="0.2" />
+  </g>
+
+  <!-- Horizontal Slide Filmstrip -->
+  <g transform="translate(46, 264)">
+    <rect width="548" height="92" rx="10" fill="#111118" stroke="#FFFFFF" stroke-opacity="0.09" />
+    <text x="16" y="21" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">SLIDE FILMSTRIP</text>
+
+    <rect x="16" y="32" width="80" height="46" rx="5" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <text x="24" y="48" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="9">01</text>
+
+    <rect x="106" y="32" width="80" height="46" rx="5" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <text x="114" y="48" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="9">02</text>
+
+    <rect x="196" y="32" width="80" height="46" rx="5" fill="#16161F" stroke="#22C55E" stroke-width="1.6" />
+    <rect x="204" y="38" width="32" height="13" rx="3" fill="#22C55E" fill-opacity="0.22" />
+    <text x="220" y="48" text-anchor="middle" fill="#4ADE80" font-family="JetBrains Mono, Consolas, monospace" font-size="7.5" font-weight="700">LIVE</text>
+
+    <rect x="286" y="32" width="80" height="46" rx="5" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <text x="294" y="48" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="9">04</text>
+
+    <rect x="376" y="32" width="80" height="46" rx="5" fill="#16161F" stroke="#FF795B" stroke-width="1.6" />
+    <rect x="384" y="38" width="44" height="13" rx="3" fill="#FF795B" fill-opacity="0.2" />
+    <text x="406" y="48" text-anchor="middle" fill="#FF795B" font-family="JetBrains Mono, Consolas, monospace" font-size="7.5" font-weight="700">PREVIEW</text>
+
+    <rect x="466" y="32" width="66" height="46" rx="5" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <text x="474" y="48" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="9">06</text>
+  </g>
+</svg>

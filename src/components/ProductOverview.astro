@@ -1,0 +1,111 @@
+---
+import Icon from './Icon.astro';
+
+const pillars = [
+  {
+    icon: 'monitor' as const,
+    title: 'One Shared Output',
+    description: 'Share a single window in Zoom, Meet, or Teams—never stop and restart screen share when changing content.'
+  },
+  {
+    icon: 'cpu' as const,
+    title: 'Built for Windows',
+    description: 'Self-contained Windows 10/11 (x64) desktop app with automatic external display and projector routing.'
+  },
+  {
+    icon: 'shield' as const,
+    title: '100% Local & Offline',
+    description: 'No cloud accounts, no screen uploads, and no remote telemetry. Your presentations stay on your PC.'
+  }
+];
+---
+
+<section class="overview-section" id="overview" aria-label="Product Overview">
+  <div class="site-container">
+    <div class="overview-shell">
+      {pillars.map((item) => (
+        <div class="overview-cell">
+          <div class="overview-icon">
+            <Icon name={item.icon} size={18} />
+          </div>
+          <div class="overview-body">
+            <h2 class="overview-title">{item.title}</h2>
+            <p class="overview-desc">{item.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .overview-section {
+    padding: 0.75rem 0 clamp(2.5rem, 4.5vw, 3.75rem);
+  }
+
+  .overview-shell {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--sc-border-base);
+    border-radius: var(--radius-sm);
+    background: rgba(22, 22, 31, 0.55);
+    overflow: hidden;
+  }
+
+  .overview-cell {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.35rem 1.5rem;
+    border-right: 1px solid var(--sc-border-subtle);
+  }
+
+  .overview-cell:last-child {
+    border-right: none;
+  }
+
+  .overview-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sc-accent);
+    background: var(--sc-accent-soft);
+    border: 1px solid rgba(255, 121, 91, 0.25);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .overview-title {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ededf2;
+    margin: 0 0 0.25rem;
+    letter-spacing: -0.015em;
+  }
+
+  .overview-desc {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--sc-text-secondary);
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    .overview-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .overview-cell {
+      border-right: none;
+      border-bottom: 1px solid var(--sc-border-subtle);
+    }
+
+    .overview-cell:last-child {
+      border-bottom: none;
+    }
+  }
+</style>

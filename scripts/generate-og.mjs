@@ -288,7 +288,7 @@ async function generateOgImage() {
   <!-- Bottom Copyright / Domain Notice -->
   <g transform="translate(80, 570)">
     <text x="0" y="0" fill="#6b7280" font-family="'Segoe UI', -apple-system, system-ui, Roboto, sans-serif" font-size="14" font-weight="500">
-      https://switchcast.wasmer.app • Developed by John Christopher King Zamora
+      https://switchcast.jeiziproductions.com • Developed by John Christopher King Zamora
     </text>
   </g>
 </svg>

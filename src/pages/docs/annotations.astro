@@ -1,0 +1,151 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import DocsCallout from '../../components/docs/DocsCallout.astro';
+import VisualGuide from '../../components/docs/VisualGuide.astro';
+import AdvancedDetails from '../../components/docs/AdvancedDetails.astro';
+import FeatureAvailability from '../../components/docs/FeatureAvailability.astro';
+---
+
+<DocsLayout
+  slug="annotations"
+  whatYouLearn={[
+    'How to open SwitchCast Drawing Tools and switch between Pointer and drawing tools.',
+    'All verified tools, colors, stroke widths, and clear/undo actions.',
+    'How drawings behave across sources, slides, and Region Zoom.',
+    'Important screen-capture visibility caveats for the floating toolbar.'
+  ]}
+  relatedSlugs={['region-zoom', 'presenter-controls', 'powerpoint', 'shortcuts']}
+>
+  <h2 id="opening-drawing-tools">Opening Drawing Tools</h2>
+  <FeatureAvailability featureId="live-annotations" variant="inline" />
+  <p>
+    Live annotations let you circle items, underline text, and highlight details directly over your demonstrated app or PowerPoint slideshow without modifying your files.
+  </p>
+  <p>
+    To open the floating <code>SwitchCast Drawing Tools</code> toolbar, click the <strong>Drawing Tools</strong> button inside <strong>SwitchDeck → Tools</strong>. By default, the vertical toolbar appears near the left edge of your presenter monitor and can be dragged anywhere using its top grip handle. Its position is remembered for the current session.
+  </p>
+  <p>
+    You can also toggle Draw mode directly using the global shortcut <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>.
+  </p>
+
+  <h2 id="tools-and-styles">Tools, Colors &amp; Stroke Widths</h2>
+  <VisualGuide
+    src="/illustrations/docs/drawing-tools.svg"
+    alt="Diagram of Drawing Tools toolbar with Pointer Mode, Pencil, Ballpen, Highlighter, Eraser, 7 color swatches, Undo, Redo, and Clear All"
+    caption="Pick a drawing tool to draw live; press Esc or right-click to return to Pointer Mode."
+    width={680}
+    height={280}
+    minVersion="1.5.5"
+  />
+  <p>Exact toolbar controls verified in v1.6.0:</p>
+  <div class="docs-table-wrap">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Tool Button</th>
+          <th>Behavior</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pointer Mode (Esc)</strong></td>
+          <td>Pass-through mode. Mouse clicks go straight to the underlying app while your existing drawings remain visible.</td>
+        </tr>
+        <tr>
+          <td><strong>Pencil (Fine stroke)</strong></td>
+          <td>Fine ink stroke (width capped at <code>2.5px</code> for crisp detail).</td>
+        </tr>
+        <tr>
+          <td><strong>Ballpen (Smooth opaque)</strong></td>
+          <td>Solid opaque drawing line using the full selected stroke width.</td>
+        </tr>
+        <tr>
+          <td><strong>Highlighter (Translucent marker)</strong></td>
+          <td>Semi-transparent marker (45% opacity, flat edge, minimum width <code>16px</code>) for highlighting text without hiding it.</td>
+        </tr>
+        <tr>
+          <td><strong>Eraser (Remove strokes)</strong></td>
+          <td>Removes whole strokes that intersect the eraser area (<code>24px</code> radius).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <AdvancedDetails summary="Available color swatches &amp; stroke widths">
+    <h3>Drawing Color Palette</h3>
+    <p>Click the color swatch button (<strong>Drawing Color</strong>) to pick from 7 verified colors:</p>
+    <ul>
+      <li><span class="color-swatch" style="background:#FF3B30"></span><strong>Red</strong> (<code>#FF3B30</code>)</li>
+      <li><span class="color-swatch" style="background:#FFCC00"></span><strong>Yellow</strong> (<code>#FFCC00</code>)</li>
+      <li><span class="color-swatch" style="background:#34C759"></span><strong>Green</strong> (<code>#34C759</code>)</li>
+      <li><span class="color-swatch" style="background:#007AFF"></span><strong>Blue</strong> (<code>#007AFF</code>)</li>
+      <li><span class="color-swatch" style="background:#AF52DE"></span><strong>Purple</strong> (<code>#AF52DE</code>)</li>
+      <li><span class="color-swatch" style="background:#FFFFFF"></span><strong>White</strong> (<code>#FFFFFF</code>)</li>
+      <li><span class="color-swatch" style="background:#1C1C1E"></span><strong>Black</strong> (<code>#1C1C1E</code>)</li>
+    </ul>
+
+    <h3>Stroke Width</h3>
+    <p>Click <strong>Stroke Thickness</strong> (flyout header: <strong>Stroke Width</strong>) to select:</p>
+    <ul>
+      <li><strong>Fine (2px)</strong></li>
+      <li><strong>Medium (4px)</strong> <em>(default)</em></li>
+      <li><strong>Bold (8px)</strong></li>
+      <li><strong>Heavy (16px)</strong></li>
+    </ul>
+  </AdvancedDetails>
+
+  <h2 id="drawing-workflow">Drawing &amp; Exiting Draw Mode</h2>
+  <ol class="doc-steps">
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">Select a drawing tool</div>
+        <p>Click <strong>Pencil</strong>, <strong>Ballpen</strong>, <strong>Highlighter</strong>, or <strong>Eraser</strong>. Selecting any drawing tool automatically enters Draw mode—your mouse now draws over the presentation source instead of clicking through.</p>
+      </div>
+    </li>
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">Draw on your content</div>
+        <p>Click and drag over the window or slideshow. SwitchCast keeps <strong>SwitchDeck</strong>, the <strong>Drawing Tools</strong> toolbar, and the <strong>Music Player</strong> clickable even while Draw mode is active.</p>
+      </div>
+    </li>
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">Exit Draw mode to use your app again</div>
+        <p>Do any of the following:</p>
+        <ul>
+          <li>Click <strong>Pointer Mode (Esc)</strong> on the toolbar.</li>
+          <li>Press <kbd>Esc</kbd> on your keyboard.</li>
+          <li>Right-click anywhere on the drawing overlay.</li>
+          <li>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>.</li>
+        </ul>
+        <div class="doc-step-see"><strong>You should see:</strong> Normal mouse clicking returns to your app, and your annotations stay visible on screen.</div>
+      </div>
+    </li>
+  </ol>
+  <p>
+    SwitchCast also exits Draw mode automatically when you stop presenting, turn on Blackout, have no active source, or minimize/close the tracked window.
+  </p>
+
+  <h2 id="undo-clear-persistence">Undo, Redo, Clear All &amp; Persistence</h2>
+  <ul>
+    <li><strong>Undo:</strong> Removes the most recent stroke or action (button tooltip notes <code>Ctrl+Z</code>, though use the toolbar button reliably since a dedicated keyboard handler inside the toolbar is not confirmed).</li>
+    <li><strong>Redo:</strong> Restores an undone stroke (button tooltip notes <code>Ctrl+Y</code>; click the toolbar button directly).</li>
+    <li><strong>Clear All:</strong> Clears every drawing on the current source or slide. Clearing is <strong>undoable</strong> via the <strong>Undo</strong> button.</li>
+    <li><strong>Minimize / Close Toolbar:</strong> Hides or closes the toolbar without deleting your strokes for the current session.</li>
+    <li><strong>Memory-only storage:</strong> Annotations live in memory for the current session and are <strong>not</strong> saved to disk when you close SwitchCast.</li>
+  </ul>
+
+  <h2 id="source-zoom-behavior">Behavior Across Sources &amp; Region Zoom</h2>
+  <ul>
+    <li><strong>Isolated per source and slide:</strong> Each source keeps its own separate drawings and undo/redo history. For PowerPoint decks, each slide has its own separate annotation layer. Switching sources swaps cleanly to that source's drawings instead of leaving stray marks over unrelated content.</li>
+    <li><strong>Works with Region Zoom:</strong> In v1.6.0, annotations inside <code>SwitchCast Presentation Output</code> magnify, pan, and clip together with zoomed content, with stroke thickness scaled proportionally.</li>
+    <li><strong>Source availability note:</strong> The desktop drawing overlay activates for captured application windows, monitors, and live PowerPoint slideshow windows. Camera, Video, and Image sources do not use the desktop overlay.</li>
+  </ul>
+
+  <h2 id="capture-visibility">Screen Capture Visibility Caveats</h2>
+  <DocsCallout type="warning" title="Floating Toolbar vs Drawing Overlay">
+    <p>
+      The transparent drawing overlay itself is excluded from Windows screen capture (so strokes aren't captured twice). However, the floating <strong>SwitchCast Drawing Tools</strong> toolbar window is <strong>not</strong> excluded from full-display capture in v1.6.0. If you capture an entire monitor or take standard Windows screenshots, the toolbar can appear in the capture. Share only the <code>SwitchCast Presentation Output</code> window in meeting apps.
+    </p>
+  </DocsCallout>
+</DocsLayout>

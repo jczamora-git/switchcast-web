@@ -2,9 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
+import ProductOverview from '../components/ProductOverview.astro';
 import ProductCapabilities from '../components/ProductCapabilities.astro';
-import TutorialSection from '../components/TutorialSection.astro';
 import PresenterControls from '../components/PresenterControls.astro';
+import TutorialSection from '../components/TutorialSection.astro';
 import DownloadSection from '../components/DownloadSection.astro';
 import Footer from '../components/Footer.astro';
 
@@ -15,17 +16,21 @@ const pageTitle = SITE_CONFIG.defaultTitle;
 const pageDescription = SITE_CONFIG.defaultDescription;
 const canonicalUrl = getCanonicalUrl('/');
 
+const releaseIsoDate = (releaseData as { publishedAt?: string | null }).publishedAt?.split('T')[0];
+
 const softwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "SwitchCast",
-  "operatingSystem": "Windows 10, Windows 11",
+  "operatingSystem": "Windows 10 (1809+), Windows 11",
   "applicationCategory": "BusinessApplication, MultimediaApplication",
   "softwareVersion": releaseData.version,
+  ...(releaseIsoDate ? { "dateModified": releaseIsoDate } : {}),
   "fileSize": releaseData.packageSize,
   "downloadUrl": releaseData.downloadUrl,
+  "releaseNotes": getCanonicalUrl(`/releases/${releaseData.releaseTag}`),
   "image": SITE_CONFIG.ogImage.url,
-  "url": `${SITE_CONFIG.origin}/`,
+  "url": canonicalUrl,
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -58,9 +63,10 @@ const softwareSchema = {
   <Navbar />
   <main id="main-content">
     <Hero />
+    <ProductOverview />
     <ProductCapabilities />
-    <TutorialSection />
     <PresenterControls />
+    <TutorialSection />
     <DownloadSection />
   </main>
   <Footer />

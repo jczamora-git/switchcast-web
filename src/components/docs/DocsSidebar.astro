@@ -1,0 +1,86 @@
+---
+import { DOCS_CATEGORIES } from '../../data/docs';
+import releaseData from '../../data/release.json';
+import { getDocPageCompatibility, getFeatureById, isValidSemver } from '../../utils/compatibility';
+import DocsVersionSelector from './DocsVersionSelector.astro';
+
+interface Props {
+  currentPath: string;
+  idSuffix?: string;
+}
+
+const { currentPath, idSuffix = 'desktop' } = Astro.props;
+const normalizedCurrent = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+
+function getSidebarMinVersion(slug: string, isExclusive?: boolean): string | null {
+  if (!isExclusive) return null;
+  const pageMeta = getDocPageCompatibility(slug);
+  if (!pageMeta?.primaryFeatureId) return null;
+  const feat = getFeatureById(pageMeta.primaryFeatureId);
+  return feat && isValidSemver(feat.introducedIn) ? feat.introducedIn.replace(/^v/i, '') : null;
+}
+
+// Single-feature pages whose entire workflow requires a newer release
+const EXCLUSIVE_FEATURE_SLUGS = new Set(['region-zoom', 'annotations', 'powerpoint']);
+---
+
+<nav class="docs-sidebar-nav" aria-label="Documentation Navigation">
+  <DocsVersionSelector idSuffix={idSuffix} />
+
+  <div>
+    <a
+      href="/docs/"
+      class={`sidebar-link ${normalizedCurrent === '/docs/' ? 'is-active' : ''}`}
+      aria-current={normalizedCurrent === '/docs/' ? 'page' : undefined}
+    >
+      <span>Docs Home</span>
+    </a>
+  </div>
+
+  {DOCS_CATEGORIES.map((category) => (
+    <details class="sidebar-group" open>
+      <summary class="sidebar-group-summary">
+        <span class="sidebar-group-title">{category.title}</span>
+        <svg class="sidebar-group-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </summary>
+      <ul class="sidebar-list">
+        {category.items.map((item) => {
+          const isActive = normalizedCurrent === item.path;
+          const minVer = getSidebarMinVersion(item.slug, EXCLUSIVE_FEATURE_SLUGS.has(item.slug));
+          return (
+            <li>
+              <a
+                href={item.path}
+                class={`sidebar-link ${isActive ? 'is-active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+                data-sidebar-min-version={minVer || undefined}
+              >
+                <span class="sidebar-link-text">{item.navLabel}</span>
+                {minVer && (
+                  <span class="sidebar-ver-badge" data-sidebar-badge hidden>v{minVer}+</span>
+                )}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </details>
+  ))}
+
+  <div class="sidebar-meta-links">
+    <a href={`/releases/${releaseData.releaseTag}/`} class="sidebar-meta-link">
+      <span>Latest Release</span>
+      <span>v{releaseData.version}</span>
+    </a>
+    <a href="/releases/" class="sidebar-meta-link">
+      <span>All Releases</span>
+      <span aria-hidden="true">→</span>
+    </a>
+    <a href="/#download" class="sidebar-meta-link">
+      <span>Get SwitchCast</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</nav>

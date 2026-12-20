@@ -1,0 +1,264 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import DocsVersionHighlights from '../../components/docs/DocsVersionHighlights.astro';
+import Icon, { type IconName } from '../../components/Icon.astro';
+import { DOCS_CATEGORIES, ALL_DOCS, getDocsSearchIndex } from '../../data/docs';
+import releaseData from '../../data/release.json';
+
+const popularDocs = ALL_DOCS.filter((d) => d.popular);
+const searchIndex = getDocsSearchIndex();
+
+const iconBySlug: Record<string, IconName> = {
+  'getting-started': 'plus-square',
+  'first-presentation': 'play',
+  'sources-and-output': 'grid',
+  'powerpoint': 'presentation',
+  'switching-modes': 'shuffle',
+  'presenter-controls': 'sliders',
+  'annotations': 'pen-tool',
+  'region-zoom': 'zoom-in',
+  'media-and-audio': 'music',
+  'shortcuts': 'keyboard',
+  'settings': 'cpu',
+  'troubleshooting': 'shield',
+  'faq': 'layers',
+  'glossary': 'monitor'
+};
+---
+
+<DocsLayout
+  isHome={true}
+  title="SwitchCast Documentation"
+  seoTitle="SwitchCast Documentation — Guides & Tutorials"
+  description="Official SwitchCast user documentation: installation, first presentation, Source Rack, PowerPoint, SwitchDeck, Region Zoom, and troubleshooting."
+>
+  <section class="docs-home-hero">
+    <span class="editorial-tag">USER MANUAL · v{releaseData.version}</span>
+    <h1 class="docs-home-title">SwitchCast Documentation</h1>
+    <p class="docs-home-lead">
+      Step-by-step guides to install, configure, and present confidently with SwitchCast on Windows.
+      Whether you are teaching a class, running a webinar, or presenting on a projector, start here.
+    </p>
+
+    <div class="docs-search-wrap">
+      <svg class="docs-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="search"
+        id="docsSearchInput"
+        class="docs-search-input"
+        placeholder="Search guides, shortcuts, tools, or issues (e.g. Region Zoom, PowerPoint, blackout)..."
+        aria-label="Search SwitchCast documentation"
+        autocomplete="off"
+      />
+      <div id="docsSearchResults" class="docs-search-results" hidden aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Start Here -->
+  <section class="docs-home-section" aria-labelledby="quick-start-heading">
+    <h2 id="quick-start-heading" class="docs-section-heading">Start Here</h2>
+    <div class="docs-topic-grid">
+      <a href="/docs/getting-started/" class="docs-topic-card">
+        <div class="docs-card-head">
+          <span class="docs-card-icon"><Icon name="plus-square" size={15} /></span>
+          <span class="docs-card-meta">Beginner · 4 min</span>
+        </div>
+        <span class="topic-card-title">Download &amp; Install</span>
+        <span class="topic-card-desc">Choose the Windows Installer or Portable ZIP and prepare your display safely.</span>
+      </a>
+      <a href="/docs/first-presentation/" class="docs-topic-card">
+        <div class="docs-card-head">
+          <span class="docs-card-icon"><Icon name="play" size={15} /></span>
+          <span class="docs-card-meta">Beginner · 5 min</span>
+        </div>
+        <span class="topic-card-title">Your First Presentation</span>
+        <span class="topic-card-desc">Step-by-step walkthrough from opening SwitchCast to switching live sources.</span>
+      </a>
+      <a href="/docs/troubleshooting/" class="docs-topic-card">
+        <div class="docs-card-head">
+          <span class="docs-card-icon"><Icon name="shield" size={15} /></span>
+          <span class="docs-card-meta">Reference · 6 min</span>
+        </div>
+        <span class="topic-card-title">Troubleshooting</span>
+        <span class="topic-card-desc">Fast fixes for black screens, meeting audio, projector layout, and hotkeys.</span>
+      </a>
+      <a href={`/releases/${releaseData.releaseTag}/`} class="docs-topic-card">
+        <div class="docs-card-head">
+          <span class="docs-card-icon"><Icon name="layers" size={15} /></span>
+          <span class="docs-card-meta">v{releaseData.version}</span>
+        </div>
+        <span class="topic-card-title">Latest Release Notes</span>
+        <span class="topic-card-desc">Review verified changes, downloads, and SHA-256 checksums for v{releaseData.version}.</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Version Highlights (Syncs dynamically with version selector) -->
+  <DocsVersionHighlights />
+
+  <!-- Popular Tutorials -->
+  <section class="docs-home-section" aria-labelledby="popular-heading">
+    <h2 id="popular-heading" class="docs-section-heading">Popular Guides</h2>
+    <div class="docs-topic-grid">
+      {popularDocs.map((doc) => (
+        <a href={doc.path} class="docs-topic-card">
+          <div class="docs-card-head">
+            <span class="docs-card-icon"><Icon name={iconBySlug[doc.slug] || 'layers'} size={15} /></span>
+            <span class="docs-card-meta">{doc.difficulty} · {doc.readTime}</span>
+          </div>
+          <span class="topic-card-title">{doc.navLabel}</span>
+          <span class="topic-card-desc">{doc.description}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- All Topics Grouped by Category -->
+  {DOCS_CATEGORIES.map((cat) => (
+    <section class="docs-home-section" aria-labelledby={`cat-${cat.id}`}>
+      <h2 id={`cat-${cat.id}`} class="docs-section-heading">{cat.title}</h2>
+      <div class="docs-topic-grid">
+        {cat.items.map((doc) => (
+          <a href={doc.path} class="docs-topic-card">
+            <div class="docs-card-head">
+              <span class="docs-card-icon"><Icon name={iconBySlug[doc.slug] || 'layers'} size={15} /></span>
+              <span class="docs-card-meta">{doc.difficulty} · {doc.readTime}</span>
+            </div>
+            <span class="topic-card-title">{doc.title}</span>
+            <span class="topic-card-desc">{doc.description}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <script id="docsSearchData" type="application/json" set:html={JSON.stringify(searchIndex)} />
+
+  <script>
+    const input = document.getElementById('docsSearchInput') as HTMLInputElement | null;
+    const resultsEl = document.getElementById('docsSearchResults');
+    const dataEl = document.getElementById('docsSearchData');
+
+    interface SearchItem {
+      title: string;
+      description: string;
+      path: string;
+      category: string;
+      headings: { id: string; text: string }[];
+      keywords: string[];
+      minVersion: string | null;
+      changedIn: string[];
+    }
+
+    if (input && resultsEl && dataEl) {
+      const index: SearchItem[] = JSON.parse(dataEl.textContent || '[]');
+      let selectedVersion = (document.querySelector('[data-doc-version-select]') as HTMLSelectElement | null)?.value || '';
+
+      const compareSemver = (a: string, b: string) => {
+        const pa = a.replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+        const pb = b.replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+        for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+          const diff = (pa[i] || 0) - (pb[i] || 0);
+          if (diff !== 0) return diff;
+        }
+        return 0;
+      };
+
+      const isValidSemver = (v: string | null | undefined): v is string =>
+        Boolean(v && v !== 'unknown' && /^v?\d+\.\d+\.\d+$/.test(v));
+
+      const escapeHtml = (str: string) =>
+        str.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] || ch));
+
+      const getSearchBadge = (item: SearchItem) => {
+        if (!selectedVersion || !isValidSemver(selectedVersion)) return '';
+        if (isValidSemver(item.minVersion) && compareSemver(selectedVersion, item.minVersion) < 0) {
+          return `<span class="search-compat-badge">Requires v${escapeHtml(item.minVersion)}+</span>`;
+        }
+        const newerChanges = (item.changedIn || [])
+          .filter(isValidSemver)
+          .filter((v) => compareSemver(v, selectedVersion) > 0)
+          .sort(compareSemver);
+        if (newerChanges.length > 0) {
+          const newest = newerChanges[newerChanges.length - 1];
+          return `<span class="search-compat-badge is-changed">Updated in v${escapeHtml(newest)}</span>`;
+        }
+        return '';
+      };
+
+      const renderResults = (query: string) => {
+        const trimmed = query.trim().toLowerCase();
+        if (!trimmed) {
+          resultsEl.hidden = true;
+          resultsEl.innerHTML = '';
+          return;
+        }
+
+        const tokens = trimmed.split(/\s+/).filter(Boolean);
+
+        const matches = index
+          .map((item) => {
+            const titleLc = item.title.toLowerCase();
+            const descLc = item.description.toLowerCase();
+            const kwText = item.keywords.join(' ').toLowerCase();
+            const headingMatch = item.headings.find((h) => h.text.toLowerCase().includes(trimmed));
+
+            let score = 0;
+            for (const token of tokens) {
+              if (titleLc.includes(token)) score += 10;
+              if (item.headings.some((h) => h.text.toLowerCase().includes(token))) score += 6;
+              if (kwText.includes(token)) score += 4;
+              if (descLc.includes(token)) score += 2;
+            }
+
+            if (score === 0) return null;
+            const targetUrl = headingMatch ? `${item.path}#${headingMatch.id}` : item.path;
+            const matchLabel = headingMatch ? `${item.category} · ${headingMatch.text}` : item.category;
+            return { item, score, targetUrl, matchLabel };
+          })
+          .filter((m): m is NonNullable<typeof m> => m !== null)
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 8);
+
+        resultsEl.hidden = false;
+        if (matches.length === 0) {
+          resultsEl.innerHTML = `<div class="search-empty">No guides matched "${escapeHtml(query.trim())}". Try keywords like <strong>PowerPoint</strong>, <strong>zoom</strong>, <strong>blackout</strong>, or <strong>audio</strong>.</div>`;
+          return;
+        }
+
+        resultsEl.innerHTML = matches
+          .map(
+            (m) => `
+            <a href="${escapeHtml(m.targetUrl)}" class="search-result-item">
+              <div class="search-result-top">
+                <span class="search-result-meta">${escapeHtml(m.matchLabel)}</span>
+                ${getSearchBadge(m.item)}
+              </div>
+              <div class="search-result-title">${escapeHtml(m.item.title)}</div>
+              <div class="search-result-desc">${escapeHtml(m.item.description)}</div>
+            </a>`
+          )
+          .join('');
+      };
+
+      input.addEventListener('input', () => renderResults(input.value));
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          input.value = '';
+          renderResults('');
+        }
+      });
+
+      window.addEventListener('switchcast:version-change', (ev) => {
+        const detail = (ev as CustomEvent<{ version?: string }>).detail;
+        if (detail?.version) {
+          selectedVersion = detail.version;
+          if (input.value.trim()) renderResults(input.value);
+        }
+      });
+    }
+  </script>
+</DocsLayout>

@@ -1,0 +1,32 @@
+---
+import type { DocEntry } from '../../data/docs';
+
+interface Props {
+  prev: DocEntry | null;
+  next: DocEntry | null;
+}
+
+const { prev, next } = Astro.props;
+---
+
+{(prev || next) && (
+  <nav class="docs-pager" aria-label="Article Pagination">
+    {prev ? (
+      <a href={prev.path} class="pager-card">
+        <span class="pager-dir">← Previous</span>
+        <span class="pager-title">{prev.navLabel}</span>
+      </a>
+    ) : (
+      <div></div>
+    )}
+
+    {next ? (
+      <a href={next.path} class="pager-card pager-card-next">
+        <span class="pager-dir">Next →</span>
+        <span class="pager-title">{next.navLabel}</span>
+      </a>
+    ) : (
+      <div></div>
+    )}
+  </nav>
+)}

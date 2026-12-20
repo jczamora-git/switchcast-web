@@ -1,0 +1,180 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import DocsCallout from '../../components/docs/DocsCallout.astro';
+import FeatureAvailability from '../../components/docs/FeatureAvailability.astro';
+---
+
+<DocsLayout
+  slug="settings"
+  whatYouLearn={[
+    'Every verified category and option inside SwitchCast v1.6.0 Settings.',
+    'When to adjust External Display detection and Adaptive Rendering modes.',
+    'Where SwitchCast stores settings, playlists, logs, and diagnostic reports locally.'
+  ]}
+  relatedSlugs={['switching-modes', 'shortcuts', 'troubleshooting']}
+>
+  <h2 id="general-appearance">General &amp; Appearance</h2>
+  <div class="docs-table-wrap">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Section</th>
+          <th>Setting / Item</th>
+          <th>Default &amp; Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>General &amp; About</strong></td>
+          <td>App info, OS &amp; Privacy badge</td>
+          <td>Read-only details showing SwitchCast version, creator, framework info, website link, and local-only offline architecture summary.</td>
+        </tr>
+        <tr>
+          <td><strong>Appearance &amp; Theme</strong></td>
+          <td><strong>App Theme</strong></td>
+          <td><code>System</code> <em>(default)</em>, <code>Light</code>, or <code>Dark</code>. Controls the color theme of the SwitchCast interface.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="window-preferences">Window Preferences</h2>
+  <ul>
+    <li><strong>Remember Window Dimensions</strong> (default: <code>Enabled</code>): Saves your main SwitchCast window size and restores it the next time you launch the app.</li>
+  </ul>
+
+  <h2 id="presenter-settings">Presenter Controls &amp; Display Detection</h2>
+  <div class="docs-table-wrap">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Setting</th>
+          <th>Default</th>
+          <th>What It Controls</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Enable Global Hotkeys</strong></td>
+          <td><code>On</code></td>
+          <td>Enables or disables system-wide keyboard shortcuts when SwitchCast is in the background.</td>
+        </tr>
+        <tr>
+          <td><strong>Auto-Open Presenter Dock</strong></td>
+          <td><code>On</code></td>
+          <td>Automatically opens <strong>SwitchDeck</strong> whenever you start presenting.</td>
+        </tr>
+        <tr>
+          <td><strong>Dock Always on Top</strong></td>
+          <td><code>On</code></td>
+          <td>Keeps <strong>SwitchDeck</strong> floating above fullscreen windows and demo apps.</td>
+        </tr>
+        <tr>
+          <td><strong>Source Switching Mode</strong></td>
+          <td><code>Live Only</code></td>
+          <td>Controls window focus vs live output on switch. <em>See the warning below about v1.6.0 radio button order.</em></td>
+        </tr>
+        <tr>
+          <td><strong>Auto-Detect External Display</strong></td>
+          <td><code>On</code></td>
+          <td>Automatically routes <code>SwitchCast Presentation Output</code> to a connected projector, TV, or extended monitor.</td>
+        </tr>
+        <tr>
+          <td><strong>Automatically Fullscreen on External Display</strong></td>
+          <td><code>On</code></td>
+          <td>Enters borderless fullscreen automatically when placed on an external display (available when Auto-Detect is on).</td>
+        </tr>
+        <tr>
+          <td><strong>Preferred Presentation Display</strong></td>
+          <td><code>Auto (Recommended)</code></td>
+          <td>Let SwitchCast pick the extended display automatically, or choose a specific monitor if you use 3+ displays.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <DocsCallout type="warning" title="Known v1.6.0 Settings Note">
+    <p>
+      Use the <strong>Switching Mode</strong> button on <strong>SwitchDeck</strong> (<code>L</code> / <code>A+L</code> / <code>A</code>) to verify or change switching modes accurately, as the radio button order in <strong>Settings → Presenter</strong> is mismatched with the underlying values in v1.6.0.
+    </p>
+  </DocsCallout>
+
+  <h2 id="shortcuts-diagnostics">Shortcuts, Diagnostics &amp; Logs</h2>
+  <FeatureAvailability featureId="local-diagnostics" variant="inline" />
+  <ul>
+    <li><strong>Shortcuts:</strong> Searchable list of default global shortcuts plus <strong>Reset to Defaults</strong>. See <a href="/docs/shortcuts/">Keyboard Shortcuts</a>.</li>
+    <li><strong>Diagnostics &amp; Logs:</strong> 100% offline local incident history showing <strong>Recent Incidents</strong>, <strong>Last Recorded Error</strong>, and <strong>Log Storage Location</strong>. Buttons include <strong>Open Logs Folder</strong>, <strong>Refresh Incidents</strong>, <strong>Clear Incident History</strong>, and per-incident <strong>View Report</strong> / <strong>Copy</strong>. Nothing is uploaded automatically.</li>
+  </ul>
+
+  <h2 id="performance-rendering">Performance &amp; Adaptive Rendering</h2>
+  <FeatureAvailability featureId="adaptive-rendering" variant="inline" />
+  <p>Most users can leave Performance settings at their defaults. Adjust them only when running inside a remote desktop, virtual machine, or on older graphics hardware:</p>
+  <div class="docs-table-wrap">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Setting</th>
+          <th>Default</th>
+          <th>What It Does</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Rendering Mode</strong></td>
+          <td><code>Auto (Recommended)</code></td>
+          <td><strong>Auto</strong> picks Direct3D 11 hardware rendering on capable GPUs and falls back to WARP software rasterization when needed. Choose <strong>Prefer Hardware</strong> for dedicated GPUs, or <strong>Compatibility Mode</strong> (WARP) if you see driver glitches, blank output in VMs, or Remote Desktop issues.</td>
+        </tr>
+        <tr>
+          <td><strong>GPU-Resident Presentation</strong> <em>(EXPERIMENTAL)</em></td>
+          <td><code>Off</code></td>
+          <td>Enables the Direct3D 11 SwapChainPanel output path instead of the default SoftwareBitmap compatibility path. Can only be toggled when no presentation is active.</td>
+        </tr>
+        <tr>
+          <td><strong>Enable Performance Telemetry</strong></td>
+          <td><code>Off</code></td>
+          <td>Shows live in-memory metrics (CPU, RAM, Output/Preview FPS, dropped frames, switch latency) while the Settings page is open. Zero data is written to disk or sent over the network.</td>
+        </tr>
+        <tr>
+          <td><strong>Refresh Hardware Info</strong></td>
+          <td>Button</td>
+          <td>Re-probes active backend, GPU adapter name, and Direct3D feature level.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="local-data-paths">Local Data &amp; Log Storage Paths</h2>
+  <p>Both the Installer and Portable ZIP share these local folders on your Windows user profile:</p>
+  <div class="docs-table-wrap">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Path</th>
+          <th>Contents</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>%LOCALAPPDATA%\SwitchCast\settings.json</code></td>
+          <td>User preferences and hotkey bindings</td>
+        </tr>
+        <tr>
+          <td><code>%LOCALAPPDATA%\SwitchCast\playlists.json</code></td>
+          <td>Saved music playlists and track references</td>
+        </tr>
+        <tr>
+          <td><code>%LOCALAPPDATA%\SwitchCast\Logs\</code></td>
+          <td>Daily logs (<code>switchcast-YYYYMMDD.log</code>) and incident reports (<code>incident-*.json</code> / <code>.txt</code>)</td>
+        </tr>
+        <tr>
+          <td><code>%LOCALAPPDATA%\SwitchCast\Sessions\</code></td>
+          <td>Local session diagnostics JSON files</td>
+        </tr>
+        <tr>
+          <td><code>%TEMP%\SwitchCast\PowerPointCache\</code></td>
+          <td>Cached PNG slide renders for static PowerPoint decks</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</DocsLayout>

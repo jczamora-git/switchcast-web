@@ -1,0 +1,95 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import releaseData from '../../data/release.json';
+---
+
+<DocsLayout
+  slug="faq"
+  whatYouLearn={[
+    'Quick, verified answers about pricing, privacy, internet requirements, meeting apps, PowerPoint, and updates.'
+  ]}
+  relatedSlugs={['getting-started', 'sources-and-output', 'troubleshooting']}
+>
+  <h2 id="general-faq">General &amp; Privacy</h2>
+
+  <details class="faq-item" open>
+    <summary>Is SwitchCast free?</summary>
+    <div class="faq-answer">
+      <p>Yes. SwitchCast is free to download and use on Windows with no account, subscription, or license key required. An optional <em>"Buy me a coffee"</em> link in the app sidebar supports ongoing development.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Does SwitchCast require an internet connection?</summary>
+    <div class="faq-answer">
+      <p>No. You only need internet access to download SwitchCast or updates from GitHub Releases. Everything inside the desktop app runs locally and offline.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Does SwitchCast upload or record my screen?</summary>
+    <div class="faq-answer">
+      <p>No. SwitchCast operates 100% offline and locally. It does not upload frames, record your screen to cloud storage, or send remote telemetry. Even diagnostic logs stay strictly in <code>%LOCALAPPDATA%\SwitchCast\Logs\</code> on your computer.</p>
+    </div>
+  </details>
+
+  <h2 id="presenting-faq">Presenting &amp; Compatibility</h2>
+
+  <details class="faq-item">
+    <summary>Can I use SwitchCast without a projector or second monitor?</summary>
+    <div class="faq-answer">
+      <p>Yes. SwitchCast works on a single laptop screen. You can open <code>SwitchCast Presentation Output</code> alongside your meeting app and share that window directly without needing any external hardware.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Can I use SwitchCast with Zoom, Google Meet, or Microsoft Teams?</summary>
+    <div class="faq-answer">
+      <p>Yes. Because SwitchCast presents everything through a normal Windows window titled <code>SwitchCast Presentation Output</code>, it works with any conferencing platform that supports sharing a single window. No plugin is required.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Can I share only the presentation output window?</summary>
+    <div class="faq-answer">
+      <p>Yes—that is the recommended workflow. When sharing a single window in your meeting app, select <code>SwitchCast Presentation Output</code>. Your audience will not see your Dashboard, Source Rack, SwitchDeck bar, or private apps.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Can I use multiple PowerPoint presentations in one session?</summary>
+    <div class="faq-answer">
+      <p>Yes. You can import multiple <code>.pptx</code> decks through <strong>Sources → Add Source → PowerPoint</strong>, then switch between them using the <strong>Deck</strong> selector in <strong>Slide Control</strong> without disrupting the live output until you click <strong>Take Slide</strong>. Microsoft PowerPoint desktop must be installed.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Does Zoom/Teams automatically hear my background music or video audio?</summary>
+    <div class="faq-answer">
+      <p>No. Audio plays through your default Windows output device. You must enable <em>"Share sound"</em> / <em>"Include computer sound"</em> / <em>"Share system audio"</em> inside your conferencing app whenever you share the output window. See <a href="/docs/media-and-audio/#audio-routing-limits">Audio Routing Limitations</a>.</p>
+    </div>
+  </details>
+
+  <h2 id="downloads-faq">Downloads &amp; Updates</h2>
+
+  <details class="faq-item">
+    <summary>What is the difference between the Installer and Portable version?</summary>
+    <div class="faq-answer">
+      <p>The <strong>Installer</strong> (<code>{releaseData.filename}</code>) installs SwitchCast per-user, adds a Start Menu shortcut (plus optional Desktop shortcut), and supports clean upgrades and uninstallation through Windows Settings. The <strong>Portable ZIP</strong> (<code>{releaseData.portableFilename}</code>) simply extracts to any folder and runs without installing. Both share the same local settings and playlists folder (<code>%LOCALAPPDATA%\SwitchCast\</code>).</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Where can I download updates and previous versions?</summary>
+    <div class="faq-answer">
+      <p>Visit the <a href="/releases/">SwitchCast Releases page</a> or the official <a href={releaseData.allReleasesUrl} target="_blank" rel="noopener noreferrer">GitHub Releases portal</a>. You can download the latest release (currently <strong>v{releaseData.version}</strong>) and verify SHA-256 checksums for every package.</p>
+    </div>
+  </details>
+
+  <details class="faq-item">
+    <summary>Does uninstalling SwitchCast delete my playlists or presentations?</summary>
+    <div class="faq-answer">
+      <p>No. Uninstalling removes only the SwitchCast program files and shortcuts. Your original videos, images, PowerPoint files, audio tracks, and your local settings/playlists in <code>%LOCALAPPDATA%\SwitchCast\</code> are preserved.</p>
+    </div>
+  </details>
+</DocsLayout>

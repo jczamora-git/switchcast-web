@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import '../styles/animations.css';
+import AssistantWidget from '../components/AssistantWidget.astro';
+import { PUBLIC_ASSISTANT_VISIBLE } from '../config/assistant';
 import { buildPageMetadata } from '../config/seo';
 
 interface Props {
@@ -15,6 +17,7 @@ interface Props {
   imageAlt?: string;
   noindex?: boolean;
   schema?: Record<string, any> | Array<Record<string, any>>;
+  docSlug?: string;
 }
 
 const {
@@ -28,7 +31,8 @@ const {
   image,
   imageAlt,
   noindex = false,
-  schema
+  schema,
+  docSlug = ''
 } = Astro.props;
 
 // Determine current pathname safely from Astro.url
@@ -101,6 +105,7 @@ const canonicalHref = customCanonical ?? meta.canonicalUrl;
   <body>
     <div class="bg-grid" aria-hidden="true"></div>
     <slot />
+    {PUBLIC_ASSISTANT_VISIBLE && <AssistantWidget docSlug={docSlug} />}
 
     <!-- Scroll Reveal and Global Interactions Script -->
     <script>

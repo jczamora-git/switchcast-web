@@ -1,0 +1,136 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import DocsCallout from '../../components/docs/DocsCallout.astro';
+---
+
+<DocsLayout
+  slug="shortcuts"
+  whatYouLearn={[
+    'Every default global keyboard shortcut verified in SwitchCast v1.6.0.',
+    'Context-specific keys for fullscreen output, Drawing Tools, and Region Zoom.',
+    'How global shortcut toggling and conflicts with other apps work.'
+  ]}
+  relatedSlugs={['presenter-controls', 'annotations', 'region-zoom', 'settings']}
+>
+  <h2 id="global-shortcuts">Default Global Shortcuts</h2>
+  <p>
+    These 11 shortcuts work system-wide—even while another application (like Chrome, PowerPoint, or Zoom) is in the foreground—as long as <strong>Enable Global Hotkeys</strong> is turned on under <strong>Settings → Presenter</strong>.
+  </p>
+  <div class="docs-table-wrap">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Default Shortcut</th>
+          <th>Explanation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Next Presentation Source</strong></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>→</kbd></td>
+          <td>Switches presentation to the next queued source.</td>
+        </tr>
+        <tr>
+          <td><strong>Previous Presentation Source</strong></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>←</kbd></td>
+          <td>Switches presentation to the previous queued source.</td>
+        </tr>
+        <tr>
+          <td><strong>Toggle Pause / Freeze Frame</strong></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td>
+          <td>Freezes the current audience frame or resumes live output.</td>
+        </tr>
+        <tr>
+          <td><strong>Toggle Privacy Blackout</strong></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td>
+          <td>Covers output with a solid black privacy curtain or restores it.</td>
+        </tr>
+        <tr>
+          <td><strong>Stop Presenting</strong></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td>
+          <td>Stops the live presentation and closes Presentation Output.</td>
+        </tr>
+        <tr>
+          <td><strong>Show / Hide Presenter Dock</strong></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td>
+          <td>Toggles visibility of the floating <strong>SwitchDeck</strong> toolbar.</td>
+        </tr>
+        <tr>
+          <td><strong>Toggle Screen Annotation Draw Mode</strong></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td>
+          <td>Toggles live desktop drawing mode over your demonstrated app.</td>
+        </tr>
+        <tr>
+          <td><strong>Show Control Dashboard</strong></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td>
+          <td>Brings the main SwitchCast window to the foreground.</td>
+        </tr>
+        <tr>
+          <td><strong>Switch to Queued Source 1</strong></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd></td>
+          <td>Jumps directly to source #1 in the Source Rack.</td>
+        </tr>
+        <tr>
+          <td><strong>Switch to Queued Source 2</strong></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>2</kbd></td>
+          <td>Jumps directly to source #2 in the Source Rack.</td>
+        </tr>
+        <tr>
+          <td><strong>Switch to Queued Source 3</strong></td>
+          <td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>3</kbd></td>
+          <td>Jumps directly to source #3 in the Source Rack.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <DocsCallout type="note" title="Upgrading From an Older Version?">
+    <p>
+      If you upgraded from an earlier release and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> (Draw Mode) does not appear in <strong>Settings → Shortcuts</strong>, click <strong>Reset to Defaults</strong> in that panel so the latest default bindings are loaded into your settings file.
+    </p>
+  </DocsCallout>
+
+  <h2 id="context-shortcuts">Context-Specific Keys</h2>
+  <p>These keys work only while the corresponding window or overlay is active:</p>
+  <div class="docs-table-wrap">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Key</th>
+          <th>Where It Works</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><kbd>Esc</kbd></td>
+          <td>Drawing overlay (Draw mode)</td>
+          <td>Exits Draw mode and returns to Pointer pass-through mode.</td>
+        </tr>
+        <tr>
+          <td><kbd>Enter</kbd></td>
+          <td>Region Zoom selection / fallback selector</td>
+          <td>Applies the selected zoom region live to Presentation Output.</td>
+        </tr>
+        <tr>
+          <td><kbd>Esc</kbd></td>
+          <td>Region Zoom selection / fallback selector</td>
+          <td>Cancels interactive selection or closes the selector without applying.</td>
+        </tr>
+        <tr>
+          <td><kbd>Esc</kbd></td>
+          <td>Presentation Output (Fullscreen)</td>
+          <td>Exits borderless fullscreen back to windowed mode.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="enabling-and-conflicts">Viewing, Disabling &amp; Conflicts</h2>
+  <ul>
+    <li><strong>Viewing shortcuts in the app:</strong> Open <strong>Settings → Shortcuts</strong> and type in <em>"Filter shortcuts by name or keys…"</em> to search the list. In v1.6.0, shortcuts in the Settings UI are <strong>read-only reference badges</strong> (no interactive key-rebinding UI is available yet).</li>
+    <li><strong>Turning off all global hotkeys:</strong> Open <strong>Settings → Presenter</strong> and toggle <strong>Enable Global Hotkeys</strong> off if another app conflicts with them.</li>
+    <li><strong>If another app already uses a shortcut:</strong> Windows refuses to register that specific binding. SwitchCast continues running normally—the other shortcuts keep working, and you can still trigger every action from <strong>SwitchDeck</strong> or the <strong>Dashboard</strong>.</li>
+  </ul>
+</DocsLayout>

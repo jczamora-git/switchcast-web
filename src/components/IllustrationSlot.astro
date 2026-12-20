@@ -1,0 +1,68 @@
+---
+import { ILLUSTRATION_SLOTS, type IllustrationSlotId } from '../data/illustrations';
+
+interface Props {
+  slot: IllustrationSlotId;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+
+const { slot, loading = 'lazy', class: className = '' } = Astro.props;
+const config = ILLUSTRATION_SLOTS[slot];
+
+// Automatically detect future custom .webp artwork dropped into public/illustrations/
+// without requiring Node type definitions or code changes.
+const availableWebpAssets = import.meta.glob('/public/illustrations/*.webp');
+const expectedAssetKey = config.webpPath ? `/public${config.webpPath}` : null;
+const hasCustomWebp = Boolean(expectedAssetKey && expectedAssetKey in availableWebpAssets);
+
+const imageSrc = hasCustomWebp && config.webpPath ? config.webpPath : config.fallbackSvg;
+---
+
+<div class={`illustration-frame ${className}`} style={`aspect-ratio: ${config.width} / ${config.height};`}>
+  <img
+    src={imageSrc}
+    alt={config.alt}
+    width={config.width}
+    height={config.height}
+    loading={loading}
+    decoding={loading === 'eager' ? 'sync' : 'async'}
+    class="illustration-img"
+  />
+</div>
+
+<style>
+  .illustration-frame {
+    position: relative;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    background: #09090d;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .illustration-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .illustration-frame:hover .illustration-img {
+    transform: scale(1.015);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .illustration-img {
+      transition: none;
+    }
+
+    .illustration-frame:hover .illustration-img {
+      transform: none;
+    }
+  }
+</style>

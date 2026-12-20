@@ -1,16 +1,182 @@
 [
   {
-    "tag": "v1.5.0",
-    "version": "1.5.0",
-    "name": "SwitchCast v1.5.0",
-    "publishedAt": "2026-10-20T02:52:55Z",
-    "releaseDate": "October 20, 2026",
+    "tag": "v1.6.0",
+    "version": "1.6.0",
+    "name": "SwitchCast v1.6.0",
+    "publishedAt": "2026-12-20T18:30:13Z",
+    "releaseDate": "December 21, 2026",
     "isLatest": true,
     "published": true,
     "downloadable": true,
     "prerelease": false,
     "draft": false,
     "status": "Latest Release",
+    "summary": "Interactive Presenter Workspace featuring a dedicated PowerPoint Slide Control view, visual Source Rack with categorized Add Source dialog, Region Zoom overlay, and synchronized drawing annotations.",
+    "highlights": [
+      "Added a dedicated PowerPoint Slide Control workspace with independent preview and live output states.",
+      "Redesigned Sources into a visual Source Rack grid with adjustable 2-6 column density and a categorized Add Source dialog.",
+      "Added Region Zoom with a floating toolbar, interactive selection, and persistent application-scoped overlay.",
+      "Synchronized live drawing annotations and proportional stroke thickness with zoomed Presentation Output.",
+      "Improved window thumbnail capture using non-intrusive GDI captures and expanded zoom diagnostics."
+    ],
+    "githubUrl": "https://github.com/jczamora-git/SwitchCast/releases/tag/v1.6.0",
+    "package": {
+      "name": "SwitchCast-Setup-v1.6.0-x64.exe",
+      "size": "42.5 MB",
+      "sizeBytes": 44533282,
+      "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.6.0/SwitchCast-Setup-v1.6.0-x64.exe",
+      "platform": "Windows 10 (1809+) & Windows 11",
+      "architecture": "x64 (64-bit)",
+      "type": "Setup Installer (Windows x64)"
+    },
+    "checksum": {
+      "available": true,
+      "filename": "SwitchCast-Setup-v1.6.0-x64.sha256",
+      "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.6.0/SwitchCast-Setup-v1.6.0-x64.sha256",
+      "sha256": "98F9F1FE121609FD713528612DBF3A983A9E21865F473AC703580A4D127C623F"
+    },
+    "portablePackage": {
+      "name": "SwitchCast-v1.6.0-win-x64.zip",
+      "size": "64.3 MB",
+      "sizeBytes": 67400687,
+      "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.6.0/SwitchCast-v1.6.0-win-x64.zip",
+      "platform": "Windows 10 (1809+) & Windows 11",
+      "architecture": "x64 (64-bit)",
+      "type": "Standalone ZIP (Self-Contained)"
+    },
+    "portableChecksum": {
+      "available": true,
+      "filename": "SwitchCast-v1.6.0-win-x64.sha256",
+      "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.6.0/SwitchCast-v1.6.0-win-x64.sha256",
+      "sha256": "6CB4BDA4DC400BD38A270922748EA03BF6CCA976E255B08F657E988D811352DF"
+    },
+    "assets": [
+      {
+        "name": "SwitchCast-Setup-v1.6.0-x64.exe",
+        "sizeBytes": 44533282,
+        "sizeFormatted": "42.5 MB",
+        "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.6.0/SwitchCast-Setup-v1.6.0-x64.exe",
+        "kind": "binary"
+      },
+      {
+        "name": "SwitchCast-Setup-v1.6.0-x64.sha256",
+        "sizeBytes": 99,
+        "sizeFormatted": "99 B",
+        "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.6.0/SwitchCast-Setup-v1.6.0-x64.sha256",
+        "kind": "checksum"
+      },
+      {
+        "name": "SwitchCast-v1.6.0-win-x64.sha256",
+        "sizeBytes": 97,
+        "sizeFormatted": "97 B",
+        "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.6.0/SwitchCast-v1.6.0-win-x64.sha256",
+        "kind": "checksum"
+      },
+      {
+        "name": "SwitchCast-v1.6.0-win-x64.zip",
+        "sizeBytes": 67400687,
+        "sizeFormatted": "64.3 MB",
+        "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.6.0/SwitchCast-v1.6.0-win-x64.zip",
+        "kind": "binary"
+      }
+    ],
+    "releaseNotes": "# SwitchCast v1.6.0 - Interactive Presenter Workspace\r\n\r\n**Release Date:** December 21, 2026  \r\n**Target Platform:** Windows 10 (version 1809+) & Windows 11 (x64)  \r\n**Binary Packages:**\r\n- `SwitchCast-Setup-v1.6.0-x64.exe` (Windows Installation Wizard)\r\n- `SwitchCast-v1.6.0-win-x64.zip` (Portable Standalone Archive)  \r\n**Creator:** John Christopher King Zamora  \r\n**Website:** [https://switchcast.wasmer.app/](https://switchcast.wasmer.app/)  \r\n**Repository:** [https://github.com/jczamora-git/SwitchCast](https://github.com/jczamora-git/SwitchCast)\r\n\r\n---\r\n\r\n## Overview\r\n\r\nSwitchCast **v1.6.0** introduces the **Interactive Presenter Workspace**, adding a dedicated **PowerPoint Slide Control** workspace, a responsive **Source Rack** with adjustable grid density and categorized **Add Source** dialog, **Region Zoom** with a persistent application-scoped overlay, and synchronized **Drawing** annotation scaling inside Presentation Output.\r\n\r\n---\r\n\r\n## New Features\r\n\r\n### PowerPoint Slide Control\r\n- Added a dedicated **Slide Control** workspace (`PowerPointSlideControlPage`) in the main sidebar between **Sources** and **Music & Playlists**.\r\n- Supports switching between multiple imported PowerPoint decks (both static rendered slides and live PowerPoint slideshow capture) without changing the audience output.\r\n- Independent **Selected Slide (Preview)** and **Live Output** states:\r\n  - Horizontal thumbnail filmstrip with cached 16:9 slide thumbnails, orange selection outline, and green **LIVE** indicator.\r\n  - Primary **Take Slide** button to transfer the previewed slide to the audience.\r\n  - Dedicated **LIVE CONTROLS** (**Previous Slide** / **Next Slide**) that advance the live output without modifying the preview selection.\r\n- Clean empty state with quick navigation to **Sources** when no PowerPoint deck is imported.\r\n\r\n### Visual Source Rack & Add Source Dialog\r\n- Redesigned **Sources** into a vMix-inspired visual **Source Rack** (`SourceRackCard`) with compact 16:9 tiles, input numbers, live/selected indicators, single-click selection, explicit **Activate** action, and context menu actions.\r\n- Responsive multi-row tile grid with adjustable column density (`2–6` columns per row, persisted in `UserSettings.SourceRackColumns`) and window-resize reflow.\r\n- Categorized **Add Source** dialog (`AddSourceDialog`) for **Application Windows**, **Displays**, **PowerPoint**, **Camera**, **Video**, and **Image** sources with search/filtering and duplicate prevention.\r\n\r\n### Region Zoom\r\n- Added a dedicated right-side floating **Region Zoom** toolbar (`RegionZoomToolbarWindow`) managed by `IRegionZoomToolbarService` and `PresenterWindowCoordinator`, mirroring the Drawing Tools window architecture.\r\n- Toolbar actions: **Select Region**, **Edit Region**, **Lock / Unlock**, **Zoom In (+) / Zoom Out (−)**, **Apply Zoom**, **Reset Zoom**, and **Close**.\r\n- Added native Win32 transparent layered overlay (`DesktopRegionZoomOverlayWindow`) with:\r\n  - **Interactive Mode**: Drag-to-select orange rectangle, move interior, 8 resize handles, dimmed exterior, and `Enter` / `Esc` keyboard shortcuts.\r\n  - **Passive Applied Mode**: Retains the orange rectangle and dimmed exterior over the active source window with `WS_EX_TRANSPARENT` click-through so the presenter can continue using the original application normally.\r\n  - **Application-Scoped Tracking**: Foreground-window tracking hides the overlay when unrelated applications are brought above a `WindowSource` and restores it when returning to the captured window.\r\n\r\n---\r\n\r\n## Improvements\r\n\r\n- **Synchronized Drawing & Region Zoom Output**: Moved `AnnotationCanvas` inside `OutputContentContainer` in `PresentationWindow.xaml` so live source annotations magnify, translate, and clip together with zoomed source content.\r\n- **Proportional Annotation Stroke Thickness**: Added `CalculateProportionalStrokeThickness(...)` in `PresentationWindow.xaml.cs` to scale stroke thickness consistently from desktop overlay dimensions to Presentation Output dimensions.\r\n- **Shared Dock ViewModel & Coordinator Integration**: Exposed `ActiveViewModel` on `IPresenterDockService` so `RegionZoomToolbarService` stays synchronized with `PresenterDockViewModel` and added `PresenterWindowKind.RegionZoom` to `PresenterWindowCoordinator`.\r\n- **Non-Intrusive Window Thumbnails**: Window thumbnails in the Source Rack use GDI `PrintWindow`/`BitBlt` captures without creating continuous WGC sessions on inactive queued windows.\r\n- **Diagnostics & State Guarding**: Added zoom update/reset diagnostics in `PresentationCoordinator`, `GetWindowDisplayAffinity` logging in `RegionZoomToolbarWindow`, and `SetWindowDisplayAffinity` failure warnings in `RegionZoomSelectorWindow`.\r\n- **Updated Documentation**: Refreshed `README.md`, `CONTRIBUTING.md`, and `SECURITY.md` to accurately reflect v1.6.0 features, architecture, privacy boundaries, and contributor regression-testing requirements.\r\n\r\n---\r\n\r\n## Fixes\r\n\r\n- Fixed Slide Control navigation so advancing live slides no longer refreshes or resets the preview slide image.\r\n- Fixed Source Rack column density calculations and Add Source dialog responsive layout/clipping.\r\n- Fixed Region Zoom toolbar clickability during active selection using `ReassertPresenterToolbarsAboveOverlay()`, `ReassertTopmost()`, and `NonClientRegionKind.Passthrough` button rects.\r\n- Fixed Region Zoom state synchronization and locking (`RegionZoomState.Locked`, `IsRegionLocked`, `_isSyncingZoomState` guard) across `PresenterDockViewModel` and toolbar controls.\r\n- Fixed annotation stroke scaling and alignment mismatch between the desktop drawing overlay and Presentation Output.\r\n\r\n---\r\n\r\n## Known Limitations\r\n\r\n- **Screenshot & Display Capture Visibility**: `RegionZoomToolbarWindow` and `DesktopRegionZoomOverlayWindow` intentionally enforce `WDA_EXCLUDEFROMCAPTURE` (`0x11`) for privacy during full-monitor capture, so they do not appear in standard Windows screenshots (unlike `AnnotationToolbarWindow` and `MusicPlayerWindow`, which do not currently enforce `WDA_EXCLUDEFROMCAPTURE`).\r\n- **Minimized Application Windows**: Windows Graphics Capture suspends frame generation for minimized windows until restored.\r\n- **Conferencing Audio Sharing**: Local video and music audio play through the default Windows audio output device; presenters must enable \"Share system audio\" in their conferencing app to transmit audio.\r\n\r\n---\r\n\r\n## Downloads & Checksums\r\n\r\n| Package | Format | SHA-256 Checksum |\r\n| :--- | :--- | :--- |\r\n| **`SwitchCast-Setup-v1.6.0-x64.exe`** | Windows Setup Wizard | See `.sha256` |\r\n| **`SwitchCast-v1.6.0-win-x64.zip`** | Standalone Portable Archive | See `.sha256` |\r\n\r\n---\r\n\r\n## Security & Privacy Notice\r\n\r\nSwitchCast operates **100% offline and locally**. It does not collect telemetry, transmit captured frames, or require cloud accounts. All Direct3D 11 rendering, PowerPoint thumbnails, Region Zoom transforms, and annotations remain strictly on your local machine.\r\n"
+  },
+  {
+    "tag": "v1.5.5",
+    "version": "1.5.5",
+    "name": "SwitchCast v1.5.5",
+    "publishedAt": "2026-12-17T13:09:50Z",
+    "releaseDate": "December 17, 2026",
+    "isLatest": false,
+    "published": true,
+    "downloadable": true,
+    "prerelease": false,
+    "draft": false,
+    "status": "Previous Release",
+    "summary": "Modular Presenter Workspace with the redesigned SwitchDeck dock, capture-excluded live desktop annotation overlay, compact floating Music Player, session crash diagnostics, and GPU pipeline stability fixes.",
+    "highlights": [
+      "Redesigned SwitchDeck (1080 DIPs) with collapsible groups, top-edge hover reveal, and non-stealing focus stability.",
+      "Added a capture-excluded live desktop annotation overlay with Pointer and Draw input modes.",
+      "Added a compact floating Music Player (360 x 420 DIPs) with persistent background playback and in-window playlists.",
+      "Fixed GPU presentation pipeline teardown, swapchain release sequencing, and UI dispatch deadlocks.",
+      "Lowered minimum window size to 1000 x 620 DIPs with responsive navigation and added session crash diagnostics."
+    ],
+    "githubUrl": "https://github.com/jczamora-git/SwitchCast/releases/tag/v1.5.5",
+    "package": {
+      "name": "SwitchCast-Setup-v1.5.5-x64.exe",
+      "size": "42.4 MB",
+      "sizeBytes": 44490192,
+      "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.5.5/SwitchCast-Setup-v1.5.5-x64.exe",
+      "platform": "Windows 10 (1809+) & Windows 11",
+      "architecture": "x64 (64-bit)",
+      "type": "Setup Installer (Windows x64)"
+    },
+    "checksum": {
+      "available": true,
+      "filename": "SwitchCast-Setup-v1.5.5-x64.sha256",
+      "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.5.5/SwitchCast-Setup-v1.5.5-x64.sha256",
+      "sha256": "37324D2612458656D12CD7910F590A7959C442DF5DF4574E2EFA2CE8AD8E9BAC"
+    },
+    "portablePackage": {
+      "name": "SwitchCast-v1.5.5-win-x64.zip",
+      "size": "64.2 MB",
+      "sizeBytes": 67281164,
+      "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.5.5/SwitchCast-v1.5.5-win-x64.zip",
+      "platform": "Windows 10 (1809+) & Windows 11",
+      "architecture": "x64 (64-bit)",
+      "type": "Standalone ZIP (Self-Contained)"
+    },
+    "portableChecksum": {
+      "available": true,
+      "filename": "SwitchCast-v1.5.5-win-x64.sha256",
+      "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.5.5/SwitchCast-v1.5.5-win-x64.sha256",
+      "sha256": "2DA27235D874246597EB3D655D12EF06800BE4281ABD660430512ED80415D0B2"
+    },
+    "assets": [
+      {
+        "name": "SwitchCast-Setup-v1.5.5-x64.exe",
+        "sizeBytes": 44490192,
+        "sizeFormatted": "42.4 MB",
+        "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.5.5/SwitchCast-Setup-v1.5.5-x64.exe",
+        "kind": "binary"
+      },
+      {
+        "name": "SwitchCast-Setup-v1.5.5-x64.sha256",
+        "sizeBytes": 99,
+        "sizeFormatted": "99 B",
+        "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.5.5/SwitchCast-Setup-v1.5.5-x64.sha256",
+        "kind": "checksum"
+      },
+      {
+        "name": "SwitchCast-v1.5.5-win-x64.sha256",
+        "sizeBytes": 97,
+        "sizeFormatted": "97 B",
+        "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.5.5/SwitchCast-v1.5.5-win-x64.sha256",
+        "kind": "checksum"
+      },
+      {
+        "name": "SwitchCast-v1.5.5-win-x64.zip",
+        "sizeBytes": 67281164,
+        "sizeFormatted": "64.2 MB",
+        "downloadUrl": "https://github.com/jczamora-git/SwitchCast/releases/download/v1.5.5/SwitchCast-v1.5.5-win-x64.zip",
+        "kind": "binary"
+      }
+    ],
+    "releaseNotes": "# SwitchCast v1.5.5 — Release Notes\r\n\r\n**Release Date:** December 17, 2026  \r\n**Target Platform:** Windows 10 (version 1809+) & Windows 11 (x64)  \r\n**Binary Packages:**\r\n- `SwitchCast-Setup-v1.5.5-x64.exe` (Windows Installation Wizard)\r\n- `SwitchCast-v1.5.5-win-x64.zip` (Portable Standalone Archive)  \r\n**Creator:** John Christopher King Zamora  \r\n**Website:** [https://switchcast.wasmer.app/](https://switchcast.wasmer.app/)  \r\n**Repository:** [https://github.com/jczamora-git/SwitchCast](https://github.com/jczamora-git/SwitchCast)\r\n\r\n---\r\n\r\n## Overview\r\n\r\nSwitchCast **v1.5.5** delivers the **Modular Presenter Workspace**, a major usability and stability update featuring the redesigned **SwitchDeck** presenter dock, a capture-excluded **Live Desktop Annotation Overlay**, a compact floating **Music Player**, **Session Crash Diagnostics**, and critical **GPU Presentation Pipeline** teardown and deadlock fixes.\r\n\r\n---\r\n\r\n## What's New in v1.5.5\r\n\r\n### Modular Presenter Workspace & SwitchDeck\r\n- **Redesigned SwitchDeck (`1080` DIPs)**: Minimal primary control row with collapsible **Presentation**, **Tools**, and **Navigation** groups, text-based group headers, direct source mode selection, and a dedicated **Stop Presentation** button.\r\n- **Top-Edge Hover Reveal Handle**: Smooth auto-hide and reveal state machine for unobtrusive presenting.\r\n- **Non-Stealing Focus & Z-Order Stability**: Uses `SW_SHOWNOACTIVATE` with a 150ms settling delay and `HWND_TOPMOST` reassertion so SwitchDeck stays visible above external apps in **Active** and **Active+Live** modes without stealing focus.\r\n- **Lifecycle Fixes**: Fixed GPU-ON auto-open, eliminated duplicate show events, prevented early returns during `Starting`, and removed idle self-close on output window cleanup.\r\n\r\n### Live Desktop Annotation Overlay\r\n- **Native Overlay (`Surface A`)**: Transparent full-screen drawing surface excluded from screen capture via `WDA_EXCLUDEFROMCAPTURE`.\r\n- **Dual Input Modes**: Seamless switching between **Pointer** (pass-through) and **Draw** modes with live hit-testing and sync.\r\n- **Polished Drawing Toolbar**: Intentional drag grip, highlighter icon, and live stroke previews.\r\n\r\n### Music Player & Library\r\n- **Compact Floating Music Player**: Standardized fixed `360 x 420` DIP viewport with in-window playlist view, floating badge, and persistent background playback.\r\n- **Music Library & Playlists**: Improved playlist stability and layout consistency.\r\n\r\n### GPU Presentation Pipeline & Stability\r\n- **Synchronized Pipeline Transitions**: Eliminated `RO_E_CLOSED` and runtime hot-swap crashes when toggling GPU presentation during an active session.\r\n- **Serialized Swapchain Teardown**: Added Direct3D 11 `ClearState` and `Flush` prior to swapchain release, synchronous `SwapChainPanel` detachment before freeing COM pointers, and a 500ms rapid start/stop guard.\r\n- **Deadlock Prevention**: Replaced blocking `RunOnUIThread` waits in `PresentationWindowService` with non-blocking asynchronous UI dispatch.\r\n\r\n### UI, Layout & Diagnostics\r\n- **Responsive Main Window**: Lowered minimum window size to `1000 x 620` DIPs with a responsive navigation rail (`1200` DIP threshold) and high-DPI default sizing.\r\n- **Session Crash Reconstruction & Telemetry**: Added session crash breadcrumbs and separate presentation telemetry counters in diagnostics.\r\n\r\n---\r\n\r\n## Downloads & Checksums\r\n\r\n| Package | Format | SHA-256 Checksum |\r\n| :--- | :--- | :--- |\r\n| **`SwitchCast-Setup-v1.5.5-x64.exe`** | Windows Setup Wizard | See `.sha256` |\r\n| **`SwitchCast-v1.5.5-win-x64.zip`** | Standalone Portable Archive | See `.sha256` |\r\n\r\n---\r\n\r\n## Security & Privacy Notice\r\nSwitchCast operates **100% offline and locally**. It does not collect telemetry, transmit captured frames, or require external cloud accounts. All Direct3D 11 rendering, annotations, and frame processing occur strictly on your local machine.\r\n"
+  },
+  {
+    "tag": "v1.5.0",
+    "version": "1.5.0",
+    "name": "SwitchCast v1.5.0",
+    "publishedAt": "2026-10-20T02:52:55Z",
+    "releaseDate": "October 20, 2026",
+    "isLatest": false,
+    "published": true,
+    "downloadable": true,
+    "prerelease": false,
+    "draft": false,
+    "status": "Previous Release",
     "summary": "Automatic rendering optimization for different hardware configurations, zero-copy frame pipeline, self-healing graphics recovery, and live performance monitoring in Settings.",
     "highlights": [
       "Added automatic rendering optimization for different hardware configurations.",

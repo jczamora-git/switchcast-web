@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" fill="none">
+  <rect width="640" height="400" fill="#09090D" />
+  <g stroke="#FFFFFF" stroke-opacity="0.03" stroke-width="1">
+    <path d="M80 0V400M160 0V400M240 0V400M320 0V400M400 0V400M480 0V400M560 0V400" />
+    <path d="M0 80H640M0 160H640M0 240H640M0 320H640" />
+  </g>
+
+  <!-- Canvas Window -->
+  <g transform="translate(86, 48)">
+    <rect width="468" height="304" rx="12" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.4" />
+    <path d="M0 12C0 5.4 5.4 0 12 0H456C462.6 0 468 5.4 468 12V34H0V12Z" fill="#1C1C28" />
+    <circle cx="18" cy="17" r="3.5" fill="#8990A6" fill-opacity="0.4" />
+    <circle cx="30" cy="17" r="3.5" fill="#8990A6" fill-opacity="0.4" />
+    <text x="50" y="21" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="10">Canvas · Annotations + Region Zoom</text>
+
+    <!-- Background UI wireframe -->
+    <rect x="24" y="54" width="420" height="224" rx="6" fill="#0D0D14" stroke="#FFFFFF" stroke-opacity="0.06" />
+    <rect x="44" y="76" width="120" height="10" rx="5" fill="#8990A6" fill-opacity="0.35" />
+    <rect x="44" y="100" width="180" height="7" rx="3.5" fill="#8990A6" fill-opacity="0.22" />
+    <rect x="44" y="116" width="150" height="7" rx="3.5" fill="#8990A6" fill-opacity="0.18" />
+
+    <!-- Freehand Highlighter & Pen Annotation -->
+    <rect x="40" y="148" width="136" height="16" rx="4" fill="#FFCC00" fill-opacity="0.28" />
+    <path d="M44 176 C84 184, 130 170, 174 178" stroke="#FF795B" stroke-width="3" stroke-linecap="round" />
+    <ellipse cx="110" cy="156" rx="76" ry="28" stroke="#FF795B" stroke-width="2.2" stroke-dasharray="2 0" />
+
+    <!-- Dimmed Region Overlay + Bright Zoom Selection -->
+    <rect x="236" y="108" width="186" height="132" rx="6" fill="#16161F" fill-opacity="0.85" stroke="#FF795B" stroke-width="2" />
+    <!-- Mini chart inside zoomed area -->
+    <rect x="260" y="180" width="22" height="36" rx="3" fill="#FF795B" fill-opacity="0.45" />
+    <rect x="294" y="158" width="22" height="58" rx="3" fill="#FF795B" fill-opacity="0.7" />
+    <rect x="328" y="138" width="22" height="78" rx="3" fill="#FF795B" />
+    <rect x="362" y="166" width="22" height="50" rx="3" fill="#8990A6" fill-opacity="0.45" />
+
+    <!-- 8 Resize Handles -->
+    <g fill="#EDEDF2" stroke="#FF795B" stroke-width="1.5">
+      <circle cx="236" cy="108" r="4" />
+      <circle cx="329" cy="108" r="4" />
+      <circle cx="422" cy="108" r="4" />
+      <circle cx="236" cy="174" r="4" />
+      <circle cx="422" cy="174" r="4" />
+      <circle cx="236" cy="240" r="4" />
+      <circle cx="329" cy="240" r="4" />
+      <circle cx="422" cy="240" r="4" />
+    </g>
+
+    <!-- Magnification badge -->
+    <rect x="358" y="96" width="54" height="20" rx="4" fill="#FF795B" />
+    <text x="385" y="110" text-anchor="middle" fill="#09090D" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="800">2.0x</text>
+  </g>
+
+  <!-- Left Mini Drawing Toolbar -->
+  <g transform="translate(28, 108)">
+    <rect width="38" height="184" rx="10" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.14" />
+    <circle cx="19" cy="26" r="10" fill="#FF795B" fill-opacity="0.2" stroke="#FF795B" stroke-opacity="0.6" />
+    <path d="M15 30L23 22" stroke="#FF795B" stroke-width="1.8" stroke-linecap="round" />
+    <rect x="11" y="52" width="16" height="6" rx="2" fill="#FFCC00" fill-opacity="0.7" />
+    <circle cx="19" cy="84" r="6" fill="#FF795B" />
+    <circle cx="19" cy="112" r="6" fill="#34C759" />
+    <circle cx="19" cy="140" r="6" fill="#007AFF" />
+    <rect x="12" y="160" width="14" height="10" rx="2" stroke="#8990A6" stroke-width="1.4" />
+  </g>
+
+  <!-- Right Mini Zoom Toolbar -->
+  <g transform="translate(574, 128)">
+    <rect width="38" height="144" rx="10" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.14" />
+    <circle cx="19" cy="28" r="10" fill="#FF795B" fill-opacity="0.18" stroke="#FF795B" stroke-opacity="0.55" />
+    <line x1="15" y1="28" x2="23" y2="28" stroke="#FF795B" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="19" y1="24" x2="19" y2="32" stroke="#FF795B" stroke-width="1.8" stroke-linecap="round" />
+    <line x1="15" y1="62" x2="23" y2="62" stroke="#8990A6" stroke-width="1.8" stroke-linecap="round" />
+    <rect x="11" y="88" width="16" height="12" rx="2" stroke="#8990A6" stroke-width="1.4" />
+    <rect x="14" y="118" width="10" height="10" rx="2" stroke="#FF795B" stroke-width="1.4" />
+  </g>
+</svg>

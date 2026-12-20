@@ -8,7 +8,8 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
 
-const EXPECTED_ORIGIN = 'https://switchcast.wasmer.app';
+const EXPECTED_ORIGIN = 'https://switchcast.jeiziproductions.com';
+const LEGACY_ORIGIN = 'switchcast.wasmer.app';
 const EXPECTED_SITEMAP_URL = `${EXPECTED_ORIGIN}/sitemap.xml`;
 
 let passCount = 0;
@@ -42,6 +43,21 @@ async function verifySeo() {
   const releasesIndexPath = path.join(distDir, 'releases', 'index.html');
   assert(fs.existsSync(releasesIndexPath), 'Release Center exists (dist/releases/index.html)');
 
+  // 2b. Documentation Center pages exist
+  const docsDir = path.join(distDir, 'docs');
+  const docsIndexPath = path.join(docsDir, 'index.html');
+  assert(fs.existsSync(docsIndexPath), 'Docs Center exists (dist/docs/index.html)');
+
+  const expectedDocSlugs = [
+    'getting-started', 'first-presentation', 'sources-and-output', 'powerpoint',
+    'switching-modes', 'presenter-controls', 'annotations', 'region-zoom',
+    'media-and-audio', 'shortcuts', 'settings', 'troubleshooting', 'faq', 'glossary'
+  ];
+  for (const slug of expectedDocSlugs) {
+    const docPath = path.join(docsDir, slug, 'index.html');
+    assert(fs.existsSync(docPath), `Docs page exists (dist/docs/${slug}/index.html)`);
+  }
+
   // 3. Release detail pages exist
   const releasesManifestPath = path.join(rootDir, 'src', 'data', 'releases.json');
   const releasesData = JSON.parse(fs.readFileSync(releasesManifestPath, 'utf-8'));
@@ -59,6 +75,12 @@ async function verifySeo() {
   const htmlFilesToCheck = [
     { name: 'Homepage', file: homePath, isAlias: false },
     { name: 'Release Center', file: releasesIndexPath, isAlias: false },
+    { name: 'Docs Home', file: docsIndexPath, isAlias: false },
+    ...expectedDocSlugs.map(slug => ({
+      name: `Docs ${slug}`,
+      file: path.join(docsDir, slug, 'index.html'),
+      isAlias: false
+    })),
     ...publishedReleases.map(rel => ({
       name: `Release ${rel.tag}`,
       file: path.join(distDir, 'releases', rel.tag, 'index.html'),
@@ -97,12 +119,18 @@ async function verifySeo() {
     assert(canonicalHref.startsWith(EXPECTED_ORIGIN), `${item.name} canonical URL uses HTTPS production origin (${canonicalHref})`);
     assert(canonicalHref.endsWith('/'), `${item.name} canonical URL has trailing slash (${canonicalHref})`);
 
-    // No localhost in head metadata
+    // No localhost or legacy domain in head metadata
     const headMatch = html.match(/<head[^>]*>([\s\S]*?)<\/head>/i);
     const headContent = headMatch ? headMatch[1] : '';
     assert(!headContent.includes('localhost') && !headContent.includes('127.0.0.1'), `${item.name} has no localhost URLs in <head>`);
+    assert(!headContent.includes(LEGACY_ORIGIN), `${item.name} has no legacy ${LEGACY_ORIGIN} references in <head>`);
 
-    // Open Graph title & description
+    // Open Graph URL & title & description
+    const ogUrlMatches = html.match(/<meta[^>]+property=["']og:url["'][^>]+content=["']([^"']+)["']/gi) || [];
+    assert(ogUrlMatches.length === 1, `${item.name} has exactly one og:url tag`);
+    const ogUrlMatch = html.match(/<meta[^>]+property=["']og:url["'][^>]+content=["']([^"']+)["']/i);
+    assert(!!ogUrlMatch && ogUrlMatch[1].startsWith(EXPECTED_ORIGIN), `${item.name} og:url uses production origin`);
+
     const ogTitleMatches = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/gi) || [];
     assert(ogTitleMatches.length === 1, `${item.name} has exactly one og:title tag`);
     const ogTitleMatch = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i);
@@ -115,7 +143,12 @@ async function verifySeo() {
     const ogDescText = ogDescMatch ? ogDescMatch[1] : '';
     assert(ogDescText.length > 0, `${item.name} has non-empty og:description`);
 
-    // Twitter title & description
+    // Twitter URL, title & description
+    const twUrlMatches = html.match(/<meta[^>]+name=["']twitter:url["'][^>]+content=["']([^"']+)["']/gi) || [];
+    assert(twUrlMatches.length === 1, `${item.name} has exactly one twitter:url tag`);
+    const twUrlMatch = html.match(/<meta[^>]+name=["']twitter:url["'][^>]+content=["']([^"']+)["']/i);
+    assert(!!twUrlMatch && twUrlMatch[1].startsWith(EXPECTED_ORIGIN), `${item.name} twitter:url uses production origin`);
+
     const twTitleMatches = html.match(/<meta[^>]+name=["']twitter:title["'][^>]+content=["']([^"']+)["']/gi) || [];
     assert(twTitleMatches.length === 1, `${item.name} has exactly one twitter:title tag`);
 
@@ -125,10 +158,10 @@ async function verifySeo() {
     // Specific homepage checks
     if (item.name === 'Homepage') {
       const decodedTitle = titleText.replace(/&amp;/g, '&');
-      assert(decodedTitle === 'SwitchCast — Screen Sharing for Meetings & Webinars', 'Homepage title matches required text');
-      assert(descText === 'Share one window and switch between apps, slides, cameras, and videos without interrupting meetings or webinars. Download SwitchCast for Windows.', 'Homepage meta description matches required text');
+      assert(decodedTitle === 'SwitchCast — Windows Presentation & Screen Switching', 'Homepage title matches required text');
+      assert(descText === 'SwitchCast is Windows presentation software for presentation source switching, PowerPoint presentation control, and screen switching in one window.', 'Homepage meta description matches required text');
       assert(ogTitleText === 'SwitchCast — Share Once. Switch Seamlessly.', 'Homepage og:title matches required text');
-      assert(ogDescText === 'Share one window. Switch between apps, slides, cameras, and videos without interrupting your presentation.', 'Homepage og:description matches required text');
+      assert(ogDescText === 'Windows presentation software for source switching, PowerPoint control, and seamless screen switching through one window.', 'Homepage og:description matches required text');
       assert(ogDescText.length <= 125, `Homepage og:description is under 125 chars (got ${ogDescText.length})`);
     }
 
@@ -162,11 +195,17 @@ async function verifySeo() {
     }
 
     // JSON-LD validation if present
+    const latestManifest = JSON.parse(fs.readFileSync(path.join(rootDir, 'src', 'data', 'release.json'), 'utf-8'));
     const jsonLdMatches = [...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
     for (const match of jsonLdMatches) {
       try {
         const parsed = JSON.parse(match[1]);
         assert(typeof parsed === 'object' && parsed !== null, `${item.name} has valid JSON-LD (${parsed['@type'] || 'object'})`);
+        if (item.name === 'Homepage' && parsed['@type'] === 'SoftwareApplication') {
+          assert(parsed.softwareVersion === latestManifest.version, `Homepage SoftwareApplication softwareVersion matches latest release (${latestManifest.version})`);
+          assert(parsed.downloadUrl === latestManifest.downloadUrl, 'Homepage SoftwareApplication downloadUrl matches release.json');
+          assert(parsed.url === `${EXPECTED_ORIGIN}/`, 'Homepage SoftwareApplication url uses production origin');
+        }
       } catch (err) {
         assert(false, `${item.name} JSON-LD failed to parse: ${err.message}`);
       }
@@ -193,6 +232,7 @@ async function verifySeo() {
   if (fs.existsSync(robotsPath)) {
     const robotsContent = fs.readFileSync(robotsPath, 'utf-8');
     assert(!robotsContent.includes('Disallow: /'), 'robots.txt does not disallow root');
+    assert(!robotsContent.includes(LEGACY_ORIGIN), `robots.txt does not reference legacy ${LEGACY_ORIGIN}`);
     assert(robotsContent.includes(`Sitemap: ${EXPECTED_SITEMAP_URL}`), `robots.txt references exact sitemap (${EXPECTED_SITEMAP_URL})`);
   }
 
@@ -204,10 +244,15 @@ async function verifySeo() {
     const sitemapContent = fs.readFileSync(sitemapPath, 'utf-8');
     assert(sitemapContent.includes('<?xml version="1.0" encoding="UTF-8"?>'), 'sitemap.xml has valid XML declaration');
     assert(sitemapContent.includes('<urlset'), 'sitemap.xml has urlset container');
+    assert(!sitemapContent.includes(LEGACY_ORIGIN), `sitemap.xml does not reference legacy ${LEGACY_ORIGIN}`);
 
     // 18. Sitemap includes canonical pages
     assert(sitemapContent.includes(`<loc>${EXPECTED_ORIGIN}/</loc>`), 'sitemap.xml includes homepage (/)');
     assert(sitemapContent.includes(`<loc>${EXPECTED_ORIGIN}/releases/</loc>`), 'sitemap.xml includes /releases/');
+    assert(sitemapContent.includes(`<loc>${EXPECTED_ORIGIN}/docs/</loc>`), 'sitemap.xml includes /docs/');
+    for (const slug of expectedDocSlugs) {
+      assert(sitemapContent.includes(`<loc>${EXPECTED_ORIGIN}/docs/${slug}/</loc>`), `sitemap.xml includes /docs/${slug}/`);
+    }
 
     for (const rel of publishedReleases) {
       assert(sitemapContent.includes(`<loc>${EXPECTED_ORIGIN}/releases/${rel.tag}/</loc>`), `sitemap.xml includes canonical /releases/${rel.tag}/`);

@@ -1,0 +1,110 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import DocsCallout from '../../components/docs/DocsCallout.astro';
+import VisualGuide from '../../components/docs/VisualGuide.astro';
+---
+
+<DocsLayout
+  slug="first-presentation"
+  whatYouLearn={[
+    'How to run a complete SwitchCast presentation from start to finish in 8 steps.',
+    'How to confirm what your audience sees before and during screen sharing.',
+    'Practical setups for classroom teaching, online meetings, and projector events.'
+  ]}
+  relatedSlugs={['sources-and-output', 'presenter-controls', 'powerpoint', 'troubleshooting']}
+>
+  <h2 id="before-you-begin">Before You Begin</h2>
+  <p>
+    Make sure you have <a href="/docs/getting-started/">installed and launched SwitchCast</a>, and open one or two apps you want to test with—for example, a web browser and a PDF or PowerPoint file. You do not need a projector or meeting call running to practice this walkthrough.
+  </p>
+
+  <h2 id="step-by-step">8-Step First Presentation Walkthrough</h2>
+  <VisualGuide
+    src="/illustrations/docs/presentation-output.svg"
+    alt="Workflow diagram showing prepared sources flowing into one shared Presentation Output for meetings or projectors"
+    caption="Prepare once, then switch cleanly inside the same shared output window."
+    width={680}
+    height={280}
+  />
+  <ol class="doc-steps">
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">Open SwitchCast</div>
+        <p>Launch SwitchCast from the Start Menu or your extracted Portable folder.</p>
+        <div class="doc-step-see"><strong>You should see:</strong> The <strong>Dashboard</strong> view with <strong>STATUS</strong> set to <code>Not Started</code> and <strong>OUTPUT WINDOW</strong> set to <code>Window Closed</code>.</div>
+      </div>
+    </li>
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">Prepare an application or presentation</div>
+        <p>Open the browser, document, video, or PowerPoint file you plan to show. Do <strong>not</strong> minimize application windows to the taskbar, because Windows suspends frame capture for minimized windows.</p>
+        <div class="doc-step-see"><strong>You should see:</strong> Your app window open normally on your desktop (it can sit behind SwitchCast).</div>
+      </div>
+    </li>
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">Add the required sources in SwitchCast</div>
+        <p>Click <strong>Sources</strong> in the left sidebar, then click <strong>Add Source</strong>. Choose a category (for example, <strong>Application Windows</strong>, <strong>PowerPoint</strong>, <strong>Image</strong>, <strong>Video</strong>, <strong>Camera</strong>, or <strong>Displays</strong>). Select an item and click <strong>Add to Queue</strong>. Repeat for a second source so you can practice switching.</p>
+        <div class="doc-step-see"><strong>You should see:</strong> Thumbnail cards numbered <code>1</code>, <code>2</code>, and so on inside the <strong>Source Rack</strong>. Adding a source prepares it without changing anything live.</div>
+      </div>
+    </li>
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">Open the dedicated Presentation Output</div>
+        <p>Return to <strong>Dashboard</strong> and click <strong>Output Window</strong> in the header.</p>
+        <div class="doc-step-see"><strong>You should see:</strong> A separate window titled <code>SwitchCast Presentation Output</code> displaying the standby screen (<em>"Ready to Present"</em>).</div>
+      </div>
+    </li>
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">Display the desired source</div>
+        <p>On the <strong>Dashboard</strong>, pick your starting source from the <strong>Select target source…</strong> dropdown and click <strong>Start Presenting</strong>. (You can also select a card in <strong>Sources</strong> and click <strong>Activate</strong>.)</p>
+        <div class="doc-step-see"><strong>You should see:</strong> <strong>STATUS</strong> changes to <code>Presenting Live</code>, your chosen source appears inside <code>SwitchCast Presentation Output</code>, and the floating <strong>SwitchDeck</strong> toolbar appears automatically (if <strong>Auto-Open Presenter Dock</strong> is enabled in Settings).</div>
+      </div>
+    </li>
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">Share that output window or place it on a projector</div>
+        <p><strong>For online meetings:</strong> In Zoom, Google Meet, or Microsoft Teams, choose to share a <strong>Window</strong> (not your entire screen) and pick <code>SwitchCast Presentation Output</code>.</p>
+        <p><strong>For a projector or second monitor:</strong> With Windows set to <strong>Extend</strong> (<kbd>Win</kbd> + <kbd>P</kbd>), SwitchCast automatically places the output window on the extended display in fullscreen when <strong>Auto-Detect External Display</strong> is on.</p>
+        <div class="doc-step-see"><strong>You should see:</strong> Your audience sees only the content inside <code>SwitchCast Presentation Output</code>—never your SwitchCast Dashboard, notes, or desktop icons.</div>
+      </div>
+    </li>
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">Switch between sources</div>
+        <p>Use the <strong>Next Source</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>→</kbd>) or <strong>Previous Source</strong> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>←</kbd>) buttons on <strong>SwitchDeck</strong>, open the active source dropdown on SwitchDeck to pick any queued item, or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd> through <kbd>3</kbd> to jump straight to your first three queued sources.</p>
+        <div class="doc-step-see"><strong>You should see:</strong> <code>SwitchCast Presentation Output</code> updates smoothly while remaining the exact same shared window.</div>
+      </div>
+    </li>
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">End the presentation safely</div>
+        <p>Click <strong>Stop Presenting</strong> on the <strong>Dashboard</strong>, click the <strong>Stop</strong> button on <strong>SwitchDeck</strong>, or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>. If you click the close button (<code>×</code>) on SwitchDeck while live, confirm with <strong>Stop &amp; Close</strong>. Then stop screen sharing in your meeting app if you are in a call.</p>
+        <div class="doc-step-see"><strong>You should see:</strong> The Presentation Output window and floating tools close cleanly, SwitchCast returns to <strong>Dashboard</strong>, and your desktop apps remain open and untouched.</div>
+      </div>
+    </li>
+  </ol>
+
+  <DocsCallout type="tip" title="Need a Quick Break?">
+    <p>
+      Instead of stopping your presentation during a short pause or while opening a private file, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> to <strong>Pause/Freeze</strong> the current frame or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> for a solid black <strong>Blackout</strong> screen. Learn the difference in <a href="/docs/presenter-controls/#freeze-vs-blackout">Pause/Freeze vs Blackout</a>.
+    </p>
+  </DocsCallout>
+
+  <h2 id="real-world-examples">Real-World Presentation Examples</h2>
+  <div class="docs-cards-grid">
+    <div class="docs-mini-card" id="classroom-example">
+      <h3>Classroom Teaching</h3>
+      <p>Queue a PowerPoint lesson deck, a browser tab with an interactive exercise, and a webcam feed. Start on the slides, use <a href="/docs/annotations/">Drawing Tools</a> to highlight formulas, switch to the browser for live Q&amp;A, and toggle <strong>Blackout</strong> while taking attendance on your main screen.</p>
+    </div>
+    <div class="docs-mini-card" id="meeting-example">
+      <h3>Online Meetings</h3>
+      <p>Queue your slide deck, spreadsheet, and product demo browser window. Share only <code>SwitchCast Presentation Output</code> in Zoom, Meet, or Teams. Use <a href="/docs/region-zoom/">Region Zoom</a> so remote colleagues can read small numbers without you resizing windows.</p>
+    </div>
+    <div class="docs-mini-card" id="projector-example">
+      <h3>Physical Events with a Projector</h3>
+      <p>Connect the projector and press <kbd>Win</kbd> + <kbd>P</kbd> → <strong>Extend</strong>. Queue a welcome image, event slides, and walk-in music in <a href="/docs/media-and-audio/">Music &amp; Playlists</a>. Let SwitchCast send the output fullscreen to the projector while you run everything from your laptop.</p>
+    </div>
+  </div>
+</DocsLayout>

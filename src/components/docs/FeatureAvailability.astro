@@ -1,0 +1,78 @@
+---
+import {
+  getFeatureById,
+  getLatestStableVersion,
+  evaluateFeatureCompatibility
+} from '../../utils/compatibility';
+
+interface Props {
+  featureId: string;
+  variant?: 'inline' | 'banner';
+  showActions?: boolean;
+}
+
+const { featureId, variant = 'inline', showActions = true } = Astro.props;
+const feature = getFeatureById(featureId);
+const latestVersion = getLatestStableVersion();
+
+if (!feature) {
+  throw new Error(`Unknown featureId passed to FeatureAvailability: "${featureId}"`);
+}
+
+const initialState = evaluateFeatureCompatibility(feature, latestVersion);
+const payload = JSON.stringify({
+  id: feature.id,
+  name: feature.name,
+  introducedIn: feature.introducedIn,
+  modifiedIn: feature.modifiedIn || [],
+  removedIn: feature.removedIn || null,
+  releaseNotesTag: feature.releaseNotesTag || null,
+  notes: feature.notes || '',
+  latestVersion
+});
+---
+
+{initialState.status === 'unknown' ? (
+  <span
+    class="compat-unknown-slot"
+    data-feature-compat={payload}
+    data-compat-variant={variant}
+    data-compat-actions={showActions ? 'true' : 'false'}
+    hidden
+  ></span>
+) : variant === 'inline' ? (
+  <div
+    class={`compat-inline compat-status-${initialState.status}`}
+    data-feature-compat={payload}
+    data-compat-variant="inline"
+    data-compat-actions={showActions ? 'true' : 'false'}
+    hidden={initialState.status === 'supported'}
+  >
+    <svg class="compat-inline-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="16" x2="12" y2="12"></line>
+      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+    </svg>
+    <span class="compat-pill" data-compat-badge>{initialState.badge}</span>
+    <span class="compat-inline-msg" data-compat-headline>{initialState.headline}</span>
+    <span class="compat-inline-actions" data-compat-links hidden></span>
+  </div>
+) : (
+  <aside
+    class={`compat-banner compat-status-${initialState.status}`}
+    data-feature-compat={payload}
+    data-compat-variant="banner"
+    data-compat-actions={showActions ? 'true' : 'false'}
+    role="note"
+    hidden={initialState.status === 'supported'}
+  >
+    <div class="compat-banner-top">
+      <span class="compat-pill" data-compat-badge>{initialState.badge}</span>
+      <strong class="compat-banner-title" data-compat-headline>{initialState.headline}</strong>
+    </div>
+    <p class="compat-banner-detail" data-compat-detail>{initialState.detail}</p>
+    {showActions && (
+      <div class="compat-banner-actions" data-compat-links></div>
+    )}
+  </aside>
+)}

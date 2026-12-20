@@ -1,0 +1,117 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  slug="glossary"
+  whatYouLearn={[
+    'Plain-language definitions of SwitchCast interface terms, presenter tools, and key technical words used in the docs.'
+  ]}
+  relatedSlugs={['getting-started', 'sources-and-output', 'presenter-controls']}
+>
+  <h2 id="core-terms">Core Concepts</h2>
+  <div class="docs-table-wrap">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Term</th>
+          <th>Plain-Language Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Source</strong></td>
+          <td>Any item you queue to show your audience—an application window, monitor display, PowerPoint deck (<code>.pptx</code>), camera/webcam, video, or image.</td>
+        </tr>
+        <tr>
+          <td><strong>Source Rack</strong></td>
+          <td>The visual grid of 16:9 thumbnail cards inside the <strong>Sources</strong> tab (introduced in v1.6.0), adjustable from 2 to 6 cards per row.</td>
+        </tr>
+        <tr>
+          <td><strong>Presentation Output</strong></td>
+          <td>The single clean window (<code>SwitchCast Presentation Output</code>) that displays whatever you send live. Share this window in meetings or place it on a projector.</td>
+        </tr>
+        <tr>
+          <td><strong>Preview</strong></td>
+          <td>Content you are inspecting privately before showing it to the audience—for example, selecting a slide inside <strong>Slide Control</strong> (orange border) before clicking <strong>Take Slide</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Live</strong></td>
+          <td>Content currently visible to your audience inside <code>SwitchCast Presentation Output</code>, marked with a green <strong>LIVE</strong> badge.</td>
+        </tr>
+        <tr>
+          <td><strong>Standby</strong></td>
+          <td>The clean <em>"Ready to Present"</em> screen shown in <code>SwitchCast Presentation Output</code> before any source is sent live.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="presenter-tool-terms">Controls &amp; Presenter Tools</h2>
+  <div class="docs-table-wrap">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Term</th>
+          <th>Plain-Language Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SwitchDeck</strong></td>
+          <td>The floating, always-on-top presenter toolbar (<code>SwitchCast Presenter Dock</code>) for switching sources, pausing, blackout, fullscreen, and launching presenter tools without returning to the main window.</td>
+        </tr>
+        <tr>
+          <td><strong>Freeze / Pause</strong></td>
+          <td>Locks the audience view on the last visible frame (and pauses active videos) so you can move around privately without the screen going black.</td>
+        </tr>
+        <tr>
+          <td><strong>Blackout</strong></td>
+          <td>Covers the audience output with a 100% solid black privacy screen (and pauses active videos) during breaks or sensitive moments.</td>
+        </tr>
+        <tr>
+          <td><strong>Region Zoom</strong></td>
+          <td>A presenter tool that magnifies a chosen rectangular area inside <code>SwitchCast Presentation Output</code> so audiences can read small text or UI details.</td>
+        </tr>
+        <tr>
+          <td><strong>Static Slide Deck</strong></td>
+          <td>A PowerPoint presentation rendered into cached PNG images for instant, reliable slide switching without animations.</td>
+        </tr>
+        <tr>
+          <td><strong>PowerPoint Live (Animated)</strong></td>
+          <td>A PowerPoint slideshow launched in windowed mode and captured live so slide animations and transitions play on air.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="technical-terms">Technical Terms (Plain Language)</h2>
+  <div class="docs-table-wrap">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Term</th>
+          <th>Plain-Language Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SHA-256 Checksum</strong></td>
+          <td>A unique digital fingerprint published alongside each release download so you can verify your downloaded file is genuine and uncorrupted.</td>
+        </tr>
+        <tr>
+          <td><strong>WARP (Compatibility Mode)</strong></td>
+          <td>A built-in Windows software graphics renderer used as a safe fallback when a PC's graphics driver or virtual machine does not work smoothly with Direct3D 11 hardware rendering.</td>
+        </tr>
+        <tr>
+          <td><strong>Capture Exclusion (<code>WDA_EXCLUDEFROMCAPTURE</code>)</strong></td>
+          <td>A Windows feature that hides private overlays (such as the Region Zoom selector/toolbar and the transparent drawing overlay) from screen captures and screenshots.</td>
+        </tr>
+        <tr>
+          <td><strong>DIPs</strong></td>
+          <td>Device-independent pixels—Windows' way of keeping toolbar and window sizes consistent across standard and high-DPI (4K/Retina-style) displays.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</DocsLayout>

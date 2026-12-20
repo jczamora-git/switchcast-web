@@ -4,6 +4,264 @@ All notable changes to the SwitchCast website and its dedicated agent harness ar
 
 ---
 
+## [3.14.0] — 2026-12-21
+
+### Changed (AI Assistant Paused & Hidden via Centralized Feature Flag)
+- **Status**: **PAUSED** due to AgentRouter custom-client authorization restriction (`401 unauthorized_client_error`).
+- **Centralized Feature Flag (`src/config/assistant.ts`, `src/layouts/BaseLayout.astro`, `src/components/AssistantWidget.astro`, `src/components/AssistantWidgetDisabled.astro`, `astro.config.mjs`)**:
+  - Added `PUBLIC_ASSISTANT_VISIBLE` defaulting strictly to `false` when missing or not `'true'`.
+  - Added Vite `resolve.alias` in `astro.config.mjs` swapping `AssistantWidget.astro` to empty stub `AssistantWidgetDisabled.astro` whenever `PUBLIC_ASSISTANT_VISIBLE !== 'true'` — guaranteeing **zero** chatbot HTML, **zero** `assistant.css`, **zero** `AssistantWidget` JS, **zero** `/assistant-index.json` fetches, and **zero** `/health` or `/api/assistant` calls across all 36 built HTML pages and 5 `_astro/` bundles.
+  - Preserved all assistant source code, RAG engine, OpenAI/Anthropic protocol adapters, compatibility registry, and Documentation Center unchanged.
+- **Build Optimization (`scripts/build-assistant-index.mjs`, `package.json`)**:
+  - Updated `prebuild` to pass `--if-enabled` so `assistant-index.json` generation is skipped when `PUBLIC_ASSISTANT_VISIBLE !== 'true'`; manual `npm run assistant:index` command and existing `public/assistant-index.json` are preserved.
+  - Left release sync (`scripts/sync-release.mjs`) and `sitemap.xml` generation untouched.
+- **Local Backend & Docs (`server/.env.example`, `server/README.md`)**:
+  - Stopped the local backend daemon (`task-106`, PID `20012`) so port `8787` is no longer running with `AI_ENABLED=true`.
+  - Documented paused status, reason, default disabled flags (`AI_ENABLED=false`, `PUBLIC_AI_ENABLED=false`, `PUBLIC_ASSISTANT_VISIBLE=false`), backend deployment status (not enabled), and reactivation steps.
+- **Verification**:
+  - `npm run test:assistant`: **32/32 PASS**
+  - `npm run check`: **PASS** (76 files: 0 errors, 0 warnings, 1 pre-existing hint)
+  - `npm run build`: **PASS** (35 static pages, 26-route `sitemap.xml`, `assistant-index` skipped, 0 `AssistantWidget` files in `dist/_astro/`, 0 assistant hits across 36 HTML files)
+  - `npm run release:verify`: **PASS** (9 releases valid)
+  - `npm run test:compat`: **PASS** (9/9 suites)
+  - `npm run seo:verify`: **PASS** (1083/1083 checks)
+
+---
+
+## [3.13.0] — 2026-12-21
+
+### Added (Multi-Protocol Provider Adapter: OpenAI & Standard Anthropic Messages API)
+- **Anthropic Messages API Compatibility (`server/assistant-server.mjs`)**:
+  - Added configurable `AI_PROTOCOL` (`openai` default | `anthropic`); unsupported values fail safely with `503 UNSUPPORTED_PROTOCOL` and `/health` `statusCode: "unsupported_protocol"`, `aiReady: false`.
+  - Added pure adapter helpers: `buildProviderEndpoint` (never duplicates `/v1`), `formatAnthropicMessages` (top-level `system` prompt, drops leading `assistant` turns, merges consecutive same-role turns), `buildProviderRequest` (standard `Authorization: Bearer` + `anthropic-version: 2023-06-01`, no OpenAI `response_format`, zero spoofed headers), `parseProviderResponse` (`content[].text` extraction ignoring non-`text` blocks + `input_tokens + output_tokens`), `parseStructuredAnswer` (strips optional ```json code fences), and `classifyUpstreamError` (classifies `unauthorized_client_error`, `authentication_error`, `rate_limit_error`, `overloaded_error`, `invalid_request_error`, `not_found_error` without leaking secrets/raw error text).
+  - Documented credential precedence: `ANTHROPIC_AUTH_TOKEN` > `AGENTROUTER_API_KEY` for `anthropic`; `AGENTROUTER_API_KEY` for `openai`.
+  - Exposed non-secret `protocol` and `protocolSupported` in `/health`; preserved all RAG, multi-turn history, release-compatibility, citation allowlist, loopback `LOCAL_DEV_TEST`, and global rate-limit gates unchanged.
+- **Configuration & Documentation (`server/.env.example`, `server/README.md`)**:
+  - Updated template to `HOST=127.0.0.1`, `PORT=8787`, `AI_PROTOCOL=anthropic`, `AI_PROVIDER_BASE_URL=https://agentrouter.org`, `AI_MODEL=deepseek-v4.1-flash`, `AI_ENABLED=false`, `LOCAL_DEV_TEST=true`, `GLOBAL_RATE_LIMIT_VERIFIED=false`, `PUBLIC_AI_ENABLED=false`.
+  - Documented protocol selection, credential precedence, env-file loading order, local testing, and the confirmed AgentRouter `401 unauthorized_client_error` blocker.
+- **Mocked Protocol Tests (`scripts/test-assistant.mjs`)**:
+  - Expanded from 27 to **32/32 passing tests**, covering endpoint deduplication, credential precedence, full Anthropic request/response/history/RAG/version-context/citation/token flow (mocked), error classification, secret redaction, and unsupported protocol fail-safe. No live requests were sent to AgentRouter.
+
+---
+
+## [3.12.0] — 2026-12-21
+
+### Fixed (Truthful `/health` Provider Status & AgentRouter Auth Diagnosis)
+- **Root-Cause Auth Diagnosis**:
+  - Verified `.env.local` formatting is clean (`startsWithSk=True`, `rawLen=51`, no quotes/whitespace, no `server/.env.local` override).
+  - Verified `https://co.agentrouter.org/v1/models` returns `401 {"code":401,"msg":"Invalid API Key!"}` (`X-Error-Code: 40001`).
+  - Verified `https://agentrouter.org/v1/models` returns `401 {"error":{"message":"unauthorized client detected, contact support for assistance at https://discord.gg/HgekCyHJqB"},"type":"unauthorized_client_error"}`. Stopped provider testing without spoofing or bypassing client restrictions.
+- **Truthful `/health` & Widget Readiness (`server/assistant-server.mjs`, `src/components/AssistantWidget.astro`)**:
+  - Added non-secret `backendRunning`, `providerStatus` (`untested` | `verified` | `authentication_failed` | `unavailable`), and `aiVerified` to `/health`.
+  - `/health` now distinguishes `configured_untested`, `verified`, `authentication_failed`, `provider_unavailable`, `ai_disabled`, `misconfigured`, `global_limit_required`, and `circuit_open` — setting `aiReady: false` after auth/provider errors.
+  - Updated `AssistantWidget.astro` to revert to **`Docs Search`** mode on `authentication_failed`, `unavailable`, `PROVIDER_AUTH_ERROR`, or `PROVIDER_CIRCUIT_OPEN`.
+- **Tests (`scripts/test-assistant.mjs`)**:
+  - Expanded to **27/27 passing tests**, adding regression checks for `providerStatus` transitions and the exact `"can i use slide in v1.1.0"` payload (`docVersion: "1.6.0"`, `installedVersion: null`).
+
+---
+
+## [3.11.0] — 2026-12-21
+
+### Changed (Smart Version Context, Chat UI Redesign & Live Backend Status Sync)
+- **4-Tier Smart Version Context (`src/lib/assistant-engine.mjs`, `src/lib/assistant-engine.d.ts`)**:
+  - Separated `latestVersion` (knowledge baseline), `docVersion` (Docs browsing selector), `installedVersion` (optional user-confirmed installed version), and `mentionedVersion` (detected across current turn + follow-up history without mutating persistent settings).
+  - Updated `evaluateFeature` and `buildGroundedMessages` so unknown installed versions never produce `"your v1.6.0 installation"` claims.
+  - Added `validateOptionalVersion` and `detectConversationVersion`; kept backward compatibility with `selectedVersion`.
+- **Backend Readiness & Loopback Dev Gate (`server/assistant-server.mjs`)**:
+  - Added `HOST` (`127.0.0.1` default), gitignored `.env.local` auto-load (supports `export` syntax, never logs secrets), and loopback-only `LOCAL_DEV_TEST=true` gate without weakening `GLOBAL_RATE_LIMIT_VERIFIED`.
+  - Extended `/health` with non-secret `aiReady`, `statusCode` (`ready`, `ai_disabled`, `misconfigured`, `global_limit_required`, `circuit_open`), `providerConfigured`, and `modelConfigured`.
+  - Added `RATE_LIMITED` error code and passed `docVersion`/`installedVersion`/`versionContext` end-to-end.
+- **Branding, Compact Welcome Experience & Status Sync (`src/components/AssistantWidget.astro`, `src/styles/assistant.css`)**:
+  - Renamed launcher to **`Ask SwitchCast`**, panel title **`SwitchCast Assistant`**, subtitle **`Your presentation support companion`** (no internal `RAG` terminology in UI).
+  - Replaced 7-chip wall with compact 2×2 icon welcome cards (`First Presentation`, `Connect a Projector`, `Troubleshooting`, `Explore Features`) that collapse once conversation begins.
+  - Added inline optional installed-version selector + `Clear` action (`switchcast-installed-version`), separate from Docs version selector (`switchcast-docs-version`).
+  - Added lazy `/health` readiness check on open, safe Markdown block/inline rendering (paragraphs, bullet/numbered lists, bold/italic/code, zero `innerHTML`), smart scroll preservation, non-duplicated `history` snapshot, and accurate error mapping (`AI_DISABLED`, network failure, `PROVIDER_UNAVAILABLE`, `429`, auth/config errors) with `Retry` + `Search Docs Instead`.
+- **Tests (`scripts/test-assistant.mjs`)**:
+  - Expanded to 25/25 passing checks covering 4-tier version context, loopback-only `LOCAL_DEV_TEST`, `/health` readiness, branding/welcome cards, error strings, and non-duplicated history.
+
+---
+
+## [3.10.0] — 2026-12-21
+
+### Changed (Dynamic Multi-Turn RAG Architecture & Honest Fallback Separation)
+- **Multi-Turn RAG Engine (`src/lib/assistant-engine.mjs`, `src/lib/assistant-engine.d.ts`)**:
+  - Replaced rigid template short-circuiting with `prepareRagContext` + `buildGroundedMessages` for genuine multi-turn RAG synthesis.
+  - Added `sanitizeHistory`, `detectFollowUp`, `buildContextualQuery` (so follow-ups like `"What if I want to preview another slide first?"` inherit prior PowerPoint conversation context), and `inferUserIntent` (`simplified_explanation`, `troubleshooting`, `comparison`, `version_compatibility`, `how_to_steps`, `follow_up`, `concept_explanation`).
+  - Deterministic compatibility facts (`[SUPPORTED]`, `[UNAVAILABLE]`, `[CHANGED]`, `[REMOVED]`, `[UNKNOWN]`, `[NOT_RELEASED]`) are injected as verified context into the AI model so the model explains them naturally instead of outputting canned FAQ templates.
+  - Kept disabled local fallback explicitly typed as `mode: 'docs_search'` returning matched excerpts instead of pretending to be generative AI.
+- **Multi-Turn Backend & Index Hot Reload (`server/assistant-server.mjs`)**:
+  - Sanitized and forwarded bounded multi-turn `history` into the OpenAI-compatible `messages` array.
+  - Stopped short-circuiting compatibility, update, and insufficient-evidence questions with canned strings when live AI is enabled; only hard security/scope guards (`refused`, `off-topic`) block before LLM invocation.
+  - Added `mtimeMs`-based hot reloading of `public/assistant-index.json` so refreshed docs/release builds update RAG retrieval automatically.
+  - Capped returned verified citations to max 3 relevant chunk IDs.
+- **Widget UI Mode Clarity (`src/components/AssistantWidget.astro`, `src/styles/assistant.css`)**:
+  - Clearly distinguished **`Docs Search Mode`** (live AI disabled, showing clickable verified excerpt cards) from **`AI Assistant (RAG)`** (live AI enabled, forwarding multi-turn `history` including `"Explain this page"`).
+- **Expanded Tests (`scripts/test-assistant.mjs`)**:
+  - Expanded from 18 to 22 passing tests covering multi-turn follow-up resolution, LLM history forwarding, deterministic compatibility fact injection, intent inference, honest `docs_search` labeling, and index hot reloading.
+
+---
+
+## [3.9.0] — 2026-12-21
+
+### Added (SwitchCast Support Assistant Foundation — Live AI Disabled)
+- **Build-Time Knowledge Index (`scripts/build-assistant-index.mjs`, `public/assistant-index.json`, `package.json`)**:
+  - Added zero-duplication index generator executed automatically via `prebuild` (and `npm run assistant:index`) directly from `src/data/docs.ts`, `src/pages/docs/*.astro`, `src/data/feature-compatibility.json`, and `src/data/releases.json`.
+  - Produces 92 lean searchable chunks (14 doc pages + 9 published releases), 20 compatibility features, 4 unreleased-feature guard entries (`Stages`, `Saved Presets`, `Split View`, `Grid Layouts`), and a 97-URL canonical allowlist (`131.6 KB`).
+  - Correctly distinguishes older ZIP-only releases (`v1.0.0`–`v1.4.0`: `hasInstaller: false, hasPortable: true`) and hydrates Astro `releaseData.*` expressions cleanly.
+- **Grounded Retrieval & Release-Aware Engine (`src/lib/assistant-engine.mjs`, `src/lib/assistant-engine.d.ts`)**:
+  - Weighted keyword/title/section/synonym retrieval with current-page context boost and brand-token dilution guard so nonsense queries return `insufficient` instead of arbitrary matches.
+  - Deterministic compatibility resolver reusing `feature-compatibility.json` semantics (`supported`, `unavailable`, `changed`, `removed`, `unknown`, `planned`).
+  - Prompt-injection refusal, off-topic guard, unreleased-feature guard, strict URL allowlist citation validation, `"Explain this page"` handler, and untrusted-data fenced prompt builder for future server-side AI calls.
+- **Floating Assistant Widget (`src/components/AssistantWidget.astro`, `src/styles/assistant.css`, `src/layouts/BaseLayout.astro`, `src/layouts/DocsLayout.astro`)**:
+  - Mounted unobtrusive dark-editorial floating assistant launcher & accessible dialog (`role="dialog"`, `Escape` close, zero emojis, Lucide-style SVGs, safe non-`innerHTML` formatting, lazy `/assistant-index.json` load, mobile responsive sheet).
+  - Shared single version state with Docs via `localStorage` (`switchcast-docs-version`) and `switchcast:version-change`; added contextual `"Explain this page"` bar inside `/docs/<slug>/`.
+  - Defaults to local **Verified Docs Mode** (`data-ai-enabled="false"`).
+- **Standalone Disabled Wasmer HTTP Backend (`server/assistant-server.mjs`, `server/.env.example`, `server/README.md`)**:
+  - Zero-dependency HTTP handler defaulting to `AI_ENABLED=false` with strict validation, request timeouts, concurrency limit, daily token budget, circuit breaker, privacy-conscious logging (no secrets or full private messages), server-side citation ID validation, and explicit `GLOBAL_RATE_LIMIT_REQUIRED` gate (refuses to claim global multi-instance protection from an in-memory `Map`).
+  - Documented AgentRouter feasibility blockers (`agentrouter.org` community relay targeted at coding agents, unverified direct public-chatbot terms/model `deepseek-v4.1-flash`/credits, no credentials configured).
+- **Automated Tests (`scripts/test-assistant.mjs`)**:
+  - Added 18-check test suite (`npm run test:assistant`) covering grounded answers, version states, planned features, unknown history, URL validation, off-topic, insufficient evidence, prompt injection, page context, version sync, disabled/unconfigured backend, global rate-limit gate, 401 circuit breaker, privacy logging, rate limiting, and zero-emoji/ARIA widget checks.
+
+---
+
+## [3.8.0] — 2026-12-21
+
+### Changed (Docs Visual-First Documentation UX Redesign)
+- **7 Custom Explanatory SVG Diagrams (`public/illustrations/docs/`)**:
+  - Added responsive, dark-editorial, emoji-free conceptual SVGs (`role="img"`, `<title>`, explicit `width`/`height`): `source-rack.svg` (680×340), `presentation-output.svg` (680×280), `powerpoint-preview-live.svg` (680×320), `switchdeck-controls.svg` (680×230), `drawing-tools.svg` (680×280), `region-zoom.svg` (680×280), and `music-playback.svg` (680×260).
+- **Reusable Visual Docs Components (`src/components/docs/`, `src/styles/docs.css`)**:
+  - Added `VisualGuide.astro` (labeled conceptual figure with optional `minVersion` → `data-visual-min-version`), `AdvancedDetails.astro` (accessible native `<details>`/`<summary>` progressive disclosure), and `GuideMeta.astro` (difficulty + reading time strip with inline SVG icons).
+  - Added styles for `.visual-guide`, `.advanced-details`, `.guide-meta-strip`, collapsible `.sidebar-group`, and `.docs-card-head`/`.docs-card-icon`/`.docs-card-meta`.
+- **Collapsible Sidebar Groups & Guide Metadata (`src/data/docs.ts`, `src/components/docs/DocsSidebar.astro`, `src/layouts/DocsLayout.astro`)**:
+  - Added `difficulty` and `readTime` to `DocEntry` and all 14 documentation articles.
+  - Rendered `<GuideMeta>` in `DocsLayout.astro` article header and wired `applyVersion()` to hide `[data-visual-min-version]` diagrams when the selected version predates `minVersion`.
+  - Converted sidebar category headings to collapsible `<details class="sidebar-group" open>` elements while preserving dynamic `data-sidebar-min-version` badges.
+- **8 Priority Tutorials Restructured (`src/pages/docs/`)**:
+  - Updated `getting-started.astro`, `first-presentation.astro`, `sources-and-output.astro`, `powerpoint.astro`, `presenter-controls.astro`, `annotations.astro`, `region-zoom.astro`, and `media-and-audio.astro` with explanatory SVG guides and progressive disclosure of detailed reference tables.
+- **`/docs/` Learning Entry Point (`src/pages/docs/index.astro`)**:
+  - Replaced text tags with consistent `Icon.astro` vector icons and difficulty/read-time metadata across Start Here, Popular Guides, and category cards while preserving search, `DocsVersionHighlights`, Troubleshooting, and latest release link.
+
+---
+
+## [3.7.0] — 2026-12-21
+
+### Changed (Docs Version-Aware UX Refinement)
+- **Feature Discoverability in Sidebar (`src/components/docs/DocsSidebar.astro`, `src/styles/docs.css`)**:
+  - Kept all documentation topics visible and clickable regardless of selected version.
+  - Added dynamic, muted minimum-version badges (`v1.6.0+`, `v1.5.5+`, `v1.3.0+`) sourced directly from `feature-compatibility.json` for exclusive feature pages (`region-zoom`, `annotations`, `powerpoint`) when viewing older versions.
+- **Single Neutral Availability Notice & Content Gate (`src/layouts/DocsLayout.astro`, `src/components/docs/FeatureAvailability.astro`, `src/components/docs/DocsVersionSelector.astro`)**:
+  - Replaced repetitive amber warnings with a single compact neutral informational card (`#16161f`, restrained coral accent bar, inline SVG info icon, zero emojis) showing `"Available starting in vX.X.X"` and `"You're viewing vY.Y.Y documentation. This feature was introduced in a newer SwitchCast release."` with **`View Latest Version Guide`**, **`Get Latest SwitchCast`**, and **`Release Notes`** actions.
+  - Hid incompatible step-by-step instructions by default on exclusive newer-feature pages (`region-zoom`, `annotations`, `powerpoint`) via `[data-docs-content-gate]`, and suppressed duplicate inline notices on gated pages.
+  - Suppressed unnecessary inline notices for already-supported and unknown-compatibility features.
+  - Added `sessionStorage`-backed **`Return to vX.X.X`** button under the version selector after jumping to the latest guide.
+- **Sticky Navbar & Anchor Spacing Fixes (`src/styles/docs.css`)**:
+  - Increased `.docs-shell` top padding (`clamp(2.75rem, 4vw, 3.5rem)` desktop / `2rem` mobile), shifted `.docs-sidebar-col` and `.docs-toc-col` sticky offsets to `top: 6rem`, and set `scroll-margin-top: 6.5rem` on `h2`, `h3`, and `.issue-card`.
+- **Expanded Compatibility Tests (`scripts/test-docs-compatibility.mjs`)**:
+  - Verified dynamic sidebar badges, single notice copy, content gate, return button, and clean canonical URLs in built HTML.
+
+---
+
+## [3.6.0] — 2026-12-21
+
+### Changed (Homepage Redesign + Visual Product Illustrations)
+- **Simplified Navigation (`src/components/Navbar.astro`, `src/components/Footer.astro`)**:
+  - Streamlined top & mobile navigation to **`Features | Docs | Releases | Get App`** with active route/section states (`aria-current="page"` and IntersectionObserver `#features` highlight).
+  - Updated Footer links to match (`Features`, `How It Works`, `Documentation`, `Get App`).
+- **Centralized Illustration Asset System (`src/data/illustrations.ts`, `src/components/IllustrationSlot.astro`, `src/components/Icon.astro`, `public/illustrations/*-diagram.svg`)**:
+  - Created 6 cohesive dark-editorial conceptual SVG diagrams (`hero-output-diagram.svg`, `source-rack-diagram.svg`, `slide-control-diagram.svg`, `drawing-zoom-diagram.svg`, `switchdeck-diagram.svg`, `audio-controls-diagram.svg`) matching `#09090D`, `#16161F`, `#FF795B`, `#EDEDF2`, and `#8990A6`.
+  - Built `IllustrationSlot.astro` using Vite `import.meta.glob` so future drop-in `.webp` artwork (`hero-output.webp`, `source-rack.webp`, `slide-control.webp`, `drawing-zoom.webp`, `switchdeck.webp`, `audio-controls.webp`) activates automatically on the next build with zero code edits.
+  - Added lightweight inline Lucide-style vector icon component (`Icon.astro`) and removed all emoji icons from the homepage.
+- **New Visual-First Homepage Structure (`src/pages/index.astro`, `Hero.astro`, `ProductOverview.astro`, `ProductCapabilities.astro`, `PresenterControls.astro`, `TutorialSection.astro`, `src/styles/global.css`)**:
+  - Reordered homepage: Hero (with dynamic version pill, `Get SwitchCast` / `Explore Features`, and prominent converging-output illustration) → Product Overview (3-pillar hairline strip) → Core Features (6 alternating illustration + text showcases, zero outdated v1.5 screenshots, legacy `#capabilities` anchor preserved) → Supporting Controls strip (`#controls`, emoji-free, linked to docs) → How SwitchCast Works (3-step connected workflow, legacy `#tutorials` anchor preserved, `View Full Tutorial` → `/docs/`) → Download (`#download`) → Footer.
+  - Harmonized CSS design tokens to the `#09090D` / `#16161F` / `#FF795B` / `#EDEDF2` / `#8990A6` brand palette.
+  - Historical screenshots in `public/screenshots/` preserved intact for Documentation Center reference.
+
+---
+
+## [3.5.0] — 2026-12-21
+
+### Changed (Download UI/UX Cleanup)
+- **Clear Navigation vs File Download CTAs (`src/components/Navbar.astro`, `src/components/Hero.astro`, `src/components/Footer.astro`, `src/components/docs/DocsSidebar.astro`)**:
+  - Renamed Navbar (desktop + mobile), Hero primary CTA, Footer link, and Docs sidebar link pointing to `#download` to **`Get SwitchCast`** with navigation icons (instead of file-download icons) and descriptive `aria-label`s.
+  - Preserved `Docs` link in both desktop and mobile navigation and `See How It Works` as the Hero secondary CTA.
+- **Streamlined Download Section (`src/components/DownloadSection.astro`)**:
+  - Made `#download` the single clear download location with **`Download Installer`** (primary coral button) and **`Download Portable ZIP`** (secondary button).
+  - Displayed `v1.6.0`, `Windows 10/11 (x64)`, installer size (`42.5 MB`), portable size (`64.3 MB`), concise Installer vs Portable explanation (linked to `/docs/getting-started/#installer-vs-portable`), release notes link, all releases link, and SHA-256 copy button with `aria-live="polite"` feedback and clipboard fallback.
+  - Replaced the repetitive 3-column `01 Download / 02 Install / 03 Present` box row with a compact quick-start guide strip linking to `/docs/first-presentation/`.
+- **Cross-Origin Anchor Cleanup & Accessibility (`src/components/DownloadSection.astro`, `src/pages/docs/getting-started.astro`, `src/pages/releases/index.astro`, `src/pages/releases/[version].astro`, `src/styles/global.css`)**:
+  - Removed ineffective HTML `download` attributes on external GitHub release asset links across all pages and added `rel="noopener noreferrer"`.
+  - Tightened spacing between Hero and Product Capabilities and inside Download Section; added `scroll-margin-top: 96px` on `#download`.
+  - Added `@media (prefers-reduced-motion: reduce)` (`scroll-behavior: auto`) and global `:focus-visible` outlines in `src/styles/global.css`.
+
+---
+
+## [3.4.0] — 2026-12-21
+
+### Added (Smart Version-Aware Documentation System)
+- **Centralized Feature Compatibility Registry (`src/data/feature-compatibility.json`, `src/utils/compatibility.ts`)**:
+  - Cataloged 20 verified SwitchCast features with exact `introducedIn`, `modifiedIn`, `deprecatedIn`, `removedIn`, `docPath`, `releaseNotesTag`, and compatibility notes backed strictly by official GitHub release notes and v1.6.0 source inspection.
+  - Marked unverifiable introduction versions as `"unknown"` (`presentation-cursor-toggle`, `hotkey-draw-mode`) so zero false warnings appear.
+  - Mapped page-level requirements and change notes across all 14 docs guides.
+- **Persistent Version Selector & Smart Notices (`src/components/docs/DocsVersionSelector.astro`, `FeatureAvailability.astro`, `DocsVersionHighlights.astro`, `src/layouts/DocsLayout.astro`, `src/styles/docs.css`)**:
+  - Added accessible `SwitchCast Version` dropdown inside desktop sidebar and mobile collapsible menu, populated dynamically from `src/data/releases.json` and persisted in `localStorage` (`switchcast-docs-version`).
+  - Added page-level and inline compatibility notices for supported, unavailable, changed, and removed states with direct **View Latest Documentation**, **Download Latest Version**, and **View Release Notes** links (no popups, no duplicate canonical URLs).
+  - Added dynamic **Version Status** highlights panel on `/docs/` showing selected version, latest version, release date, summary, highlights, and update guidance for older versions.
+- **Version-Aware Search & Release Sync (`src/data/docs.ts`, `src/pages/docs/index.astro`, `scripts/sync-release.mjs`, `src/data/release-compatibility-status.json`)**:
+  - Attached verified `minVersion` and `changedIn` metadata to static search results so newer features remain discoverable with clear `Requires vX.X.X+` or `Updated in vX.X.X` badges updating live on version change.
+  - Integrated `computeReleaseCompatibilityStatus` into `scripts/sync-release.mjs` to flag newly published unclassified releases in `src/data/release-compatibility-status.json` without overwriting curated compatibility metadata or inventing tutorials.
+- **Automated Compatibility Test Suite (`scripts/test-docs-compatibility.mjs`, `package.json`)**:
+  - Added `npm run test:compat` verifying registry integrity, latest/older version evaluation, changed/removed/unknown states, simulated future release (`v1.7.0`) flagging, and built HTML output.
+
+---
+
+## [3.3.0] — 2026-12-21
+
+### Added (Complete User Documentation Center — Verified Against v1.6.0)
+- **Documentation Architecture (`src/data/docs.ts`, `src/layouts/DocsLayout.astro`, `src/styles/docs.css`, `src/components/docs/*`)**:
+  - Added reusable 3-column editorial `DocsLayout` (left grouped sidebar, main prose reading area with breadcrumbs and Prev/Next pager, right sticky "On This Page" TOC with scroll-spy, collapsible mobile `<details>` menu).
+  - Added static components: `DocsSidebar.astro`, `DocsCallout.astro`, `DocsPager.astro`, `DocsFigure.astro`.
+  - Added zero-backend client-side documentation search on `/docs/` matching titles, headings, descriptions, and keywords.
+- **15 Public Documentation Pages (`src/pages/docs/`)**:
+  - `/docs/` (landing page with search, Quick Start, Popular Tutorials, grouped topic cards, Troubleshooting, and latest release link).
+  - `/docs/getting-started/`, `/docs/first-presentation/`, `/docs/sources-and-output/`, `/docs/powerpoint/`, `/docs/switching-modes/`, `/docs/presenter-controls/`, `/docs/annotations/`, `/docs/region-zoom/`, `/docs/media-and-audio/`, `/docs/shortcuts/`, `/docs/settings/`, `/docs/troubleshooting/`, `/docs/faq/`, `/docs/glossary/`.
+  - All UI labels, workflows, supported file formats, switching modes, SwitchDeck controls, Drawing Tools, Region Zoom, Music Player, 11 default global shortcuts, and Settings options verified strictly read-only against SwitchCast desktop repo `v1.6.0`.
+- **Site & SEO Integration (`src/components/Navbar.astro`, `src/components/Footer.astro`, `src/components/TutorialSection.astro`, `scripts/sitemap-integration.mjs`, `scripts/verify-seo.mjs`)**:
+  - Added visible `Docs` navigation link to both desktop and mobile navbar.
+  - Added `Documentation` and `Troubleshooting` footer links.
+  - Added contextual doc links and `Read Full Documentation` CTA to homepage `TutorialSection.astro`, and updated chapter notes/labels to match v1.6.0.
+  - Updated `sitemap-integration.mjs` to prioritize `/docs/` (`0.9`) and `/docs/*/` (`0.8`).
+  - Expanded `scripts/verify-seo.mjs` to validate all 15 documentation pages and sitemap entries (1083/1083 passed).
+
+---
+
+## [3.2.0] — 2026-12-21
+
+### Changed (Phase 1: Release Synchronization + Essential SEO)
+- **Release Synchronization & Build Integration (`scripts/sync-release.mjs`, `package.json`)**:
+  - Updated GitHub Releases API request to use `?per_page=100` with a 10-second timeout (`AbortSignal.timeout`) and explicit rate-limit reporting.
+  - Added official highlights and summaries for `v1.6.0` and `v1.5.5` from published GitHub release notes.
+  - Added markdown fallback extractors (`extractSummaryFromBody`, `extractHighlightsFromBody`) so future published releases receive concise summaries and highlights automatically.
+  - Added atomic JSON writes (`writeJsonAtomic`) and `--allow-fallback` mode, refusing to overwrite valid local manifests on API failure, rate limit, or incomplete data.
+  - Added `publishedAt` to `src/data/release.json` for accurate Schema.org `dateModified` metadata.
+  - Integrated release sync into production builds via `"prebuild": "node scripts/sync-release.mjs --allow-fallback"`.
+- **Synced Official Release Manifests (`src/data/releases.json`, `src/data/release.json`)**:
+  - Synced 9 published stable releases from GitHub (`v1.6.0`, `v1.5.5`, `v1.5.0`, `v1.4.0`, `v1.3.0`, `v1.2.1`, `v1.2.0`, `v1.1.0`, `v1.0.0`).
+  - Latest release updated to `v1.6.0` (`SwitchCast-Setup-v1.6.0-x64.exe` / `SwitchCast-v1.6.0-win-x64.zip`) with verified SHA-256 checksums.
+- **Dynamic Release Tests & Verification (`scripts/test-release-order.mjs`, `scripts/verify-release.mjs`, `src/components/DownloadSection.astro`)**:
+  - Removed hardcoded `v1.5.0` latest-release assertions in `test-release-order.mjs`; added dynamic semver selection checks, portable package sync checks, and markdown fallback extraction tests.
+  - Expanded `verify-release.mjs` to validate `releaseTag`, `filename`, `portableFilename`, `portableDownloadUrl`, and `portableSha256` parity between `release.json` and `releases.json`.
+  - Guarded SHA-256 checksum UI rendering in `DownloadSection.astro` when `sha256` is absent.
+- **Custom Domain & Essential SEO (`astro.config.mjs`, `src/config/seo.ts`, `src/pages/index.astro`, `src/pages/releases/index.astro`, `public/robots.txt`, `scripts/sitemap-integration.mjs`, `scripts/generate-og.mjs`, `scripts/verify-seo.mjs`)**:
+  - Updated canonical origin, sitemap, `robots.txt`, OG/Twitter URLs, and JSON-LD URLs to `https://switchcast.jeiziproductions.com/`.
+  - Updated homepage `<title>`, `<meta name="description">`, and OG/Twitter descriptions to naturally target SwitchCast, Windows presentation software, presentation source switching, screen switching, and PowerPoint presentation control within length limits.
+  - Updated `SoftwareApplication` JSON-LD with dynamic `softwareVersion` (`1.6.0`), `dateModified`, `releaseNotes`, `downloadUrl`, and `fileSize`.
+  - Updated Release Center title to `"SwitchCast Releases — Latest & Previous Versions"` (52 chars HTML-escaped).
+  - Updated `sitemap-integration.mjs` to populate per-release `lastmod` dates from `src/data/releases.json` (`publishedAt`).
+  - Updated `scripts/generate-og.mjs` domain text to `https://switchcast.jeiziproductions.com` (existing custom `public/og-switchcast.png` preserved untouched).
+  - Expanded `scripts/verify-seo.mjs` to assert zero `switchcast.wasmer.app` references in `<head>`, `robots.txt`, and `sitemap.xml`, single `og:url`/`twitter:url` tags, and JSON-LD `softwareVersion`/`downloadUrl`/`url` parity (633/633 passed).
+
+---
+
 ## [3.1.0] — 2026-10-21
 
 ### Fixed (SEO & Open Graph Metadata Optimization)

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" width="680" height="280" fill="none" role="img" aria-labelledby="dt-title">
+  <title id="dt-title">Drawing Tools workflow: Pointer, Pencil, Ballpen, Highlighter, Eraser, Undo, Redo, Clear All</title>
+  <rect width="680" height="280" rx="8" fill="#09090D" />
+
+  <!-- Left Toolbar Stack -->
+  <g transform="translate(36, 26)">
+    <rect width="176" height="228" rx="10" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.14" />
+    <text x="16" y="24" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700">DRAWING TOOLS</text>
+
+    <rect x="14" y="36" width="148" height="26" rx="5" fill="#FFFFFF" fill-opacity="0.05" />
+    <text x="24" y="53" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="11">Pointer Mode (Esc)</text>
+
+    <rect x="14" y="68" width="148" height="26" rx="5" fill="#FF795B" fill-opacity="0.16" stroke="#FF795B" stroke-opacity="0.5" />
+    <text x="24" y="85" fill="#FF795B" font-family="Inter, Segoe UI, sans-serif" font-size="11" font-weight="600">Pencil / Ballpen</text>
+
+    <rect x="14" y="100" width="148" height="26" rx="5" fill="#FFCC00" fill-opacity="0.12" stroke="#FFCC00" stroke-opacity="0.35" />
+    <text x="24" y="117" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="11">Highlighter (45%)</text>
+
+    <rect x="14" y="132" width="148" height="26" rx="5" fill="#FFFFFF" fill-opacity="0.05" />
+    <text x="24" y="149" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="11">Eraser (strokes)</text>
+
+    <!-- Swatches -->
+    <g transform="translate(18, 172)">
+      <circle cx="8" cy="8" r="6" fill="#FF3B30" />
+      <circle cx="28" cy="8" r="6" fill="#FFCC00" />
+      <circle cx="48" cy="8" r="6" fill="#34C759" />
+      <circle cx="68" cy="8" r="6" fill="#007AFF" />
+      <circle cx="88" cy="8" r="6" fill="#AF52DE" />
+      <circle cx="108" cy="8" r="6" fill="#FFFFFF" />
+      <circle cx="128" cy="8" r="6" fill="#1C1C1E" stroke="#8990A6" />
+    </g>
+
+    <text x="16" y="210" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="9">Undo · Redo · Clear All</text>
+  </g>
+
+  <!-- Right Presentation Surface -->
+  <g transform="translate(248, 26)">
+    <rect width="396" height="228" rx="10" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.12" />
+    <text x="18" y="26" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">SOURCE CANVAS (IN-MEMORY, PER SOURCE/SLIDE)</text>
+    <rect x="18" y="40" width="360" height="168" rx="6" fill="#0D0D14" stroke="#FFFFFF" stroke-opacity="0.06" />
+
+    <!-- Mock slide lines -->
+    <rect x="44" y="68" width="170" height="12" rx="6" fill="#8990A6" fill-opacity="0.35" />
+    <rect x="44" y="100" width="248" height="8" rx="4" fill="#8990A6" fill-opacity="0.22" />
+    <rect x="44" y="124" width="218" height="8" rx="4" fill="#8990A6" fill-opacity="0.22" />
+    <rect x="44" y="148" width="184" height="8" rx="4" fill="#8990A6" fill-opacity="0.22" />
+
+    <!-- Highlighter stroke -->
+    <rect x="40" y="96" width="188" height="16" rx="4" fill="#FFCC00" fill-opacity="0.3" />
+    <!-- Pen circle & underline -->
+    <ellipse cx="128" cy="74" rx="94" ry="22" stroke="#FF795B" stroke-width="2.2" />
+    <path d="M46 168 C110 176, 170 162, 232 170" stroke="#34C759" stroke-width="2.2" stroke-linecap="round" />
+
+    <text x="200" y="196" text-anchor="middle" fill="#8990A6" font-family="Inter, Segoe UI, sans-serif" font-size="10.5">Press Esc or right-click to return to Pointer Mode</text>
+  </g>
+</svg>

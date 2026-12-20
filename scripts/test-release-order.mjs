@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compareSemverDesc } from './sync-release.mjs';
+import { compareSemverDesc, extractHighlightsFromBody, extractSummaryFromBody } from './sync-release.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -50,14 +50,23 @@ function testReleaseOrder() {
   }
   console.log(`  ✓ All ${activeReleases.length} releases are strictly sorted in descending semantic version order.`);
 
-  // Verify latest stable release is v1.5.0
+  // Verify latest stable release is selected dynamically by highest semantic version
+  const expectedLatest = [...activeReleases]
+    .filter(r => r.published && r.downloadable && !r.prerelease && !r.draft)
+    .sort((a, b) => compareSemverDesc(a.version, b.version))[0];
   const latestRelease = activeReleases.find(r => r.isLatest);
   assert.ok(latestRelease, 'Must have one release with isLatest: true');
-  assert.equal(latestRelease.version, '1.5.0', 'Latest release must be v1.5.0');
-  assert.equal(latestRelease.package?.name, 'SwitchCast-Setup-v1.5.0-x64.exe');
-  assert.equal(latestRelease.portablePackage?.name, 'SwitchCast-v1.5.0-win-x64.zip');
-  assert.ok(latestRelease.downloadable, 'v1.5.0 must be downloadable');
-  console.log('  ✓ Latest release correctly identified as v1.5.0 with verified Setup EXE installer and portable ZIP.\n');
+  assert.equal(activeReleases.filter(r => r.isLatest).length, 1, 'Must have exactly one release with isLatest: true');
+  assert.equal(latestRelease.version, expectedLatest.version, `Latest release must match highest stable downloadable semver (v${expectedLatest.version})`);
+  assert.ok(latestRelease.downloadable, `v${latestRelease.version} must be downloadable`);
+  assert.ok(latestRelease.package?.name && latestRelease.package?.downloadUrl?.startsWith('https://github.com/jczamora-git/SwitchCast/releases/download/'), 'Latest release must have a valid official GitHub Releases primary package URL');
+  assert.ok(latestRelease.package.downloadUrl.endsWith(latestRelease.package.name), 'Latest release package URL must match filename');
+  if (latestRelease.portablePackage) {
+    assert.ok(latestRelease.portablePackage.name.endsWith('.zip'), 'Portable package must be a .zip archive');
+    assert.ok(latestRelease.portablePackage.downloadUrl.startsWith('https://github.com/jczamora-git/SwitchCast/releases/download/'), 'Portable package URL must point to official GitHub Releases');
+    assert.ok(latestRelease.portablePackage.downloadUrl.endsWith(latestRelease.portablePackage.name), 'Portable package URL must match filename');
+  }
+  console.log(`  ✓ Latest release dynamically identified as v${latestRelease.version} with verified ${latestRelease.package.name}${latestRelease.portablePackage ? ` and ${latestRelease.portablePackage.name}` : ''}.\n`);
 
   // TEST 3: Verify single release manifest (release.json) matches latest release
   console.log('TEST 3: Verifying active src/data/release.json manifest...');
@@ -66,7 +75,15 @@ function testReleaseOrder() {
   assert.equal(latestManifest.releaseTag, latestRelease.tag, `Single release tag must match latest (${latestRelease.tag})`);
   assert.equal(latestManifest.filename, latestRelease.package.name);
   assert.equal(latestManifest.downloadUrl, latestRelease.package.downloadUrl);
-  console.log(`  ✓ Single release manifest strictly pinned to v${latestRelease.version}.\n`);
+  assert.equal(latestManifest.portableFilename || null, latestRelease.portablePackage?.name || null);
+  assert.equal(latestManifest.portableDownloadUrl || null, latestRelease.portablePackage?.downloadUrl || null);
+  if (latestRelease.checksum?.available) {
+    assert.equal(latestManifest.sha256, latestRelease.checksum.sha256, 'Installer SHA-256 must match latest release');
+  }
+  if (latestRelease.portableChecksum?.available) {
+    assert.equal(latestManifest.portableSha256, latestRelease.portableChecksum.sha256, 'Portable SHA-256 must match latest release');
+  }
+  console.log(`  ✓ Single release manifest strictly synchronized to v${latestRelease.version}.\n`);
 
   // TEST 4: Non-downloadable release simulation contract
   console.log('TEST 4: Verifying published non-downloadable release contract...');
@@ -98,6 +115,15 @@ function testReleaseOrder() {
     assert.ok(rel.highlights.length >= 3 && rel.highlights.length <= 5, `Release ${rel.tag} highlights should have 3-5 items (found ${rel.highlights.length})`);
     console.log(`  ✓ ${rel.tag} has ${rel.highlights.length} concise highlights.`);
   }
+
+  // TEST 7: Verify markdown fallback extraction for future releases
+  console.log('\nTEST 7: Verifying release notes fallback extraction...');
+  const sampleNotes = `## Overview\n\nSwitchCast **v9.9.9** improves multi-monitor switching and presenter stability.\n\n## New Features\n- Added example feature one for testing parser output.\n- Improved example workflow two for presenter dock.\n- Fixed example edge case three during capture.\n\n## Downloads\n- \`SwitchCast-Setup-v9.9.9-x64.exe\``;
+  const extractedSummary = extractSummaryFromBody(sampleNotes, '9.9.9');
+  const extractedHighlights = extractHighlightsFromBody(sampleNotes);
+  assert.ok(extractedSummary && extractedSummary.includes('v9.9.9'), 'Summary extractor should pull Overview paragraph');
+  assert.equal(extractedHighlights.length, 3, 'Highlight extractor should skip Downloads section and return 3 feature bullets');
+  console.log('  ✓ Fallback summary and highlight extraction verified.');
 
   console.log('\n==================================================');
   console.log('SUCCESS: ALL RELEASE ORDER & METADATA TESTS PASSED');

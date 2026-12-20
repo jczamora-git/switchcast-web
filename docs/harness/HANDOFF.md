@@ -1,13 +1,18 @@
 # SWITCHCAST WEBSITE — HARNESS HANDOFF RECORD
 
-**Document Version:** 3.1.0  
-**Updated:** 2026-10-21  
-**Harness Task:** SEO & Open Graph Metadata Optimization  
+**Document Version:** 3.14.0  
+**Updated:** 2026-12-21  
+**Harness Task:** Temporarily Pause & Hide AI Assistant Behind Centralized Flag  
 
 ---
 
 ## 1. Current Status
-- **Status**: SEO and social preview metadata optimized for high SERP click-through and clean, un-truncated previews on Twitter/X, LinkedIn, and Facebook/Messenger. Title under 60 chars, description in target 140–155 chars, and OG description under 125 chars. Single unified editorial storyboard structure intact.
+- **AI Assistant Status**: **PAUSED / HIDDEN** (reason: AgentRouter custom-client authorization restriction, `401 unauthorized_client_error`).
+  - Default visibility: `PUBLIC_ASSISTANT_VISIBLE=false` (omits HTML, CSS, and JS completely via `src/config/assistant.ts` + `astro.config.mjs` stub alias to `AssistantWidgetDisabled.astro`).
+  - Live AI: `AI_ENABLED=false`, `PUBLIC_AI_ENABLED=false` (local backend daemon stopped; port `8787` free).
+  - Backend deployment: **Not enabled** (do not deploy `server/assistant-server.mjs` to Wasmer or expose `/api/assistant` or `/health` publicly).
+  - Preserved for reactivation: RAG engine, OpenAI/Anthropic protocol adapters, `AssistantWidget.astro`, `assistant.css`, `scripts/build-assistant-index.mjs`, `scripts/test-assistant.mjs`, and existing `public/assistant-index.json`.
+  - **Manual `.env.local` action required**: Update local `.env.local` to set `AI_ENABLED=false`, `PUBLIC_AI_ENABLED=false`, and `PUBLIC_ASSISTANT_VISIBLE=false` (left untouched to avoid altering private env/credentials).
 - **Page Structure (`src/pages/index.astro`)**:
   - `Navbar.astro`: Sticky floating glass navigation with aligned narrative order (`Capabilities`, `How It Works`, `Controls`, `Releases`, `Download`) and unified single-container mobile glass overlay with internal header row, close button, backdrop blur, and body scroll locking.
   - `Hero.astro`: Headline *"SHARE ONCE. SWITCH SEAMLESSLY."* with coral gradient, single installer primary CTA, secondary tutorial CTA, and 1px hairline lower grid boundary.
@@ -16,7 +21,7 @@
   - `PresenterControls.astro`: Compact 3×2 continuous control matrix with hairline dividers, icons, and keyboard shortcuts.
   - `DownloadSection.astro`: Clean, streamlined single editorial container with official Windows Setup EXE CTA, specs, 3-step setup (`Download → Install → Present`), and SHA-256 copy button.
   - `Footer.astro`: Premium editorial footer with creator attribution (`John Christopher King Zamora`, `Jeizi Productions`) and oversized atmospheric `SWITCHCAST` wordmark.
-- **Static Output**: Pre-rendered into `dist/` (16 static HTML pages + XML sitemap + robots.txt).
+- **Static Output**: Pre-rendered into `dist/` (35 static HTML pages: 26 canonical including 15 `/docs/` routes + 9 `noindex` release aliases + XML sitemap + `robots.txt`).
 - **Technology Stack**: Astro 7.3.8 (Static SSG), Vanilla CSS, TypeScript, Minimal Vanilla JS, Sharp (build-time WebP optimization). Zero external UI frameworks.
 
 ---
@@ -50,14 +55,16 @@ Used strictly for conceptual workflows that cannot be captured in a single scree
 
 | Verification Test | Command | Result | Notes |
 | :--- | :--- | :--- | :--- |
-| **Diagnostics & Types** | `npm run check` | **PASS (Code 0)** | 0 errors, 0 warnings, 0 hints across 35 files |
-| **Release Manifest Contract** | `npm run release:verify` | **PASS (Code 0)** | 7 releases validated, v1.5.0 installer & ZIP hashes verified |
-| **Release Order & Regression** | `npm run test:releases` | **PASS (Code 0)** | 6 test suites passed |
-| **Interactive Demo State** | `npm run test:demo` | **PASS (Code 0)** | 6/6 demo state transitions passed |
-| **Static Production Build** | `npm run build` | **PASS (Code 0)** | 16 static HTML pages generated in 789ms |
-| **Automated SEO Audit** | `npm run seo:verify` | **PASS (Code 0)** | 277/277 checks passed, sitemap & OG verified |
-| **Offline Harness Health** | `npm run harness:status` | **PASS (Code 0)** | All harness documentation and local links healthy |
-| **Browser Subagent Visual QA** | Desktop (1920/1440px) & Mobile (390×844) | **PASS** | Storyboard alternating grid, lightbox modal (ESC dismiss), 3x2 matrix, zero overflow verified |
+| **Diagnostics & Types** | `npm run check` | **PASS (Code 0)** | 0 errors, 0 warnings, 1 deprecation hint across 76 files (`DownloadSection.astro:403`) |
+| **Assistant Test Suite** | `npm run test:assistant` | **PASS (Code 0)** | 32/32 checks passed (OpenAI + mocked Anthropic adapter, RAG, version context, security gates) |
+| **Release Manifest Contract** | `npm run release:verify` | **PASS (Code 0)** | 9 releases validated; `release.json` synced to `v1.6.0` |
+| **Static Production Build** | `npm run build` | **PASS (Code 0)** | `assistant-index` skipped (`--if-enabled`), 35 pages + 26-route `sitemap.xml` built in 1.50s; 0 assistant JS/CSS/HTML in `dist/` |
+| **Docs Compatibility Tests** | `npm run test:compat` | **PASS (Code 0)** | 9/9 test suites passed |
+| **Automated SEO Audit** | `npm run seo:verify` | **PASS (Code 0)** | 1083/1083 checks passed |
+| **Live AgentRouter Probe** | `POST agentrouter.org/v1/messages` | **BLOCKED (401)** | `unauthorized_client_error` (`unauthorized client detected`); AI Assistant paused |
+| **Docs Compatibility Tests** | `npm run test:compat` | **PASS (Code 0)** | 9/9 test suites passed |
+| **Automated SEO Audit** | `npm run seo:verify` | **PASS (Code 0)** | 1083/1083 checks passed |
+| **Browser Visual & Interaction QA** | Chrome DevTools | **Not run** | Chrome `DevToolsActivePort` unavailable on this machine |
 
 ---
 

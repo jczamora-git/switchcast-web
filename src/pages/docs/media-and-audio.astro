@@ -1,0 +1,129 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import DocsCallout from '../../components/docs/DocsCallout.astro';
+import DocsFigure from '../../components/docs/DocsFigure.astro';
+import VisualGuide from '../../components/docs/VisualGuide.astro';
+import FeatureAvailability from '../../components/docs/FeatureAvailability.astro';
+---
+
+<DocsLayout
+  slug="media-and-audio"
+  whatYouLearn={[
+    'Which audio and video file formats SwitchCast supports.',
+    'How to create, manage, and switch custom background music playlists.',
+    'How to use the compact floating Music Player without interrupting playback.',
+    'How video audio differs from background music and how meeting audio sharing works.'
+  ]}
+  relatedSlugs={['presenter-controls', 'sources-and-output', 'troubleshooting']}
+>
+  <h2 id="supported-formats">Supported Audio &amp; Video Formats</h2>
+  <p>Verified directly from SwitchCast's file pickers in v1.6.0:</p>
+  <div class="docs-table-wrap">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Media Type</th>
+          <th>Where Added</th>
+          <th>Supported Extensions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Background Music (Audio)</strong></td>
+          <td><strong>Music &amp; Playlists</strong> → <strong>Import Audio</strong></td>
+          <td><code>.mp3</code>, <code>.wav</code>, <code>.wma</code>, <code>.m4a</code>, <code>.aac</code>, <code>.flac</code>, <code>.ogg</code></td>
+        </tr>
+        <tr>
+          <td><strong>Presentation Videos</strong></td>
+          <td><strong>Sources</strong> → <strong>Add Source</strong> → <strong>Video</strong></td>
+          <td><code>.mp4</code>, <code>.m4v</code>, <code>.wmv</code>, <code>.mov</code>, <code>.avi</code>, <code>.mkv</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="managing-playlists">Creating &amp; Managing Playlists</h2>
+  <FeatureAvailability featureId="background-music" variant="inline" />
+  <p>Open <strong>Music &amp; Playlists</strong> in the left sidebar to build walk-in music, break tracks, or background beds.</p>
+  <ol class="doc-steps">
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">Create or choose a playlist</div>
+        <p>SwitchCast provides a <strong>Default Playlist</strong>. Click <strong>New Playlist</strong> / <strong>Add Playlist</strong> to create additional playlists (for example, <em>"Walk-In Music"</em> or <em>"Q&amp;A Background"</em>). You can also rename, delete (audio files on your disk are never deleted), or reload playlists.</p>
+      </div>
+    </li>
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">Import audio files</div>
+        <p>Select a playlist and click <strong>Import Audio</strong>. Choose one or more supported audio files. Duplicate paths within the same playlist are skipped automatically. If a file is later moved or deleted, SwitchCast marks it as <strong>Missing File</strong>.</p>
+      </div>
+    </li>
+    <li>
+      <div class="doc-step-body">
+        <div class="doc-step-title">Order tracks &amp; set your active playlist</div>
+        <p>Use the up/down arrows to reorder tracks, the trash button to remove a track from the playlist, and click <strong>Set Active</strong> so the playlist displays the <strong>ON AIR PLAYLIST</strong> badge. Playlists save locally to <code>%LOCALAPPDATA%\SwitchCast\playlists.json</code>.</p>
+      </div>
+    </li>
+  </ol>
+
+  <DocsFigure
+    src="/screenshots/music-playlists.webp"
+    alt="SwitchCast Music and Playlists view showing a playlist list, track queue, playback controls, and independent volume slider"
+    caption="Background music runs in its own independent player. (Screenshot captured in v1.5.0; v1.6.0 adds Slide Control to the sidebar.)"
+    badge="v1.5.0 Preview"
+    width={1920}
+    height={1032}
+  />
+
+  <p>Playback controls on <strong>Music &amp; Playlists</strong> and the <strong>Dashboard</strong> quick strip include: <strong>Shuffle</strong>, <strong>Previous Track</strong>, <strong>Play / Pause</strong>, <strong>Stop</strong>, <strong>Next Track</strong>, <strong>Repeat</strong> (cycles <code>RepeatOff</code>, <code>RepeatOne</code>, and default <code>RepeatAll</code>), seek slider with time code, <strong>Mute</strong>, and <strong>Volume</strong> (default <strong>50%</strong>).</p>
+
+  <h2 id="floating-music-player">Using the Floating Music Player</h2>
+  <FeatureAvailability featureId="floating-music-player" variant="inline" />
+  <p>
+    During a live session, click <strong>Music &amp; Playlists</strong> inside <strong>SwitchDeck → Tools</strong> to toggle the compact floating <code>SwitchCast Music &amp; Playlists</code> window (fixed <code>360 × 420</code> DIPs, opens in the lower-right corner of your presenter monitor).
+  </p>
+  <ul>
+    <li><strong>Main Player View:</strong> Shows Now Playing info, seek slider, Shuffle / Previous / Play-Pause / Next / Repeat controls, Mute + Volume slider, and the scrollable <strong>CURRENT PLAYLIST QUEUE</strong>. (Stop is available on the main <strong>Music &amp; Playlists</strong> page.)</li>
+    <li><strong>Playlists &amp; Tracks View:</strong> Click <strong>View Playlists &amp; Tracks</strong> in the header to browse <strong>DEFAULT PLAYLIST</strong> and <strong>USER-CREATED PLAYLISTS</strong>, switch active playlists, import tracks, or create a new playlist right from the floating window.</li>
+    <li><strong>Hide without stopping music:</strong> Hiding or minimizing the floating Music Player keeps playback running seamlessly in the background.</li>
+  </ul>
+
+  <h2 id="video-playback">Controlling Presentation Videos</h2>
+  <p>
+    Videos added through <strong>Sources → Add Source → Video</strong> play directly inside <code>SwitchCast Presentation Output</code>—no external media player opens.
+  </p>
+  <ul>
+    <li><strong>From the Dashboard (VIDEO ON AIR bar):</strong> <strong>Play Video / Pause Video / Replay Video</strong>, <strong>Restart</strong>, <strong>Loop: On / Off</strong>, <strong>Mute</strong>, and <strong>Volume</strong> (0–100%).</li>
+    <li><strong>From SwitchDeck:</strong> Contextual row with <strong>Seek −10s</strong>, <strong>Play / Pause / Replay</strong>, <strong>Seek +10s</strong>, time code (<code>mm:ss / mm:ss</code>), and <strong>Mute / Unmute Video Audio</strong>.</li>
+  </ul>
+
+  <h2 id="music-vs-video-audio">Background Music vs Video Audio</h2>
+  <VisualGuide
+    src="/illustrations/docs/music-playback.svg"
+    alt="Diagram comparing Presentation Video Audio (100% default, pauses on Pause/Blackout) with independent Music & Playlists player (50% default, 360x420 floating window)"
+    caption="Background music runs independently of presentation video audio."
+    width={680}
+    height={260}
+    minVersion="1.5.5"
+  />
+  <p>
+    SwitchCast uses two completely separate audio players so your walk-in music and video clips never fight each other:
+  </p>
+  <ul>
+    <li><strong>Background Music</strong> plays independently of whatever visual source is on air, with its own saved volume (default <code>50%</code>) and mute toggle.</li>
+    <li><strong>Presentation Video Audio</strong> plays only with the active video source and has its own saved volume (default <code>100%</code>) and mute toggle.</li>
+  </ul>
+  <p>
+    When you trigger <strong>Pause</strong> or <strong>Blackout</strong>, the active <em>video</em> pauses automatically; background music continues running independently unless you pause it in the Music Player or Dashboard strip. Stopping the presentation stops both video and background music.
+  </p>
+
+  <h2 id="audio-routing-limits">Sharing Audio in Online Meetings</h2>
+  <DocsCallout type="warning" title="Enable System Audio Sharing in Your Meeting App">
+    <p>
+      SwitchCast plays both background music and presentation video audio through your <strong>default Windows audio output device</strong>. It does not install a virtual audio cable or send audio directly into meeting apps.
+    </p>
+    <p>
+      To let Zoom, Google Meet, or Microsoft Teams participants hear videos or music, you <strong>must</strong> enable your conferencing app's system audio sharing option (for example, <em>"Share sound"</em>, <em>"Include computer sound"</em>, or <em>"Share system audio"</em>). Test audio before your live event!
+    </p>
+  </DocsCallout>
+</DocsLayout>

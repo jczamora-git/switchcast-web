@@ -1,0 +1,24 @@
+---
+interface Props {
+  type?: 'tip' | 'warning' | 'info' | 'note';
+  title?: string;
+}
+
+const { type = 'info', title } = Astro.props;
+
+const defaultLabels: Record<string, string> = {
+  tip: 'Tip',
+  warning: 'Important',
+  info: 'Note',
+  note: 'Note'
+};
+
+const label = title || defaultLabels[type];
+---
+
+<aside class={`docs-callout docs-callout-${type}`} role="note">
+  <div class="docs-callout-label">{label}</div>
+  <div class="docs-callout-body">
+    <slot />
+  </div>
+</aside>

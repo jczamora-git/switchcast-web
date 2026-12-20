@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" width="680" height="320" fill="none" role="img" aria-labelledby="ppt-title">
+  <title id="ppt-title">PowerPoint Slide Control workflow showing Preview, Take Slide, Live Output, and Slide Filmstrip</title>
+  <rect width="680" height="320" rx="8" fill="#09090D" />
+
+  <!-- Preview Panel -->
+  <g transform="translate(32, 28)">
+    <rect width="248" height="162" rx="9" fill="#16161F" stroke="#FF795B" stroke-width="1.8" />
+    <text x="16" y="26" fill="#FF795B" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700">SELECTED SLIDE (PREVIEW)</text>
+    <rect x="16" y="40" width="216" height="106" rx="6" fill="#0D0D14" stroke="#FFFFFF" stroke-opacity="0.08" />
+    <text x="124" y="88" text-anchor="middle" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700">Slide 5</text>
+    <text x="124" y="108" text-anchor="middle" fill="#8990A6" font-family="Inter, Segoe UI, sans-serif" font-size="11">Only you see this</text>
+  </g>
+
+  <!-- Take Slide Arrow -->
+  <g transform="translate(292, 96)">
+    <rect x="-2" y="-18" width="98" height="24" rx="12" fill="#FF795B" fill-opacity="0.16" stroke="#FF795B" stroke-opacity="0.55" />
+    <text x="47" y="-2" text-anchor="middle" fill="#FF795B" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700">TAKE SLIDE</text>
+    <line x1="2" y1="20" x2="80" y2="20" stroke="#FF795B" stroke-width="2" />
+    <polygon points="80,15 90,20 80,25" fill="#FF795B" />
+  </g>
+
+  <!-- Live Panel -->
+  <g transform="translate(400, 28)">
+    <rect width="248" height="162" rx="9" fill="#16161F" stroke="#22C55E" stroke-width="1.8" />
+    <circle cx="24" cy="22" r="4" fill="#22C55E" />
+    <text x="34" y="26" fill="#4ADE80" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700">LIVE OUTPUT</text>
+    <rect x="16" y="40" width="216" height="80" rx="6" fill="#0D0D14" stroke="#FFFFFF" stroke-opacity="0.08" />
+    <text x="124" y="76" text-anchor="middle" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="700">Slide 3</text>
+    <text x="124" y="96" text-anchor="middle" fill="#8990A6" font-family="Inter, Segoe UI, sans-serif" font-size="11">Audience sees this</text>
+    <!-- Live Controls -->
+    <rect x="16" y="128" width="102" height="22" rx="4" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <text x="67" y="143" text-anchor="middle" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="9">Previous Slide</text>
+    <rect x="130" y="128" width="102" height="22" rx="4" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <text x="181" y="143" text-anchor="middle" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="9">Next Slide</text>
+  </g>
+
+  <!-- Filmstrip -->
+  <g transform="translate(32, 212)">
+    <rect width="616" height="82" rx="8" fill="#12121A" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <text x="16" y="20" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">SLIDE FILMSTRIP</text>
+    <rect x="16" y="30" width="90" height="40" rx="5" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <text x="61" y="54" text-anchor="middle" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="10">01</text>
+    <rect x="114" y="30" width="90" height="40" rx="5" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <text x="159" y="54" text-anchor="middle" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="10">02</text>
+    <rect x="212" y="30" width="90" height="40" rx="5" fill="#16161F" stroke="#22C55E" stroke-width="1.6" />
+    <text x="257" y="54" text-anchor="middle" fill="#4ADE80" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700">03 LIVE</text>
+    <rect x="310" y="30" width="90" height="40" rx="5" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <text x="355" y="54" text-anchor="middle" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="10">04</text>
+    <rect x="408" y="30" width="90" height="40" rx="5" fill="#16161F" stroke="#FF795B" stroke-width="1.6" />
+    <text x="453" y="54" text-anchor="middle" fill="#FF795B" font-family="JetBrains Mono, Consolas, monospace" font-size="9" font-weight="700">05 PREVIEW</text>
+    <rect x="506" y="30" width="94" height="40" rx="5" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.1" />
+    <text x="553" y="54" text-anchor="middle" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="10">06</text>
+  </g>
+</svg>

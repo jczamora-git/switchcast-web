@@ -1,0 +1,616 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import DocsSidebar from '../components/docs/DocsSidebar.astro';
+import DocsPager from '../components/docs/DocsPager.astro';
+import GuideMeta from '../components/docs/GuideMeta.astro';
+import '../styles/docs.css';
+
+import { SITE_CONFIG, getCanonicalUrl } from '../config/seo';
+import { getDocBySlug, getPrevNextDocs, type DocHeading } from '../data/docs';
+import {
+  getDocPageCompatibility,
+  getFeatureById,
+  getLatestStableVersion
+} from '../utils/compatibility';
+import releaseData from '../data/release.json';
+
+interface Props {
+  slug?: string;
+  title?: string;
+  seoTitle?: string;
+  description?: string;
+  category?: string;
+  headings?: DocHeading[];
+  whatYouLearn?: string[];
+  relatedSlugs?: string[];
+  isHome?: boolean;
+}
+
+const {
+  slug,
+  title: customTitle,
+  seoTitle: customSeoTitle,
+  description: customDescription,
+  category: customCategory,
+  headings: customHeadings,
+  whatYouLearn = [],
+  relatedSlugs = [],
+  isHome = false
+} = Astro.props;
+
+const docEntry = slug ? getDocBySlug(slug) : undefined;
+const title = customTitle ?? docEntry?.title ?? 'SwitchCast Documentation';
+const seoTitle = customSeoTitle ?? docEntry?.seoTitle ?? 'SwitchCast Documentation — Guides & Tutorials';
+const description = customDescription ?? docEntry?.description ?? 'Official SwitchCast user documentation: installation, first presentation, Source Rack, PowerPoint Slide Control, SwitchDeck, annotations, Region Zoom, and troubleshooting.';
+const category = customCategory ?? docEntry?.category ?? 'Documentation';
+const headings = customHeadings ?? docEntry?.headings ?? [];
+
+const pathname = isHome ? '/docs/' : (docEntry?.path ?? Astro.url.pathname);
+const canonicalUrl = getCanonicalUrl(pathname);
+
+const { prev, next } = slug ? getPrevNextDocs(slug) : { prev: null, next: null };
+const relatedDocs = relatedSlugs
+  .map((s) => getDocBySlug(s))
+  .filter((d): d is NonNullable<typeof d> => Boolean(d));
+
+const latestVersion = getLatestStableVersion();
+const pageCompat = slug ? getDocPageCompatibility(slug) : undefined;
+const primaryFeature = pageCompat?.primaryFeatureId ? getFeatureById(pageCompat.primaryFeatureId) : undefined;
+const EXCLUSIVE_FEATURE_SLUGS = new Set(['region-zoom', 'annotations', 'powerpoint']);
+const isExclusiveFeaturePage = Boolean(slug && EXCLUSIVE_FEATURE_SLUGS.has(slug));
+const pageBannerPayload = !isHome && slug
+  ? JSON.stringify({
+      slug,
+      latestVersion,
+      isExclusive: isExclusiveFeaturePage,
+      primaryFeature: primaryFeature
+        ? {
+            id: primaryFeature.id,
+            name: primaryFeature.name,
+            introducedIn: primaryFeature.introducedIn,
+            modifiedIn: primaryFeature.modifiedIn || [],
+            removedIn: primaryFeature.removedIn || null,
+            releaseNotesTag: primaryFeature.releaseNotesTag || null,
+            notes: primaryFeature.notes || ''
+          }
+        : null,
+      changedIn: pageCompat?.changedIn || [],
+      changeNote: pageCompat?.changeNote || null
+    })
+  : null;
+
+const breadcrumbItems = isHome
+  ? [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Docs', item: canonicalUrl }
+    ]
+  : [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Docs', item: getCanonicalUrl('/docs') },
+      { '@type': 'ListItem', position: 3, name: docEntry?.navLabel ?? title, item: canonicalUrl }
+    ];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbItems
+};
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={description}
+  ogTitle={seoTitle}
+  ogDescription={description}
+  canonicalUrl={canonicalUrl}
+  schema={breadcrumbSchema}
+  docSlug={isHome ? '' : (slug ?? '')}
+>
+  <Navbar />
+
+  <main id="main-content" class="docs-shell">
+    <!-- Mobile Collapsible Navigation -->
+    <details class="docs-mobile-nav">
+      <summary>
+        <span class="docs-mobile-nav-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Documentation Menu</span>
+        </span>
+        <span class="docs-mobile-nav-chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="docs-mobile-nav-body">
+        <DocsSidebar currentPath={pathname} idSuffix="mobile" />
+      </div>
+    </details>
+
+    <div class="docs-grid">
+      <!-- Desktop Left Sidebar -->
+      <aside class="docs-sidebar-col" aria-label="Documentation Sidebar">
+        <DocsSidebar currentPath={pathname} idSuffix="desktop" />
+      </aside>
+
+      <!-- Main Article Area -->
+      <article class="docs-article">
+        {!isHome && (
+          <nav class="docs-breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <a href="/docs/">Docs</a>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span>{category}</span>
+          </nav>
+        )}
+
+        {!isHome && (
+          <header class="docs-article-header">
+            <div class="docs-header-meta">
+              <span class="editorial-tag">{category}</span>
+              <span class="docs-version-pill">Verified for v{releaseData.version}</span>
+            </div>
+            <h1 class="docs-article-title">{title}</h1>
+            <p class="docs-article-lead">{description}</p>
+            <GuideMeta difficulty={docEntry?.difficulty} readTime={docEntry?.readTime} />
+          </header>
+        )}
+
+        {!isHome && pageBannerPayload && (
+          <aside
+            class="compat-notice docs-page-version-banner"
+            data-doc-version-banner={pageBannerPayload}
+            role="note"
+            hidden
+          >
+            <div class="compat-notice-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+            </div>
+            <div class="compat-notice-body">
+              <div class="compat-notice-title" data-pvb-title></div>
+              <p class="compat-notice-detail" data-pvb-detail></p>
+              <div class="compat-notice-actions" data-pvb-actions></div>
+            </div>
+          </aside>
+        )}
+
+        <div class="docs-gate-wrap" data-docs-content-gate>
+          {!isHome && whatYouLearn.length > 0 && (
+            <section class="docs-learn-box" aria-labelledby="what-you-learn-heading">
+              <div id="what-you-learn-heading" class="docs-learn-title">What you'll learn</div>
+              <ul class="docs-learn-list">
+                {whatYouLearn.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <div class={isHome ? '' : 'docs-prose'} id="docsContent">
+            <slot />
+          </div>
+        </div>
+
+        {!isHome && relatedDocs.length > 0 && (
+          <section class="docs-related" aria-labelledby="related-docs-heading">
+            <div id="related-docs-heading" class="docs-related-title">Related Documentation</div>
+            <ul class="docs-related-list">
+              {relatedDocs.map((rel) => (
+                <li>
+                  <a href={rel.path} class="docs-related-link">
+                    <span>{rel.navLabel}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {!isHome && <DocsPager prev={prev} next={next} />}
+      </article>
+
+      <!-- Desktop Right "On This Page" TOC -->
+      <aside class="docs-toc-col" aria-label="On This Page">
+        {headings.length > 0 && (
+          <nav aria-labelledby="toc-heading">
+            <div id="toc-heading" class="toc-heading">On This Page</div>
+            <ul class="toc-list">
+              {headings.map((h) => (
+                <li class={h.depth === 3 ? 'toc-item-sub' : ''}>
+                  <a href={`#${h.id}`} class="toc-link">{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </aside>
+    </div>
+  </main>
+
+  <Footer />
+
+  <script is:inline define:vars={{ latestVersion, latestReleaseTag: releaseData.releaseTag }}>
+    (function () {
+      const STORAGE_KEY = 'switchcast-docs-version';
+      const PREV_KEY = 'switchcast-docs-prev-version';
+
+      function compareSemver(a, b) {
+        const pa = String(a).replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+        const pb = String(b).replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+        for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+          const diff = (pa[i] || 0) - (pb[i] || 0);
+          if (diff !== 0) return diff;
+        }
+        return 0;
+      }
+
+      function isValidSemver(v) {
+        return typeof v === 'string' && v !== 'unknown' && /^v?\d+\.\d+\.\d+$/.test(v.trim());
+      }
+
+      function evalFeature(feature, selected) {
+        if (!feature) return { status: 'unknown' };
+        if (isValidSemver(feature.removedIn) && compareSemver(selected, feature.removedIn) >= 0) {
+          return {
+            status: 'removed',
+            badge: 'Removed in v' + feature.removedIn,
+            headline: 'Removed starting in v' + feature.removedIn,
+            detail: 'You\'re viewing v' + selected + ' documentation. ' + (feature.notes || ''),
+            notesUrl: '/releases/v' + feature.removedIn.replace(/^v/i, '') + '/'
+          };
+        }
+        if (!isValidSemver(feature.introducedIn)) {
+          return { status: 'unknown' };
+        }
+        const intro = feature.introducedIn.replace(/^v/i, '');
+        if (compareSemver(selected, intro) < 0) {
+          return {
+            status: 'unavailable',
+            badge: 'v' + intro + '+',
+            headline: 'Available starting in v' + intro,
+            detail: 'You\'re viewing v' + selected + ' documentation. This feature was introduced in a newer SwitchCast release.',
+            notesUrl: feature.releaseNotesTag ? '/releases/' + feature.releaseNotesTag + '/' : '/releases/v' + intro + '/'
+          };
+        }
+        const changedAfter = (feature.modifiedIn || [])
+          .filter(isValidSemver)
+          .map(v => v.replace(/^v/i, ''))
+          .filter(v => compareSemver(v, selected) > 0)
+          .sort(compareSemver);
+        if (changedAfter.length > 0) {
+          const newest = changedAfter[changedAfter.length - 1];
+          return {
+            status: 'changed',
+            badge: 'Updated in v' + newest,
+            headline: 'Updated in SwitchCast v' + newest,
+            detail: 'This feature works differently in newer releases.',
+            notesUrl: '/releases/v' + newest + '/'
+          };
+        }
+        return { status: 'supported', badge: null, headline: '', detail: '', notesUrl: null };
+      }
+
+      const selects = Array.from(document.querySelectorAll('[data-doc-version-select]'));
+      const validValues = selects.length
+        ? Array.from(selects[0].options).map(o => o.value)
+        : [latestVersion];
+
+      function getSavedVersion() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved && validValues.indexOf(saved) !== -1) return saved;
+        } catch {}
+        return latestVersion;
+      }
+
+      function saveVersion(v) {
+        try { localStorage.setItem(STORAGE_KEY, v); } catch {}
+      }
+
+      function getPrevVersion() {
+        try {
+          const prev = sessionStorage.getItem(PREV_KEY);
+          if (prev && validValues.indexOf(prev) !== -1) return prev;
+        } catch {}
+        return null;
+      }
+
+      function setPrevVersion(v) {
+        try {
+          if (v) sessionStorage.setItem(PREV_KEY, v);
+          else sessionStorage.removeItem(PREV_KEY);
+        } catch {}
+      }
+
+      function makeActionLinks(container, state, selectedVersion, showRevealGuide, onRevealGuide) {
+        container.innerHTML = '';
+        if (showRevealGuide) {
+          const revealBtn = document.createElement('button');
+          revealBtn.type = 'button';
+          revealBtn.className = 'compat-action-btn';
+          revealBtn.textContent = 'View Latest Version Guide';
+          revealBtn.addEventListener('click', function () {
+            setPrevVersion(selectedVersion);
+            applyVersion(latestVersion, true);
+            if (onRevealGuide) onRevealGuide();
+          });
+          container.appendChild(revealBtn);
+        } else {
+          const latestBtn = document.createElement('button');
+          latestBtn.type = 'button';
+          latestBtn.className = 'compat-action-btn';
+          latestBtn.textContent = 'View Latest Version Guide';
+          latestBtn.addEventListener('click', function () {
+            setPrevVersion(selectedVersion);
+            applyVersion(latestVersion, true);
+          });
+          container.appendChild(latestBtn);
+        }
+
+        const dl = document.createElement('a');
+        dl.href = '/releases/' + latestReleaseTag + '/';
+        dl.className = 'compat-action-link';
+        dl.textContent = 'Get Latest SwitchCast';
+        container.appendChild(dl);
+
+        if (state.notesUrl) {
+          const notes = document.createElement('a');
+          notes.href = state.notesUrl;
+          notes.className = 'compat-action-link';
+          notes.textContent = 'Release Notes';
+          container.appendChild(notes);
+        }
+      }
+
+      function applyVersion(version, persist) {
+        const selected = validValues.indexOf(version) !== -1 ? version : latestVersion;
+        if (persist) saveVersion(selected);
+
+        selects.forEach(function (sel) { sel.value = selected; });
+
+        const isOlder = compareSemver(selected, latestVersion) < 0;
+        const prev = getPrevVersion();
+
+        // Update selector hint & optional "Return to vX.X.X" button
+        document.querySelectorAll('[data-version-coverage-note]').forEach(function (note) {
+          if (isOlder) {
+            note.textContent = 'Viewing v' + selected + '. Some newer features may be unavailable.';
+            note.classList.add('is-older');
+          } else {
+            note.textContent = 'Showing docs for the latest release.';
+            note.classList.remove('is-older');
+          }
+        });
+
+        document.querySelectorAll('[data-version-return-btn]').forEach(function (btn) {
+          if (!isOlder && prev && compareSemver(prev, latestVersion) < 0) {
+            btn.textContent = 'Return to v' + prev;
+            btn.hidden = false;
+            btn.onclick = function () {
+              const target = prev;
+              setPrevVersion(null);
+              applyVersion(target, true);
+            };
+          } else {
+            btn.hidden = true;
+            btn.onclick = null;
+          }
+        });
+
+        // Hide diagrams requiring a newer version when an older version is selected
+        document.querySelectorAll('[data-visual-min-version]').forEach(function (fig) {
+          const minV = fig.getAttribute('data-visual-min-version');
+          fig.hidden = Boolean(minV && isValidSemver(minV) && compareSemver(selected, minV) < 0);
+        });
+
+        // Update muted sidebar minimum-version badges (all links stay visible & clickable)
+        document.querySelectorAll('[data-sidebar-min-version]').forEach(function (link) {
+          const minV = link.getAttribute('data-sidebar-min-version');
+          const badge = link.querySelector('[data-sidebar-badge]');
+          const restricted = Boolean(minV && isValidSemver(minV) && compareSemver(selected, minV) < 0);
+          link.classList.toggle('is-version-muted', restricted);
+          if (badge) badge.hidden = !restricted;
+        });
+
+        // Evaluate page-level single notice & optional content gate for exclusive newer features
+        const gateWrap = document.querySelector('[data-docs-content-gate]');
+        let pageIsGated = false;
+
+        document.querySelectorAll('[data-doc-version-banner]').forEach(function (banner) {
+          const payload = JSON.parse(banner.getAttribute('data-doc-version-banner') || '{}');
+          const titleEl = banner.querySelector('[data-pvb-title]');
+          const detailEl = banner.querySelector('[data-pvb-detail]');
+          const actionsEl = banner.querySelector('[data-pvb-actions]');
+
+          let state = null;
+          if (payload.isExclusive && payload.primaryFeature) {
+            const evaluated = evalFeature(payload.primaryFeature, selected);
+            if (evaluated.status === 'unavailable' || evaluated.status === 'removed') {
+              pageIsGated = evaluated.status === 'unavailable';
+              state = evaluated;
+            }
+          }
+
+          if (!state && Array.isArray(payload.changedIn) && isOlder) {
+            const newerChanges = payload.changedIn
+              .filter(isValidSemver)
+              .filter(v => compareSemver(v, selected) > 0)
+              .sort(compareSemver);
+            if (newerChanges.length > 0) {
+              const newest = newerChanges[newerChanges.length - 1];
+              state = {
+                status: 'changed',
+                headline: 'Updated in SwitchCast v' + newest,
+                detail: 'You\'re viewing v' + selected + ' documentation. ' + (payload.changeNote || 'Some controls or steps differ in newer releases.'),
+                notesUrl: '/releases/v' + newest + '/'
+              };
+            }
+          }
+
+          if (!state) {
+            banner.hidden = true;
+            return;
+          }
+
+          banner.classList.remove('is-unavailable', 'is-changed', 'is-removed');
+          banner.classList.add('is-' + state.status);
+          if (titleEl) titleEl.textContent = state.headline;
+          if (detailEl) detailEl.textContent = state.detail;
+          if (actionsEl) {
+            makeActionLinks(actionsEl, state, selected, pageIsGated, null);
+          }
+          banner.hidden = false;
+        });
+
+        // Hide incompatible step-by-step instructions by default on exclusive newer-feature pages
+        if (gateWrap) {
+          gateWrap.hidden = pageIsGated;
+        }
+
+        // Hide duplicate inline notices on gated pages & hide unnecessary notices for supported/unknown features
+        document.querySelectorAll('[data-feature-compat]').forEach(function (el) {
+          if (pageIsGated) {
+            el.hidden = true;
+            return;
+          }
+          const raw = el.getAttribute('data-feature-compat');
+          if (!raw) return;
+          const feature = JSON.parse(raw);
+          const state = evalFeature(feature, selected);
+
+          if (state.status === 'unknown' || state.status === 'supported') {
+            el.hidden = true;
+            return;
+          }
+
+          const showActions = el.getAttribute('data-compat-actions') !== 'false';
+          el.classList.remove('compat-status-supported', 'compat-status-unavailable', 'compat-status-changed', 'compat-status-removed');
+          el.classList.add('compat-status-' + state.status);
+
+          const badgeEl = el.querySelector('[data-compat-badge]');
+          const headEl = el.querySelector('[data-compat-headline]');
+          const linksEl = el.querySelector('[data-compat-links]');
+
+          if (badgeEl) badgeEl.textContent = state.badge || '';
+          if (headEl) headEl.textContent = state.headline || '';
+          el.hidden = false;
+
+          if (linksEl) {
+            if (showActions && state.status === 'unavailable') {
+              linksEl.innerHTML = '';
+              const dl = document.createElement('a');
+              dl.href = '/releases/' + latestReleaseTag + '/';
+              dl.className = 'compat-action-link';
+              dl.textContent = 'Get Latest';
+              linksEl.appendChild(dl);
+              linksEl.hidden = false;
+            } else {
+              linksEl.innerHTML = '';
+              linksEl.hidden = true;
+            }
+          }
+        });
+
+        // Update Version Highlights panel on /docs/
+        const vhPanel = document.querySelector('[data-version-highlights]');
+        const vhDataEl = document.getElementById('docsVersionsData');
+        if (vhPanel && vhDataEl) {
+          const allV = JSON.parse(vhDataEl.textContent || '[]');
+          const match = allV.find(v => v.version === selected) || allV[0];
+          if (match) {
+            const selEl = vhPanel.querySelector('[data-vh-selected]');
+            const dateEl = vhPanel.querySelector('[data-vh-date]');
+            const sumEl = vhPanel.querySelector('[data-vh-summary]');
+            const listEl = vhPanel.querySelector('[data-vh-list]');
+            const updEl = vhPanel.querySelector('[data-vh-update]');
+            const notesLink = vhPanel.querySelector('[data-vh-notes-link]');
+            const notesLabel = vhPanel.querySelector('[data-vh-notes-label]');
+
+            if (selEl) selEl.textContent = 'v' + match.version;
+            if (dateEl) dateEl.textContent = match.releaseDate || '';
+            if (sumEl) sumEl.textContent = match.summary || '';
+            if (listEl) {
+              listEl.innerHTML = '';
+              (match.highlights || []).slice(0, 4).forEach(function (h) {
+                const li = document.createElement('li');
+                li.textContent = h;
+                listEl.appendChild(li);
+              });
+            }
+            if (updEl) updEl.hidden = !isOlder;
+            if (notesLink) notesLink.href = match.releaseNotesUrl || '/releases/';
+            if (notesLabel) notesLabel.textContent = 'v' + match.version + ' Release Notes';
+          }
+        }
+
+        window.dispatchEvent(new CustomEvent('switchcast:version-change', {
+          detail: { version: selected, latestVersion: latestVersion, isOlder: isOlder }
+        }));
+      }
+
+      selects.forEach(function (sel) {
+        sel.addEventListener('change', function () {
+          if (compareSemver(sel.value, latestVersion) < 0) {
+            setPrevVersion(null);
+          }
+          applyVersion(sel.value, true);
+        });
+      });
+
+      applyVersion(getSavedVersion(), false);
+    })();
+  </script>
+
+  <script>
+    // Add accessible anchor links to section headings and highlight active TOC link on scroll
+    const content = document.getElementById('docsContent');
+    if (content) {
+      content.querySelectorAll('h2[id], h3[id]').forEach((heading) => {
+        if (heading.querySelector('.heading-anchor')) return;
+        const link = document.createElement('a');
+        link.href = `#${heading.id}`;
+        link.className = 'heading-anchor';
+        link.setAttribute('aria-label', `Link to ${heading.textContent?.trim() || 'section'}`);
+        link.textContent = '#';
+        heading.appendChild(link);
+      });
+    }
+
+    const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc-link'));
+    if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+      const targetMap = new Map<string, HTMLAnchorElement>();
+      tocLinks.forEach((link) => {
+        const hash = link.getAttribute('href');
+        if (hash && hash.startsWith('#')) {
+          targetMap.set(hash.slice(1), link);
+        }
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              tocLinks.forEach((l) => l.classList.remove('is-active'));
+              const activeLink = targetMap.get(entry.target.id);
+              if (activeLink) activeLink.classList.add('is-active');
+            }
+          }
+        },
+        { rootMargin: '-80px 0px -70% 0px', threshold: 0 }
+      );
+
+      targetMap.forEach((_, id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    }
+  </script>
+</BaseLayout>

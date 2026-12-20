@@ -1,0 +1,139 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import DocsCallout from '../../components/docs/DocsCallout.astro';
+---
+
+<DocsLayout
+  slug="switching-modes"
+  whatYouLearn={[
+    'What each of the three verified SwitchCast switching modes does.',
+    'How Live Only (L), Active + Live (A+L), and Active Only (A) behave for every source type.',
+    'Where to change the active switching mode reliably.'
+  ]}
+  relatedSlugs={['presenter-controls', 'sources-and-output', 'settings']}
+>
+  <h2 id="mode-overview">The Three Switching Modes</h2>
+  <p>
+    Switching modes control two separate actions when you select or activate a source:
+    (1) whether SwitchCast brings that application window to the front on your desktop (<strong>Active</strong>), and
+    (2) whether SwitchCast sends that source to your audience in <code>SwitchCast Presentation Output</code> (<strong>Live</strong>).
+  </p>
+  <div class="docs-table-wrap">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Badge</th>
+          <th>Mode Name</th>
+          <th>Desktop Window Focus</th>
+          <th>Audience Output</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>L</code></td>
+          <td><strong>Live Only (L)</strong> <em>(default)</em></td>
+          <td>Does <strong>not</strong> change focus</td>
+          <td>Switches immediately to the chosen source</td>
+        </tr>
+        <tr>
+          <td><code>A+L</code></td>
+          <td><strong>Active + Live (A+L)</strong></td>
+          <td>Brings the target app window to the front</td>
+          <td>Switches immediately to the chosen source</td>
+        </tr>
+        <tr>
+          <td><code>A</code></td>
+          <td><strong>Active Only (A)</strong></td>
+          <td>Brings the target app window (or Presentation Output) to the front</td>
+          <td>Does <strong>not</strong> change what the audience sees</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="live-only">Live Only (L)</h2>
+  <p>
+    <strong>What it does:</strong> Switches <code>SwitchCast Presentation Output</code> to the selected source without changing which window has keyboard and mouse focus on your computer.
+  </p>
+  <p>
+    <strong>When to use it:</strong> Ideal when you are typing notes, monitoring chat, or preparing your next action in another window while changing what attendees see in the background.
+  </p>
+  <p>
+    <strong>Example:</strong> You are reading speaker notes in Notepad while advancing from a slide deck to a looping video. With <strong>Live Only (L)</strong>, the video goes live and your cursor stays right inside Notepad.
+  </p>
+
+  <h2 id="active-and-live">Active + Live (A+L)</h2>
+  <p>
+    <strong>What it does:</strong> For application windows, SwitchCast brings that app window to the foreground <em>and</em> switches the audience output to it, keeping <strong>SwitchDeck</strong> pinned on top.
+  </p>
+  <p>
+    <strong>When to use it:</strong> Best for live software demonstrations where you want to interact with the app (click buttons, scroll, type) the instant the audience sees it.
+  </p>
+  <p>
+    <strong>Example:</strong> You are showing slides and need to demo a web browser next. With <strong>Active + Live (A+L)</strong>, switching to the browser puts Chrome both in front of your audience and ready under your mouse.
+  </p>
+
+  <h2 id="active-only">Active Only (A)</h2>
+  <p>
+    <strong>What it does:</strong> Focuses the target window on your desktop without altering the live audience stream.
+  </p>
+  <p>
+    <strong>When to use it:</strong> Useful when you want to log in, scroll to the right section, or prepare an app backstage while the audience keeps watching the previous source (or a paused frame).
+  </p>
+  <p>
+    <strong>Example:</strong> Your audience is still watching your welcome slide. You switch to a spreadsheet using <strong>Active Only (A)</strong>, scroll to the exact chart you need, and then switch to <code>A+L</code> or <code>L</code> to take it live.
+  </p>
+
+  <h2 id="behavior-by-source">Behavior by Source Type</h2>
+  <div class="docs-table-wrap">
+    <table class="docs-table">
+      <thead>
+        <tr>
+          <th>Source Type</th>
+          <th>Live Only (L)</th>
+          <th>Active + Live (A+L)</th>
+          <th>Active Only (A)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Application Window</strong></td>
+          <td>Switches audience output; leaves focus unchanged</td>
+          <td>Brings app window to front and switches audience output</td>
+          <td>Brings app window to front; audience output unchanged</td>
+        </tr>
+        <tr>
+          <td><strong>Display (Monitor)</strong></td>
+          <td>Switches audience output to that monitor</td>
+          <td>Switches audience output (no app window focus)</td>
+          <td>Leaves audience output unchanged</td>
+        </tr>
+        <tr>
+          <td><strong>Image / Video / PowerPoint / Camera</strong></td>
+          <td>Switches audience output immediately</td>
+          <td>Switches audience output immediately (no app window focus)</td>
+          <td>Brings <code>SwitchCast Presentation Output</code> to front; live source unchanged</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <em>Note:</em> If you select a source that is already active and live, SwitchCast skips reloading it and simply ensures <code>SwitchCast Presentation Output</code> stays visible.
+  </p>
+
+  <h2 id="where-to-change">Where to Change Switching Mode</h2>
+  <p>
+    Click the mode badge button (<code>L</code>, <code>A+L</code>, or <code>A</code>) directly on <strong>SwitchDeck</strong> to open the <strong>Switching Mode</strong> popup menu and choose:
+  </p>
+  <ul>
+    <li><strong>Active + Live (A+L)</strong> — <em>Focus app window &amp; switch live output</em></li>
+    <li><strong>Active Only (A)</strong> — <em>Focus app window without changing output</em></li>
+    <li><strong>Live Only (L)</strong> — <em>Switch live output without focusing app</em></li>
+  </ul>
+
+  <DocsCallout type="warning" title="Known UI Discrepancy in v1.6.0 Settings">
+    <p>
+      In SwitchCast <strong>v1.6.0</strong>, the radio button list under <strong>Settings → Presenter → Source Switching Mode</strong> has a label-order mismatch relative to the underlying mode values. Until that is corrected in a future SwitchCast desktop release, always change and verify your switching mode using the <strong>Switching Mode</strong> button on <strong>SwitchDeck</strong> (<code>L</code> / <code>A+L</code> / <code>A</code>), which reflects the true active mode.
+    </p>
+  </DocsCallout>
+</DocsLayout>

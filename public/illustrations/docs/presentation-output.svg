@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" width="680" height="280" fill="none" role="img" aria-labelledby="po-title">
+  <title id="po-title">Multiple prepared sources routed into one persistent Presentation Output</title>
+  <rect width="680" height="280" rx="8" fill="#09090D" />
+
+  <!-- Source boxes -->
+  <g transform="translate(28, 34)">
+    <rect width="144" height="44" rx="7" fill="#16161F" stroke="#FF795B" stroke-width="1.5" />
+    <text x="72" y="27" text-anchor="middle" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600">App Windows</text>
+
+    <rect y="56" width="144" height="44" rx="7" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.12" />
+    <text x="72" y="83" text-anchor="middle" fill="#8990A6" font-family="Inter, Segoe UI, sans-serif" font-size="12">PowerPoint (.pptx)</text>
+
+    <rect y="112" width="144" height="44" rx="7" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.12" />
+    <text x="72" y="139" text-anchor="middle" fill="#8990A6" font-family="Inter, Segoe UI, sans-serif" font-size="12">Camera / Webcam</text>
+
+    <rect y="168" width="144" height="44" rx="7" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.12" />
+    <text x="72" y="195" text-anchor="middle" fill="#8990A6" font-family="Inter, Segoe UI, sans-serif" font-size="12">Images &amp; Videos</text>
+  </g>
+
+  <!-- Routing arrows -->
+  <path d="M172 56 C214 56, 214 134, 248 134" stroke="#FF795B" stroke-width="2" />
+  <path d="M172 112 C208 112, 214 136, 248 138" stroke="#8990A6" stroke-opacity="0.38" stroke-width="1.4" stroke-dasharray="4 4" />
+  <path d="M172 168 C208 168, 214 142, 248 140" stroke="#8990A6" stroke-opacity="0.38" stroke-width="1.4" stroke-dasharray="4 4" />
+  <path d="M172 224 C214 224, 214 146, 248 142" stroke="#8990A6" stroke-opacity="0.38" stroke-width="1.4" stroke-dasharray="4 4" />
+
+  <!-- Single Persistent Output -->
+  <g transform="translate(248, 66)">
+    <rect width="222" height="148" rx="10" fill="#16161F" stroke="#FF795B" stroke-width="1.6" />
+    <rect x="0" y="0" width="222" height="28" rx="10" fill="#1E1E2A" />
+    <rect x="0" y="18" width="222" height="10" fill="#1E1E2A" />
+    <text x="14" y="18" fill="#EDEDF2" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="600">Presentation Output</text>
+    <rect x="16" y="42" width="190" height="88" rx="6" fill="#0D0D14" stroke="#FFFFFF" stroke-opacity="0.08" />
+    <text x="111" y="83" text-anchor="middle" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="600">1 Shared Window</text>
+    <text x="111" y="102" text-anchor="middle" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5">Never restarts share</text>
+  </g>
+
+  <!-- Arrow to Audience -->
+  <line x1="470" y1="140" x2="508" y2="140" stroke="#FF795B" stroke-width="2" />
+  <polygon points="508,135 518,140 508,145" fill="#FF795B" />
+
+  <!-- Audience Destinations -->
+  <g transform="translate(522, 64)">
+    <rect width="132" height="42" rx="7" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.12" />
+    <text x="66" y="25" text-anchor="middle" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="11.5">Zoom / Meet</text>
+
+    <rect y="54" width="132" height="42" rx="7" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.12" />
+    <text x="66" y="79" text-anchor="middle" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="11.5">Microsoft Teams</text>
+
+    <rect y="108" width="132" height="42" rx="7" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.12" />
+    <text x="66" y="133" text-anchor="middle" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="11.5">Projector / TV</text>
+  </g>
+</svg>

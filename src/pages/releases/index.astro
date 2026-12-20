@@ -9,8 +9,8 @@ import { SITE_CONFIG, getCanonicalUrl } from '../../config/seo';
 const latestRelease = getLatestRelease();
 const previousReleases = getPreviousReleases();
 
-const pageTitle = "SwitchCast Releases — Download Previous Versions";
-const pageDescription = "Browse official SwitchCast releases, review changelogs, and download Windows installers and portable ZIP packages.";
+const pageTitle = "SwitchCast Releases — Latest & Previous Versions";
+const pageDescription = "Browse official SwitchCast releases, review changelogs, and download verified Windows installers and portable ZIP packages.";
 const canonicalUrl = getCanonicalUrl('/releases');
 
 const breadcrumbSchema = {
@@ -91,7 +91,7 @@ const breadcrumbSchema = {
           <!-- Main Action Buttons -->
           <div class="latest-actions-row">
             {latestRelease.package?.downloadUrl && (
-              <a href={latestRelease.package.downloadUrl} class="btn btn-primary btn-lg download-btn" download>
+              <a href={latestRelease.package.downloadUrl} class="btn btn-primary btn-lg download-btn" rel="noopener noreferrer">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
@@ -102,7 +102,7 @@ const breadcrumbSchema = {
             )}
 
             {latestRelease.portablePackage?.downloadUrl && (
-              <a href={latestRelease.portablePackage.downloadUrl} class="btn btn-secondary btn-lg download-portable-btn" download>
+              <a href={latestRelease.portablePackage.downloadUrl} class="btn btn-secondary btn-lg download-portable-btn" rel="noopener noreferrer">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
@@ -197,7 +197,7 @@ const breadcrumbSchema = {
               <div class="previous-card-actions">
                 <div class="action-buttons-group">
                   {rel.downloadable && rel.package?.downloadUrl ? (
-                    <a href={rel.package.downloadUrl} class="btn btn-secondary btn-sm prev-download-btn" download>
+                    <a href={rel.package.downloadUrl} class="btn btn-secondary btn-sm prev-download-btn" rel="noopener noreferrer">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                         <polyline points="7 10 12 15 17 10"></polyline>

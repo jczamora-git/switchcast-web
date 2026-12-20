@@ -4,28 +4,28 @@
 
 :root {
   /* Surfaces */
-  --sc-bg-deep: #08080a;
-  --sc-bg-primary: #0d0e12;
-  --sc-bg-secondary: #121318;
-  --sc-bg-surface: #17181f;
-  --sc-bg-surface-hover: #1f202b;
-  --sc-bg-glass: rgba(18, 19, 25, 0.75);
+  --sc-bg-deep: #09090d;
+  --sc-bg-primary: #0d0e14;
+  --sc-bg-secondary: #12121a;
+  --sc-bg-surface: #16161f;
+  --sc-bg-surface-hover: #1e1e2a;
+  --sc-bg-glass: rgba(18, 18, 26, 0.78);
 
   /* Borders & Dividers */
   --sc-border-subtle: rgba(255, 255, 255, 0.06);
   --sc-border-base: rgba(255, 255, 255, 0.1);
-  --sc-border-hover: rgba(255, 122, 89, 0.4);
+  --sc-border-hover: rgba(255, 121, 91, 0.42);
 
   /* SwitchCast Signature Accent */
-  --sc-accent: #ff7a59;
-  --sc-accent-hover: #ff8e72;
-  --sc-accent-soft: rgba(255, 122, 89, 0.1);
-  --sc-accent-glow: rgba(255, 122, 89, 0.22);
+  --sc-accent: #ff795b;
+  --sc-accent-hover: #ff9379;
+  --sc-accent-soft: rgba(255, 121, 91, 0.11);
+  --sc-accent-glow: rgba(255, 121, 91, 0.22);
 
   /* Typography */
-  --sc-text-primary: #f5f5f7;
-  --sc-text-secondary: #9a9ba6;
-  --sc-text-tertiary: #686975;
+  --sc-text-primary: #ededf2;
+  --sc-text-secondary: #8990a6;
+  --sc-text-tertiary: #666c82;
   
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Space Grotesk', var(--font-sans);
@@ -65,6 +65,17 @@ html {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 body {
@@ -133,6 +144,13 @@ a {
   color: inherit;
   text-decoration: none;
   transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--sc-accent);
+  outline-offset: 2px;
 }
 
 /* Container */

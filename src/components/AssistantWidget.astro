@@ -1,0 +1,874 @@
+---
+import '../styles/assistant.css';
+import releaseData from '../data/release.json';
+import { getAvailableDocVersions } from '../utils/compatibility';
+import { PUBLIC_ASSISTANT_VISIBLE } from '../config/assistant';
+
+interface Props {
+  docSlug?: string;
+}
+
+const { docSlug = '' } = Astro.props;
+const visible = PUBLIC_ASSISTANT_VISIBLE;
+const defaultVersion = releaseData.version;
+const versions = getAvailableDocVersions();
+const aiEndpoint = import.meta.env.PUBLIC_AI_ASSISTANT_URL || '';
+const aiConfigured = Boolean(visible && aiEndpoint && import.meta.env.PUBLIC_AI_ENABLED === 'true');
+
+const welcomeCards = [
+  {
+    id: 'first',
+    label: 'First Presentation',
+    prompt: 'How do I run my first presentation in SwitchCast?',
+    icon: 'play'
+  },
+  {
+    id: 'projector',
+    label: 'Connect a Projector',
+    prompt: 'How do I connect a projector or external display?',
+    icon: 'monitor'
+  },
+  {
+    id: 'troubleshoot',
+    label: 'Troubleshooting',
+    prompt: 'My source shows a black or blank screen. How do I fix it?',
+    icon: 'alert'
+  },
+  {
+    id: 'features',
+    label: 'Explore Features',
+    prompt: 'What are the main features in SwitchCast right now?',
+    icon: 'layers'
+  }
+];
+---
+
+{visible && (
+<div
+  class="sc-assistant-root"
+  data-sc-assistant
+  data-default-version={defaultVersion}
+  data-doc-slug={docSlug}
+  data-ai-configured={aiConfigured ? 'true' : 'false'}
+  data-ai-endpoint={aiEndpoint}
+>
+  <button
+    type="button"
+    class="sc-assistant-launcher"
+    data-assistant-launcher
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="scAssistantPanel"
+    aria-label="Open SwitchCast Assistant"
+  >
+    <span class="sc-assistant-launcher-icon" aria-hidden="true">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </span>
+    <span>Ask SwitchCast</span>
+  </button>
+
+  <section
+    id="scAssistantPanel"
+    class="sc-assistant-panel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="scAssistantTitle"
+    data-assistant-panel
+    hidden
+  >
+    <header class="sc-assistant-header">
+      <div class="sc-assistant-brand">
+        <div class="sc-assistant-brand-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <div class="sc-assistant-title-wrap">
+          <div id="scAssistantTitle" class="sc-assistant-title">SwitchCast Assistant</div>
+          <div class="sc-assistant-subtitle">Your presentation support companion</div>
+        </div>
+      </div>
+
+      <div class="sc-assistant-header-actions">
+        <button
+          type="button"
+          class="sc-assistant-close"
+          data-assistant-close
+          aria-label="Minimize SwitchCast Assistant"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="sc-assistant-status-bar">
+      <span class="sc-assistant-mode-badge">
+        <span class="sc-assistant-mode-dot is-docs" data-assistant-mode-dot aria-hidden="true"></span>
+        <span data-assistant-mode-label>Docs Search</span>
+      </span>
+      <button
+        type="button"
+        class="sc-assistant-version-btn"
+        data-assistant-version-btn
+        aria-expanded="false"
+        aria-controls="scVersionDrawer"
+        title="Confirm or clear your installed SwitchCast version"
+      >
+        <span data-assistant-version-text>Latest v{defaultVersion}</span>
+      </button>
+    </div>
+
+    <div id="scVersionDrawer" class="sc-version-drawer" data-version-drawer hidden>
+      <div class="sc-version-drawer-label">
+        Optional: confirm the version installed on your PC (separate from Docs browsing).
+      </div>
+      <div class="sc-version-drawer-row">
+        <label class="sc-sr-only" for="scInstalledVersionSelect">Installed SwitchCast version</label>
+        <select id="scInstalledVersionSelect" class="sc-version-select" data-installed-version-select>
+          <option value="">Not specified (use latest docs)</option>
+          {versions.map((v) => (
+            <option value={v.version}>v{v.version}{v.isLatest ? ' (Latest)' : ''}</option>
+          ))}
+        </select>
+        <button type="button" class="sc-version-clear" data-installed-version-clear>
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <div class="sc-assistant-context" data-assistant-context hidden>
+      <span class="sc-assistant-context-label">
+        Page: <strong data-assistant-context-title></strong>
+      </span>
+      <button type="button" class="sc-assistant-explain-btn" data-assistant-explain>
+        Explain this page
+      </button>
+    </div>
+
+    <div
+      class="sc-assistant-messages"
+      data-assistant-messages
+      role="log"
+      aria-live="polite"
+      aria-relevant="additions"
+    >
+      <div class="sc-welcome-block" data-assistant-welcome>
+        <p class="sc-welcome-copy">
+          Ask anything about setting up, presenting, or troubleshooting <strong>SwitchCast</strong>.
+          You don't need to know your installed version to start.
+        </p>
+        <div class="sc-welcome-grid">
+          {welcomeCards.map((card) => (
+            <button
+              type="button"
+              class="sc-welcome-card"
+              data-assistant-suggestion={card.prompt}
+            >
+              <span class="sc-welcome-card-icon" aria-hidden="true">
+                {card.icon === 'play' && (
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                )}
+                {card.icon === 'monitor' && (
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                )}
+                {card.icon === 'alert' && (
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                )}
+                {card.icon === 'layers' && (
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                    <polyline points="2 17 12 22 22 17"></polyline>
+                    <polyline points="2 12 12 17 22 12"></polyline>
+                  </svg>
+                )}
+              </span>
+              <span>{card.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <footer class="sc-assistant-composer">
+      <form class="sc-assistant-form" data-assistant-form>
+        <label class="sc-sr-only" for="scAssistantInput">Ask a SwitchCast question</label>
+        <textarea
+          id="scAssistantInput"
+          class="sc-assistant-input"
+          data-assistant-input
+          rows="1"
+          maxlength="500"
+          placeholder="Ask a question about SwitchCast..."
+          autocomplete="off"
+        ></textarea>
+        <button
+          type="submit"
+          class="sc-assistant-send"
+          data-assistant-send
+          aria-label="Send message"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+      <p class="sc-assistant-privacy" data-assistant-privacy>
+        Answers use verified SwitchCast documentation. No accounts or saved transcripts.
+      </p>
+    </footer>
+  </section>
+</div>
+)}
+
+<script>
+  import {
+    explainCurrentPage,
+    searchDocsFallback,
+    validateCitations,
+    validateOptionalVersion
+  } from '../lib/assistant-engine.mjs';
+  import type { AssistantIndex, AssistantResponse, AssistantHistoryTurn } from '../lib/assistant-engine';
+
+  const DOCS_VERSION_KEY = 'switchcast-docs-version';
+  const INSTALLED_VERSION_KEY = 'switchcast-installed-version';
+
+  function mapBackendError(status: number, code?: string): string {
+    if (code === 'AI_DISABLED') {
+      return 'Live AI is currently unavailable. You can still browse SwitchCast documentation.';
+    }
+    if (status === 429 || code === 'RATE_LIMITED' || code === 'BUDGET_EXCEEDED') {
+      return 'Too many requests. Please try again later.';
+    }
+    if (code === 'PROVIDER_UNAVAILABLE' || code === 'PROVIDER_CIRCUIT_OPEN') {
+      return 'The AI provider is temporarily unavailable.';
+    }
+    if (code === 'PROVIDER_AUTH_ERROR' || code === 'AI_MISCONFIGURED' || code === 'GLOBAL_RATE_LIMIT_REQUIRED') {
+      return 'The assistant service is currently unavailable due to a configuration issue.';
+    }
+    return 'Cannot connect to the assistant service.';
+  }
+
+  function deriveHealthUrl(endpoint: string): string {
+    try {
+      const u = new URL(endpoint, window.location.origin);
+      return `${u.origin}/health`;
+    } catch {
+      return '';
+    }
+  }
+
+  function initAssistant() {
+    const root = document.querySelector<HTMLElement>('[data-sc-assistant]');
+    if (!root || root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
+
+    const launcher = root.querySelector<HTMLButtonElement>('[data-assistant-launcher]');
+    const panel = root.querySelector<HTMLElement>('[data-assistant-panel]');
+    const closeBtn = root.querySelector<HTMLButtonElement>('[data-assistant-close]');
+    const modeDot = root.querySelector<HTMLElement>('[data-assistant-mode-dot]');
+    const modeLabel = root.querySelector<HTMLElement>('[data-assistant-mode-label]');
+    const versionBtn = root.querySelector<HTMLButtonElement>('[data-assistant-version-btn]');
+    const versionText = root.querySelector<HTMLElement>('[data-assistant-version-text]');
+    const versionDrawer = root.querySelector<HTMLElement>('[data-version-drawer]');
+    const installedSelect = root.querySelector<HTMLSelectElement>('[data-installed-version-select]');
+    const installedClear = root.querySelector<HTMLButtonElement>('[data-installed-version-clear]');
+    const contextBar = root.querySelector<HTMLElement>('[data-assistant-context]');
+    const contextTitle = root.querySelector<HTMLElement>('[data-assistant-context-title]');
+    const explainBtn = root.querySelector<HTMLButtonElement>('[data-assistant-explain]');
+    const messagesEl = root.querySelector<HTMLElement>('[data-assistant-messages]');
+    const welcomeEl = root.querySelector<HTMLElement>('[data-assistant-welcome]');
+    const privacyEl = root.querySelector<HTMLElement>('[data-assistant-privacy]');
+    const form = root.querySelector<HTMLFormElement>('[data-assistant-form]');
+    const input = root.querySelector<HTMLTextAreaElement>('[data-assistant-input]');
+    const sendBtn = root.querySelector<HTMLButtonElement>('[data-assistant-send]');
+
+    if (!launcher || !panel || !closeBtn || !messagesEl || !form || !input || !sendBtn) return;
+
+    const defaultVersion = root.dataset.defaultVersion || '1.6.0';
+    const aiConfigured = root.dataset.aiConfigured === 'true';
+    const aiEndpoint = root.dataset.aiEndpoint || '';
+    const healthUrl = aiEndpoint ? deriveHealthUrl(aiEndpoint) : '';
+
+    let liveAiReady = false;
+    let healthChecked = false;
+    let indexPromise: Promise<AssistantIndex> | null = null;
+    let indexData: AssistantIndex | null = null;
+    let busy = false;
+    const sessionHistory: AssistantHistoryTurn[] = [];
+
+    // Separate doc browsing version from confirmed installed software version
+    let docVersion: string | null = null;
+    let installedVersion: string | null = null;
+
+    try {
+      const savedDoc = localStorage.getItem(DOCS_VERSION_KEY);
+      if (savedDoc) docVersion = savedDoc.replace(/^v/i, '');
+      const savedInstalled = localStorage.getItem(INSTALLED_VERSION_KEY);
+      if (savedInstalled) installedVersion = savedInstalled.replace(/^v/i, '');
+    } catch {}
+
+    function detectDocSlug(): string {
+      if (root?.dataset.docSlug) return root.dataset.docSlug;
+      const m = window.location.pathname.match(/^\/docs\/([^/]+)\/?$/);
+      return m ? m[1] : '';
+    }
+
+    let docSlug = detectDocSlug();
+
+    function updateModeUI(state: 'ready' | 'docs' | 'checking') {
+      if (modeDot) {
+        modeDot.classList.remove('is-ready', 'is-docs');
+        if (state === 'ready') modeDot.classList.add('is-ready');
+        else if (state === 'docs') modeDot.classList.add('is-docs');
+      }
+      if (modeLabel) {
+        modeLabel.textContent =
+          state === 'ready' ? 'AI Ready' : state === 'checking' ? 'Checking...' : 'Docs Search';
+      }
+      if (privacyEl) {
+        privacyEl.textContent =
+          state === 'ready'
+            ? 'Questions and recent context go to the configured AI service. No saved transcripts.'
+            : 'Live AI unavailable — showing verified SwitchCast docs directly in your browser.';
+      }
+    }
+
+    function updateVersionUI() {
+      if (installedSelect) installedSelect.value = installedVersion || '';
+      if (!versionText) return;
+      if (installedVersion) {
+        versionText.textContent = `Installed: v${installedVersion}`;
+      } else if (docVersion && docVersion !== defaultVersion) {
+        versionText.textContent = `Docs: v${docVersion}`;
+      } else {
+        versionText.textContent = `Latest v${defaultVersion}`;
+      }
+    }
+
+    updateModeUI(aiConfigured ? 'checking' : 'docs');
+    updateVersionUI();
+
+    window.addEventListener('switchcast:version-change', ((ev: CustomEvent<{ version?: string }>) => {
+      if (ev.detail?.version) {
+        docVersion = ev.detail.version.replace(/^v/i, '');
+        updateVersionUI();
+      }
+    }) as EventListener);
+
+    async function checkBackendReadiness() {
+      if (!aiConfigured || !healthUrl || healthChecked) return;
+      healthChecked = true;
+      try {
+        const res = await fetch(healthUrl, { method: 'GET', cache: 'no-store' });
+        if (!res.ok) {
+          liveAiReady = false;
+          updateModeUI('docs');
+          return;
+        }
+        const data = (await res.json()) as {
+          aiReady?: boolean;
+          aiVerified?: boolean;
+          providerStatus?: string;
+          statusCode?: string;
+        };
+        const failed =
+          data.providerStatus === 'authentication_failed' ||
+          data.providerStatus === 'unavailable' ||
+          data.statusCode === 'circuit_open';
+        liveAiReady = Boolean(data.aiReady === true && !failed);
+        updateModeUI(liveAiReady ? 'ready' : 'docs');
+      } catch {
+        liveAiReady = false;
+        updateModeUI('docs');
+      }
+    }
+
+    async function ensureIndex(): Promise<AssistantIndex> {
+      if (indexData) return indexData;
+      if (!indexPromise) {
+        indexPromise = fetch('/assistant-index.json', { credentials: 'same-origin' })
+          .then((res) => {
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return res.json() as Promise<AssistantIndex>;
+          })
+          .then((data) => {
+            indexData = data;
+            docVersion = validateOptionalVersion(data, docVersion);
+            installedVersion = validateOptionalVersion(data, installedVersion);
+            updateVersionUI();
+            syncPageContext(data);
+            return data;
+          });
+      }
+      return indexPromise;
+    }
+
+    function syncPageContext(data: AssistantIndex) {
+      docSlug = detectDocSlug();
+      if (!contextBar || !contextTitle) return;
+      if (!docSlug) {
+        contextBar.hidden = true;
+        return;
+      }
+      const doc = data.docs.find((d) => d.slug === docSlug);
+      if (!doc) {
+        contextBar.hidden = true;
+        return;
+      }
+      contextTitle.textContent = doc.navLabel;
+      contextBar.hidden = false;
+    }
+
+    // Safe inline formatter: bold, italic, inline code — zero innerHTML
+    function appendInline(parent: HTMLElement, text: string) {
+      const tokens = text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
+      for (const tok of tokens) {
+        if (tok.startsWith('**') && tok.endsWith('**') && tok.length > 4) {
+          const strong = document.createElement('strong');
+          strong.textContent = tok.slice(2, -2);
+          parent.appendChild(strong);
+        } else if (tok.startsWith('*') && tok.endsWith('*') && tok.length > 2) {
+          const em = document.createElement('em');
+          em.textContent = tok.slice(1, -1);
+          parent.appendChild(em);
+        } else if (tok.startsWith('`') && tok.endsWith('`') && tok.length > 2) {
+          const code = document.createElement('code');
+          code.textContent = tok.slice(1, -1);
+          parent.appendChild(code);
+        } else if (tok) {
+          parent.appendChild(document.createTextNode(tok));
+        }
+      }
+    }
+
+    // Safe block formatter: paragraphs, bullet lists, numbered lists
+    function appendFormattedText(parent: HTMLElement, text: string) {
+      const lines = text.split(/\r?\n/);
+      let currentList: HTMLUListElement | HTMLOListElement | null = null;
+      let listKind: 'ul' | 'ol' | null = null;
+      let paraLines: string[] = [];
+
+      function flushPara() {
+        if (paraLines.length === 0) return;
+        const p = document.createElement('p');
+        appendInline(p, paraLines.join(' '));
+        parent.appendChild(p);
+        paraLines = [];
+      }
+
+      function flushList() {
+        if (currentList) {
+          parent.appendChild(currentList);
+          currentList = null;
+          listKind = null;
+        }
+      }
+
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (!line) {
+          flushPara();
+          flushList();
+          continue;
+        }
+        const ulMatch = line.match(/^[-•]\s+(.*)$/);
+        const olMatch = line.match(/^\d+\.\s+(.*)$/);
+        if (ulMatch) {
+          flushPara();
+          if (listKind !== 'ul') {
+            flushList();
+            currentList = document.createElement('ul');
+            currentList.className = 'sc-msg-list';
+            listKind = 'ul';
+          }
+          const li = document.createElement('li');
+          appendInline(li, ulMatch[1]);
+          currentList!.appendChild(li);
+        } else if (olMatch) {
+          flushPara();
+          if (listKind !== 'ol') {
+            flushList();
+            currentList = document.createElement('ol');
+            currentList.className = 'sc-msg-list';
+            listKind = 'ol';
+          }
+          const li = document.createElement('li');
+          appendInline(li, olMatch[1]);
+          currentList!.appendChild(li);
+        } else {
+          flushList();
+          paraLines.push(line);
+        }
+      }
+      flushPara();
+      flushList();
+    }
+
+    function isNearBottom(): boolean {
+      return messagesEl!.scrollHeight - messagesEl!.scrollTop - messagesEl!.clientHeight < 84;
+    }
+
+    function scrollIfAppropriate(force = false) {
+      if (force || isNearBottom()) {
+        messagesEl!.scrollTop = messagesEl!.scrollHeight;
+      }
+    }
+
+    function appendUserMessage(text: string) {
+      const wrap = document.createElement('div');
+      wrap.className = 'sc-msg sc-msg-user';
+      const bubble = document.createElement('div');
+      bubble.className = 'sc-msg-bubble';
+      bubble.textContent = text;
+      wrap.appendChild(bubble);
+      messagesEl!.appendChild(wrap);
+      scrollIfAppropriate(true);
+    }
+
+    function appendLoading(): HTMLElement {
+      const wrap = document.createElement('div');
+      wrap.className = 'sc-msg sc-msg-bot';
+      const bubble = document.createElement('div');
+      bubble.className = 'sc-msg-bubble';
+      const loading = document.createElement('div');
+      loading.className = 'sc-loading';
+      const spin = document.createElement('span');
+      spin.className = 'sc-loading-spinner';
+      spin.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('span');
+      label.textContent = liveAiReady ? 'Thinking...' : 'Searching docs...';
+      loading.appendChild(spin);
+      loading.appendChild(label);
+      bubble.appendChild(loading);
+      wrap.appendChild(bubble);
+      messagesEl!.appendChild(wrap);
+      scrollIfAppropriate();
+      return wrap;
+    }
+
+    function appendBotResponse(
+      resp: AssistantResponse,
+      options?: { retryQuery?: string; isError?: boolean; offerDocsSearch?: string }
+    ) {
+      const shouldStick = isNearBottom();
+      const wrap = document.createElement('div');
+      wrap.className = options?.isError ? 'sc-msg sc-msg-bot is-error' : 'sc-msg sc-msg-bot';
+      const bubble = document.createElement('div');
+      bubble.className = 'sc-msg-bubble';
+
+      if (resp.availability?.badge && !options?.isError) {
+        const badge = document.createElement('div');
+        badge.className = `sc-msg-badge is-${resp.availability.status}`;
+        badge.textContent = resp.availability.badge;
+        bubble.appendChild(badge);
+      }
+
+      appendFormattedText(bubble, resp.answer);
+
+      if (resp.excerpts && resp.excerpts.length > 0) {
+        const list = document.createElement('div');
+        list.className = 'sc-msg-excerpts';
+        for (const ex of resp.excerpts) {
+          const card = document.createElement('a');
+          card.className = 'sc-excerpt-card';
+          card.href = ex.url;
+          const head = document.createElement('div');
+          head.className = 'sc-excerpt-title';
+          head.textContent = ex.title;
+          const body = document.createElement('div');
+          body.className = 'sc-excerpt-snippet';
+          body.textContent = ex.snippet;
+          card.appendChild(head);
+          card.appendChild(body);
+          list.appendChild(card);
+        }
+        bubble.appendChild(list);
+      }
+
+      if (resp.citations && resp.citations.length > 0) {
+        const citWrap = document.createElement('div');
+        citWrap.className = 'sc-msg-citations';
+        for (const c of resp.citations) {
+          const a = document.createElement('a');
+          a.className = 'sc-citation-link';
+          a.href = c.url;
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = c.label;
+          a.appendChild(labelSpan);
+          if (c.requiresVersion) {
+            const ver = document.createElement('span');
+            ver.className = 'sc-citation-ver';
+            ver.textContent = `v${c.requiresVersion}+`;
+            a.appendChild(ver);
+          }
+          citWrap.appendChild(a);
+        }
+        bubble.appendChild(citWrap);
+      }
+
+      if (options?.isError && (options.retryQuery || options.offerDocsSearch)) {
+        const actions = document.createElement('div');
+        actions.className = 'sc-msg-actions';
+        if (options.retryQuery) {
+          const retryBtn = document.createElement('button');
+          retryBtn.type = 'button';
+          retryBtn.className = 'sc-msg-retry';
+          retryBtn.textContent = 'Retry';
+          retryBtn.addEventListener('click', () => {
+            void submitQuestion(options.retryQuery!, 'query', true);
+          });
+          actions.appendChild(retryBtn);
+        }
+        if (options.offerDocsSearch) {
+          const searchBtn = document.createElement('button');
+          searchBtn.type = 'button';
+          searchBtn.className = 'sc-msg-retry';
+          searchBtn.textContent = 'Search Docs Instead';
+          searchBtn.addEventListener('click', () => {
+            void submitQuestion(options.offerDocsSearch!, 'docs_only', true);
+          });
+          actions.appendChild(searchBtn);
+        }
+        bubble.appendChild(actions);
+      }
+
+      wrap.appendChild(bubble);
+      messagesEl!.appendChild(wrap);
+      if (shouldStick) scrollIfAppropriate(true);
+    }
+
+    async function submitQuestion(
+      rawText: string,
+      mode: 'query' | 'explain' | 'docs_only' = 'query',
+      isRetry = false
+    ) {
+      const text = rawText.trim();
+      if (!text || busy) return;
+
+      busy = true;
+      sendBtn!.disabled = true;
+      if (welcomeEl) welcomeEl.hidden = true;
+
+      if (!isRetry) {
+        appendUserMessage(text);
+      }
+      // Snapshot prior history BEFORE adding current turn — never duplicate current message!
+      const priorHistory = sessionHistory.slice(-6);
+      const loadingEl = appendLoading();
+
+      try {
+        const data = await ensureIndex();
+        let response: AssistantResponse;
+
+        if (mode !== 'docs_only' && aiConfigured && aiEndpoint && liveAiReady) {
+          const promptText =
+            mode === 'explain' && docSlug
+              ? `Explain the current documentation page (/docs/${docSlug}/) in plain, beginner-friendly language.`
+              : text.slice(0, 500);
+
+          let res: Response;
+          try {
+            res = await fetch(aiEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                message: promptText,
+                docVersion,
+                installedVersion,
+                currentDocSlug: docSlug || null,
+                history: priorHistory
+              })
+            });
+          } catch {
+            loadingEl.remove();
+            liveAiReady = false;
+            updateModeUI('docs');
+            appendBotResponse(
+              {
+                mode: 'error',
+                status: 'network_error',
+                selectedVersion: installedVersion || docVersion || data.latestVersion,
+                answer: mapBackendError(0),
+                availability: null,
+                citations: [{ label: 'Documentation Home', url: '/docs/' }]
+              },
+              { retryQuery: text, isError: true, offerDocsSearch: text }
+            );
+            return;
+          }
+
+          if (!res.ok) {
+            let errCode: string | undefined;
+            try {
+              const errJson = (await res.json()) as { code?: string };
+              errCode = errJson.code;
+            } catch {}
+            loadingEl.remove();
+            if (
+              errCode === 'AI_DISABLED' ||
+              errCode === 'PROVIDER_AUTH_ERROR' ||
+              errCode === 'PROVIDER_CIRCUIT_OPEN'
+            ) {
+              liveAiReady = false;
+              updateModeUI('docs');
+            }
+            appendBotResponse(
+              {
+                mode: 'error',
+                status: errCode || `http_${res.status}`,
+                selectedVersion: installedVersion || docVersion || data.latestVersion,
+                answer: mapBackendError(res.status, errCode),
+                availability: null,
+                citations: [{ label: 'Documentation Home', url: '/docs/' }]
+              },
+              { retryQuery: text, isError: true, offerDocsSearch: text }
+            );
+            return;
+          }
+
+          const remote = (await res.json()) as AssistantResponse;
+          response = {
+            ...remote,
+            citations: validateCitations(remote.citations || [], data)
+          };
+        } else if (mode === 'explain' && docSlug) {
+          response = explainCurrentPage(data, docSlug, installedVersion || docVersion) as AssistantResponse;
+        } else {
+          response = searchDocsFallback(data, text, {
+            docVersion,
+            installedVersion,
+            currentDocSlug: docSlug || null,
+            history: priorHistory
+          }) as AssistantResponse;
+        }
+
+        loadingEl.remove();
+        sessionHistory.push({ role: 'user', text });
+        sessionHistory.push({ role: 'assistant', text: response.answer });
+        appendBotResponse(response);
+      } catch {
+        loadingEl.remove();
+        appendBotResponse(
+          {
+            mode: 'error',
+            status: 'error',
+            selectedVersion: installedVersion || docVersion || defaultVersion,
+            answer: 'Cannot connect to the assistant service.',
+            availability: null,
+            citations: [{ label: 'Documentation Home', url: '/docs/' }]
+          },
+          { retryQuery: text, isError: true }
+        );
+      } finally {
+        busy = false;
+        sendBtn!.disabled = false;
+        input!.focus();
+      }
+    }
+
+    function openPanel() {
+      panel!.hidden = false;
+      launcher!.setAttribute('aria-expanded', 'true');
+      void ensureIndex().catch(() => {});
+      void checkBackendReadiness();
+      input!.focus();
+    }
+
+    function closePanel() {
+      panel!.hidden = true;
+      launcher!.setAttribute('aria-expanded', 'false');
+      if (versionDrawer) versionDrawer.hidden = true;
+      if (versionBtn) versionBtn.setAttribute('aria-expanded', 'false');
+      launcher!.focus();
+    }
+
+    launcher.addEventListener('click', openPanel);
+    closeBtn.addEventListener('click', closePanel);
+
+    if (versionBtn && versionDrawer) {
+      versionBtn.addEventListener('click', () => {
+        const nextHidden = !versionDrawer.hidden;
+        versionDrawer.hidden = nextHidden;
+        versionBtn.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
+      });
+    }
+
+    if (installedSelect) {
+      installedSelect.addEventListener('change', () => {
+        const val = installedSelect.value.trim();
+        installedVersion = val ? val.replace(/^v/i, '') : null;
+        try {
+          if (installedVersion) localStorage.setItem(INSTALLED_VERSION_KEY, installedVersion);
+          else localStorage.removeItem(INSTALLED_VERSION_KEY);
+        } catch {}
+        updateVersionUI();
+      });
+    }
+
+    if (installedClear) {
+      installedClear.addEventListener('click', () => {
+        installedVersion = null;
+        try {
+          localStorage.removeItem(INSTALLED_VERSION_KEY);
+        } catch {}
+        updateVersionUI();
+      });
+    }
+
+    panel.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closePanel();
+      }
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-assistant-suggestion]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.assistantSuggestion || '';
+        void submitQuestion(q);
+      });
+    });
+
+    if (explainBtn) {
+      explainBtn.addEventListener('click', () => {
+        void submitQuestion('Explain this page', 'explain');
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = input.value;
+      input.value = '';
+      void submitQuestion(val);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        const val = input.value;
+        input.value = '';
+        void submitQuestion(val);
+      }
+    });
+  }
+
+  initAssistant();
+</script>

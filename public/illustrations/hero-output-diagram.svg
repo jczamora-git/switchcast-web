@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" fill="none">
+  <defs>
+    <radialGradient id="heroGlow" cx="68%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#FF795B" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#09090D" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="outputFrame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A1A26" />
+      <stop offset="100%" stop-color="#12121A" />
+    </linearGradient>
+    <linearGradient id="wireActive" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF795B" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FF795B" stop-opacity="1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="960" height="460" fill="#09090D" />
+  <rect width="960" height="460" fill="url(#heroGlow)" />
+
+  <!-- Subtle architectural grid -->
+  <g stroke="#FFFFFF" stroke-opacity="0.03" stroke-width="1">
+    <path d="M80 0V460M160 0V460M240 0V460M320 0V460M400 0V460M480 0V460M560 0V460M640 0V460M720 0V460M800 0V460M880 0V460" />
+    <path d="M0 76H960M0 152H960M0 228H960M0 304H960M0 380H960" />
+  </g>
+
+  <!-- Left column: 4 Source Nodes -->
+  <!-- 1: Applications (Active) -->
+  <g transform="translate(56, 62)">
+    <rect width="218" height="68" rx="10" fill="#16161F" stroke="#FF795B" stroke-width="1.6" />
+    <rect x="16" y="18" width="32" height="32" rx="7" fill="#FF795B" fill-opacity="0.14" stroke="#FF795B" stroke-opacity="0.45" />
+    <rect x="23" y="26" width="18" height="14" rx="2" stroke="#FF795B" stroke-width="1.6" />
+    <line x1="23" y1="30" x2="41" y2="30" stroke="#FF795B" stroke-width="1.4" />
+    <text x="62" y="31" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600">Applications</text>
+    <text x="62" y="49" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5">Browser · Code · Docs</text>
+    <circle cx="198" cy="20" r="4" fill="#FF795B" />
+  </g>
+
+  <!-- 2: PowerPoint -->
+  <g transform="translate(56, 150)">
+    <rect width="218" height="68" rx="10" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1.2" />
+    <rect x="16" y="18" width="32" height="32" rx="7" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.12" />
+    <rect x="23" y="25" width="18" height="14" rx="2" stroke="#8990A6" stroke-width="1.6" />
+    <path d="M28 43L32 39L36 43" stroke="#8990A6" stroke-width="1.5" stroke-linecap="round" />
+    <text x="62" y="31" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600">PowerPoint</text>
+    <text x="62" y="49" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5">Decks · Live Slides</text>
+  </g>
+
+  <!-- 3: Cameras -->
+  <g transform="translate(56, 238)">
+    <rect width="218" height="68" rx="10" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1.2" />
+    <rect x="16" y="18" width="32" height="32" rx="7" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.12" />
+    <rect x="22" y="28" width="13" height="12" rx="2" stroke="#8990A6" stroke-width="1.6" />
+    <path d="M35 32L41 29V39L35 36" stroke="#8990A6" stroke-width="1.5" stroke-linejoin="round" />
+    <text x="62" y="31" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600">Cameras</text>
+    <text x="62" y="49" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5">Webcam · Capture Card</text>
+  </g>
+
+  <!-- 4: Media -->
+  <g transform="translate(56, 326)">
+    <rect width="218" height="68" rx="10" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1.2" />
+    <rect x="16" y="18" width="32" height="32" rx="7" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.12" />
+    <polygon points="29,28 38,34 29,40" stroke="#8990A6" stroke-width="1.6" stroke-linejoin="round" />
+    <text x="62" y="31" fill="#EDEDF2" font-family="Inter, Segoe UI, sans-serif" font-size="14" font-weight="600">Media</text>
+    <text x="62" y="49" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5">Images · Video · Audio</text>
+  </g>
+
+  <!-- Converging Routing Curves -->
+  <path d="M274 96 C348 96, 348 214, 412 222" stroke="url(#wireActive)" stroke-width="2.2" />
+  <path d="M274 184 C340 184, 348 222, 412 226" stroke="#8990A6" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="5 5" />
+  <path d="M274 272 C340 272, 348 234, 412 230" stroke="#8990A6" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="5 5" />
+  <path d="M274 360 C348 360, 348 244, 412 234" stroke="#8990A6" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="5 5" />
+
+  <!-- Central SwitchCast Hub Node -->
+  <g transform="translate(390, 200)">
+    <circle cx="28" cy="28" r="28" fill="#16161F" stroke="#FF795B" stroke-width="1.8" />
+    <circle cx="28" cy="28" r="19" fill="#FF795B" fill-opacity="0.1" />
+    <path d="M20 24H33M30 20L34 24L30 28M36 32H23M26 28L22 32L26 36" stroke="#FF795B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <line x1="446" y1="228" x2="492" y2="228" stroke="#FF795B" stroke-width="2.2" />
+  <polygon points="492,223 502,228 492,233" fill="#FF795B" />
+
+  <!-- Right: Single Persistent Presentation Output -->
+  <g transform="translate(508, 72)">
+    <rect width="396" height="278" rx="12" fill="url(#outputFrame)" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" />
+    <!-- Titlebar -->
+    <path d="M0 12C0 5.4 5.4 0 12 0H384C390.6 0 396 5.4 396 12V36H0V12Z" fill="#1C1C28" />
+    <line x1="0" y1="36" x2="396" y2="36" stroke="#FFFFFF" stroke-opacity="0.08" />
+    <circle cx="20" cy="18" r="4" fill="#8990A6" fill-opacity="0.45" />
+    <circle cx="34" cy="18" r="4" fill="#8990A6" fill-opacity="0.45" />
+    <circle cx="48" cy="18" r="4" fill="#8990A6" fill-opacity="0.45" />
+    <text x="68" y="22" fill="#EDEDF2" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="600">Presentation Output</text>
+    <!-- Live Pill -->
+    <rect x="316" y="9" width="66" height="18" rx="9" fill="#FF795B" fill-opacity="0.18" stroke="#FF795B" stroke-opacity="0.55" />
+    <circle cx="328" cy="18" r="3" fill="#FF795B" />
+    <text x="336" y="22" fill="#FF795B" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700">SHARED</text>
+
+    <!-- Abstract Canvas Content -->
+    <rect x="20" y="54" width="356" height="202" rx="8" fill="#0D0D14" stroke="#FFFFFF" stroke-opacity="0.07" />
+    <!-- Header bar -->
+    <rect x="38" y="72" width="110" height="10" rx="5" fill="#FF795B" fill-opacity="0.85" />
+    <rect x="160" y="72" width="46" height="10" rx="5" fill="#8990A6" fill-opacity="0.28" />
+    <rect x="216" y="72" width="46" height="10" rx="5" fill="#8990A6" fill-opacity="0.28" />
+    <!-- Abstract blocks -->
+    <rect x="38" y="98" width="204" height="136" rx="6" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.08" />
+    <rect x="54" y="182" width="26" height="36" rx="3" fill="#FF795B" fill-opacity="0.35" />
+    <rect x="90" y="156" width="26" height="62" rx="3" fill="#FF795B" fill-opacity="0.58" />
+    <rect x="126" y="138" width="26" height="80" rx="3" fill="#FF795B" fill-opacity="0.8" />
+    <rect x="162" y="116" width="26" height="102" rx="3" fill="#FF795B" />
+    <rect x="198" y="148" width="26" height="70" rx="3" fill="#8990A6" fill-opacity="0.35" />
+
+    <rect x="256" y="98" width="102" height="62" rx="6" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.08" />
+    <rect x="270" y="114" width="46" height="7" rx="3.5" fill="#8990A6" fill-opacity="0.45" />
+    <rect x="270" y="131" width="70" height="14" rx="4" fill="#EDEDF2" fill-opacity="0.85" />
+
+    <rect x="256" y="172" width="102" height="62" rx="6" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.08" />
+    <rect x="270" y="188" width="52" height="7" rx="3.5" fill="#8990A6" fill-opacity="0.45" />
+    <rect x="270" y="205" width="58" height="14" rx="4" fill="#FF795B" fill-opacity="0.8" />
+  </g>
+
+  <!-- Destination caption chips beneath output -->
+  <g transform="translate(508, 368)">
+    <rect width="122" height="28" rx="6" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.09" />
+    <text x="61" y="18" text-anchor="middle" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5">Zoom / Meet</text>
+    <rect x="134" width="122" height="28" rx="6" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.09" />
+    <text x="195" y="18" text-anchor="middle" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5">MS Teams</text>
+    <rect x="268" width="128" height="28" rx="6" fill="#16161F" stroke="#FFFFFF" stroke-opacity="0.09" />
+    <text x="332" y="18" text-anchor="middle" fill="#8990A6" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5">Projector</text>
+  </g>
+</svg>

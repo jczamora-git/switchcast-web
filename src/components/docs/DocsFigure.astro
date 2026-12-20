@@ -1,0 +1,29 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  badge?: string;
+  width?: number;
+  height?: number;
+}
+
+const { src, alt, caption, badge, width, height } = Astro.props;
+---
+
+<figure class="docs-figure">
+  <div class="docs-figure-frame">
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      width={width}
+      height={height}
+    />
+  </div>
+  <figcaption class="docs-figure-caption">
+    <span>{caption}</span>
+    {badge && <span class="docs-figure-badge">{badge}</span>}
+  </figcaption>
+</figure>

@@ -1,0 +1,57 @@
+---
+import { getAvailableDocVersions, getLatestStableVersion } from '../../utils/compatibility';
+import releaseData from '../../data/release.json';
+
+const versions = getAvailableDocVersions();
+const latestVersion = getLatestStableVersion();
+const latestEntry = versions.find((v) => v.isLatest) ?? versions[0];
+---
+
+<section
+  class="docs-home-section docs-version-highlights"
+  aria-labelledby="version-info-heading"
+  data-version-highlights
+  data-latest-version={latestVersion}
+>
+  <div class="vh-header">
+    <div>
+      <span class="editorial-tag">VERSION STATUS</span>
+      <h2 id="version-info-heading" class="docs-section-heading vh-heading">
+        Selected App Version: <span data-vh-selected>v{latestEntry.version}</span>
+      </h2>
+    </div>
+    <div class="vh-meta">
+      <span>Latest available: <strong>v{latestVersion}</strong></span>
+      <span class="vh-sep" aria-hidden="true">·</span>
+      <span data-vh-date>{latestEntry.releaseDate}</span>
+    </div>
+  </div>
+
+  <p class="vh-summary" data-vh-summary>{latestEntry.summary}</p>
+
+  <ul class="vh-highlights" data-vh-list>
+    {latestEntry.highlights.slice(0, 4).map((item) => (
+      <li>{item}</li>
+    ))}
+  </ul>
+
+  <div class="vh-update-note" data-vh-update hidden>
+    <span>
+      You are viewing compatibility guidance for an older version. Newer guides and fixes target <strong>v{latestVersion}</strong>.
+    </span>
+    <a href={`/releases/${releaseData.releaseTag}/`} class="vh-update-link">Download v{latestVersion} →</a>
+  </div>
+
+  <div class="vh-actions">
+    <a href={latestEntry.releaseNotesUrl} class="docs-related-link" data-vh-notes-link>
+      <span data-vh-notes-label>v{latestEntry.version} Release Notes</span>
+      <span aria-hidden="true">→</span>
+    </a>
+    <a href="/releases/" class="docs-related-link">
+      <span>Compare All Releases</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <script id="docsVersionsData" type="application/json" set:html={JSON.stringify(versions)} />
+</section>

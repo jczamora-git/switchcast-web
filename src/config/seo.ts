@@ -7,27 +7,27 @@
 
 export const SITE_CONFIG = {
   // Production site URL (strictly absolute, no trailing slash on origin)
-  origin: 'https://switchcast.wasmer.app',
+  origin: 'https://switchcast.jeiziproductions.com',
   siteName: 'SwitchCast',
   
   // Primary SEO Metadata (Concise & Optimized for SERP)
-  defaultTitle: 'SwitchCast — Screen Sharing for Meetings & Webinars',
-  defaultDescription: 'Share one window and switch between apps, slides, cameras, and videos without interrupting meetings or webinars. Download SwitchCast for Windows.',
+  defaultTitle: 'SwitchCast — Windows Presentation & Screen Switching',
+  defaultDescription: 'SwitchCast is Windows presentation software for presentation source switching, PowerPoint presentation control, and screen switching in one window.',
   
   // Open Graph Social Preview (Concise, punchy messaging for Facebook / LinkedIn)
   ogTitle: 'SwitchCast — Share Once. Switch Seamlessly.',
-  ogDescription: 'Share one window. Switch between apps, slides, cameras, and videos without interrupting your presentation.',
+  ogDescription: 'Windows presentation software for source switching, PowerPoint control, and seamless screen switching through one window.',
   
   // Twitter / X Card Metadata
   twitterTitle: 'SwitchCast — Share Once. Switch Seamlessly.',
-  twitterDescription: 'Share one window. Switch between apps, slides, cameras, and videos without interrupting your presentation.',
+  twitterDescription: 'Windows presentation software for source switching, PowerPoint control, and seamless screen switching through one window.',
   
   ogImage: {
-    url: 'https://switchcast.wasmer.app/og-switchcast.png',
+    url: 'https://switchcast.jeiziproductions.com/og-switchcast.png',
     width: 1200,
     height: 630,
     type: 'image/png',
-    alt: 'SwitchCast — Screen Sharing for Meetings & Webinars'
+    alt: 'SwitchCast — Windows Presentation & Screen Switching Software'
   },
   twitter: {
     card: 'summary_large_image' as const

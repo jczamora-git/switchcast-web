@@ -4,97 +4,117 @@ import releaseData from '../data/release.json';
 
 <section class="download-section" id="download" aria-labelledby="download-heading">
   <div class="site-container">
-    
+
     <div class="download-header">
       <div class="download-header-left">
-        <span class="editorial-tag">OFFICIAL RELEASE</span>
-        <h2 id="download-heading" class="download-title">Download SwitchCast for Windows</h2>
+        <span class="editorial-tag">OFFICIAL RELEASE · v{releaseData.version}</span>
+        <h2 id="download-heading" class="download-title">Get SwitchCast for Windows</h2>
       </div>
       <p class="download-subtitle">
-        Free, standalone, and ready in seconds. No account required, no remote telemetry.
+        Free, standalone, and offline-first. No account required, no remote telemetry.
       </p>
     </div>
 
-    <!-- Unified Editorial Download Container -->
+    <!-- Single Clear Download Container -->
     <div class="editorial-shell download-shell">
-      
-      <!-- Primary Action Row -->
-      <div class="download-hero-cell">
-        <a href={releaseData.downloadUrl} class="btn btn-primary btn-lg download-btn" download>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>Download for Windows</span>
-        </a>
 
-        <!-- Specs Line -->
+      <!-- Primary & Secondary Download Actions -->
+      <div class="download-hero-cell">
+        <div class="download-actions-row">
+          <a
+            href={releaseData.downloadUrl}
+            class="btn btn-primary btn-lg download-btn"
+            rel="noopener noreferrer"
+            aria-label={`Download SwitchCast v${releaseData.version} Windows Installer (${releaseData.packageSize})`}
+          >
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Installer</span>
+          </a>
+
+          {releaseData.portableDownloadUrl && (
+            <a
+              href={releaseData.portableDownloadUrl}
+              class="btn btn-secondary btn-lg download-portable-btn"
+              rel="noopener noreferrer"
+              aria-label={`Download SwitchCast v${releaseData.version} Portable ZIP (${releaseData.portableSize || 'Portable'})`}
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Portable ZIP</span>
+            </a>
+          )}
+        </div>
+
+        <!-- Accurate Release Metadata -->
         <div class="download-meta">
           <span>v{releaseData.version}</span>
-          <span class="meta-dot">·</span>
-          <span>Windows x64</span>
-          <span class="meta-dot">·</span>
-          <span>Setup Installer</span>
-          <span class="meta-dot">·</span>
-          <span>{releaseData.packageSize}</span>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>Windows 10/11 (x64)</span>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>Installer: {releaseData.packageSize}</span>
+          {releaseData.portableSize && (
+            <>
+              <span class="meta-dot" aria-hidden="true">·</span>
+              <span>Portable: {releaseData.portableSize}</span>
+            </>
+          )}
         </div>
 
-        {releaseData.portableDownloadUrl && (
-          <div class="portable-row">
-            <a href={releaseData.portableDownloadUrl} class="portable-link" download>
-              Prefer portable version? Download ZIP ({releaseData.portableSize || 'Portable'})
-            </a>
-          </div>
-        )}
+        <!-- Concise Installer vs Portable Explanation -->
+        <p class="download-guidance">
+          <strong>Installer</strong> (recommended) adds a Start Menu shortcut and clean upgrades.
+          <strong>Portable ZIP</strong> extracts to any folder and runs without installing.
+          <a href="/docs/getting-started/#installer-vs-portable" class="guidance-link">Compare options →</a>
+        </p>
       </div>
 
-      <!-- Quick 3-Step Setup Matrix (Horizontal Hairline Dividers) -->
-      <div class="download-steps-row">
-        <div class="setup-cell">
-          <span class="setup-num">01</span>
-          <div class="setup-body">
-            <span class="setup-title">Download</span>
-            <span class="setup-desc">Get the official Windows installer above</span>
-          </div>
-        </div>
-        <div class="setup-cell">
-          <span class="setup-num">02</span>
-          <div class="setup-body">
-            <span class="setup-title">Install</span>
-            <span class="setup-desc">Run setup wizard with one-click installation</span>
-          </div>
-        </div>
-        <div class="setup-cell">
-          <span class="setup-num">03</span>
-          <div class="setup-body">
-            <span class="setup-title">Present</span>
-            <span class="setup-desc">Launch SwitchCast and start your clean broadcast</span>
-          </div>
-        </div>
+      <!-- Compact Installation Guide Strip (replaces repetitive 3-card row) -->
+      <div class="download-guide-bar">
+        <span class="guide-text">
+          Quick start: run the downloaded package, launch SwitchCast, and share <code>SwitchCast Presentation Output</code>.
+        </span>
+        <a href="/docs/first-presentation/" class="guidance-link">
+          Installation &amp; First Presentation Guide →
+        </a>
       </div>
 
-      <!-- Download Footer Bar (Release Notes + SHA-256 Checksum) -->
+      <!-- Footer Bar: Release Links + SHA-256 Checksum -->
       <div class="download-footer-bar">
         <div class="footer-links">
           <a href={`/releases/${releaseData.releaseTag}/`} class="footer-link">
             v{releaseData.version} Release Notes
           </a>
-          <span class="link-sep">/</span>
+          <span class="link-sep" aria-hidden="true">/</span>
           <a href="/releases/" class="footer-link">
             All Releases →
           </a>
         </div>
 
-        <div class="checksum-group">
-          <span class="checksum-label">SHA-256:</span>
-          <code class="checksum-code" title={releaseData.sha256}>
-            {releaseData.sha256.slice(0, 10)}...{releaseData.sha256.slice(-8)}
-          </code>
-          <button type="button" class="checksum-copy-btn" id="copyHashBtn" data-hash={releaseData.sha256} aria-label="Copy SHA-256 Checksum">
-            <span id="copyHashLabel">Copy</span>
-          </button>
-        </div>
+        {releaseData.sha256 && (
+          <div class="checksum-group">
+            <span class="checksum-label">Installer SHA-256:</span>
+            <code class="checksum-code" title={releaseData.sha256}>
+              {releaseData.sha256.slice(0, 10)}...{releaseData.sha256.slice(-8)}
+            </code>
+            <button
+              type="button"
+              class="checksum-copy-btn"
+              id="copyHashBtn"
+              data-hash={releaseData.sha256}
+              aria-label="Copy installer SHA-256 checksum to clipboard"
+            >
+              Copy
+            </button>
+            <span class="sr-only" id="copyHashStatus" aria-live="polite"></span>
+          </div>
+        )}
       </div>
 
     </div>
@@ -104,39 +124,40 @@ import releaseData from '../data/release.json';
 
 <style>
   .download-section {
-    padding: 6rem 0;
+    padding: 4.25rem 0 4.75rem;
     position: relative;
     background: var(--sc-bg-primary);
+    scroll-margin-top: 96px;
   }
 
   .download-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    margin-bottom: 2.25rem;
-    gap: 2rem;
+    margin-bottom: 1.75rem;
+    gap: 1.5rem;
     flex-wrap: wrap;
     border-bottom: 1px solid var(--sc-border-base);
-    padding-bottom: 1.5rem;
+    padding-bottom: 1.25rem;
   }
 
   .download-title {
-    font-size: 2rem;
+    font-size: clamp(1.75rem, 3vw, 2.1rem);
     font-weight: 700;
     color: var(--sc-text-primary);
     letter-spacing: -0.025em;
-    margin: 0.5rem 0 0 0;
+    margin: 0.45rem 0 0 0;
   }
 
   .download-subtitle {
-    max-width: 480px;
-    font-size: 0.95rem;
-    line-height: 1.6;
+    max-width: 440px;
+    font-size: 0.94rem;
+    line-height: 1.55;
     color: var(--sc-text-secondary);
     margin: 0;
   }
 
-  /* Unified Editorial Download Shell */
+  /* Compact Download Container */
   .download-shell {
     border: 1px solid var(--sc-border-base);
     border-radius: var(--radius-sm);
@@ -145,115 +166,114 @@ import releaseData from '../data/release.json';
   }
 
   .download-hero-cell {
-    padding: 3.5rem 2rem 2.5rem 2rem;
+    padding: 2.5rem 2rem 2rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    border-bottom: 1px solid var(--sc-border-base);
-    background: rgba(18, 18, 22, 0.4);
+    border-bottom: 1px solid var(--sc-border-subtle);
+    background: rgba(18, 18, 22, 0.45);
   }
 
-  .download-btn {
-    padding: 0.95rem 2.75rem;
-    font-size: 1.05rem;
-    margin-bottom: 1.25rem;
+  .download-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .download-btn,
+  .download-portable-btn {
+    min-width: 220px;
+    padding: 0.85rem 1.75rem;
+    font-size: 0.98rem;
   }
 
   .download-meta {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem;
+    justify-content: center;
+    gap: 0.55rem;
     font-family: var(--font-mono);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     color: var(--sc-text-secondary);
+    margin-bottom: 0.85rem;
   }
 
   .meta-dot {
-    color: var(--sc-border-base);
+    color: var(--sc-text-tertiary);
+    opacity: 0.6;
   }
 
-  .portable-row {
-    margin-top: 1rem;
-  }
-
-  .portable-link {
-    font-size: 0.82rem;
+  .download-guidance {
+    max-width: 660px;
+    font-size: 0.85rem;
+    line-height: 1.55;
     color: var(--sc-text-secondary);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-color: rgba(255, 255, 255, 0.2);
-    transition: color 0.15s ease;
+    margin: 0;
   }
 
-  .portable-link:hover {
-    color: var(--sc-accent-coral);
-    text-decoration-color: var(--sc-accent-coral);
-  }
-
-  /* 3-Step Setup Row with Hairline Dividers */
-  .download-steps-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-bottom: 1px solid var(--sc-border-base);
-  }
-
-  .setup-cell {
-    padding: 1.5rem 2rem;
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    border-right: 1px solid var(--sc-border-base);
-    background: rgba(14, 14, 18, 0.3);
-  }
-
-  .setup-cell:last-child {
-    border-right: none;
-  }
-
-  .setup-num {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--sc-accent-coral);
-    flex-shrink: 0;
-    margin-top: 0.1rem;
-  }
-
-  .setup-body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
-  .setup-title {
-    font-size: 0.9rem;
-    font-weight: 700;
+  .download-guidance strong {
     color: var(--sc-text-primary);
+    font-weight: 600;
   }
 
-  .setup-desc {
-    font-size: 0.82rem;
+  .guidance-link {
+    color: var(--sc-accent);
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(255, 122, 89, 0.4);
+  }
+
+  .guidance-link:hover {
+    color: var(--sc-accent-hover);
+    text-decoration-color: var(--sc-accent-hover);
+  }
+
+  /* Single-line Quick Setup Strip */
+  .download-guide-bar {
+    padding: 0.95rem 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1.25rem;
+    border-bottom: 1px solid var(--sc-border-subtle);
+    background: rgba(14, 14, 19, 0.4);
+    font-size: 0.84rem;
     color: var(--sc-text-secondary);
-    line-height: 1.4;
+  }
+
+  .guide-text code {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    color: var(--sc-text-primary);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.1rem 0.35rem;
+    border-radius: 3px;
   }
 
   /* Footer Bar */
   .download-footer-bar {
-    padding: 1.25rem 2rem;
+    padding: 1rem 1.75rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 0.85rem 1.25rem;
     background: #0d0d12;
   }
 
   .footer-links {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    font-size: 0.85rem;
+    gap: 0.65rem;
+    font-size: 0.84rem;
   }
 
   .footer-link {
@@ -262,19 +282,21 @@ import releaseData from '../data/release.json';
   }
 
   .footer-link:hover {
-    color: var(--sc-accent-coral);
+    color: var(--sc-accent);
   }
 
   .link-sep {
-    color: var(--sc-border-base);
+    color: var(--sc-text-tertiary);
+    opacity: 0.5;
   }
 
   .checksum-group {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: var(--sc-text-tertiary);
   }
 
@@ -292,77 +314,118 @@ import releaseData from '../data/release.json';
     color: var(--sc-text-secondary);
     font-family: var(--font-mono);
     font-size: 0.7rem;
-    padding: 0.18rem 0.5rem;
+    font-weight: 600;
+    padding: 0.2rem 0.55rem;
     border-radius: 3px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: border-color 0.2s ease, color 0.2s ease;
   }
 
   .checksum-copy-btn:hover {
     color: #ffffff;
-    border-color: var(--sc-accent-coral);
+    border-color: var(--sc-accent);
   }
 
-  @media (max-width: 840px) {
-    .download-steps-row {
-      grid-template-columns: 1fr;
-    }
+  .checksum-copy-btn:focus-visible {
+    outline: 2px solid var(--sc-accent);
+    outline-offset: 2px;
+  }
 
-    .setup-cell {
-      border-right: none;
-      border-bottom: 1px solid var(--sc-border-base);
-    }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
-    .setup-cell:last-child {
-      border-bottom: none;
-    }
-
+  @media (max-width: 720px) {
+    .download-guide-bar,
     .download-footer-bar {
       flex-direction: column;
       align-items: flex-start;
-      gap: 1rem;
+      padding: 1rem 1.25rem;
     }
   }
 
   @media (max-width: 640px) {
     .download-section {
-      padding: 4rem 0;
+      padding: 3.25rem 0 3.75rem;
     }
 
     .download-hero-cell {
-      padding: 2.5rem 1.25rem 2rem 1.25rem;
+      padding: 2rem 1.25rem 1.75rem;
     }
 
-    .download-btn {
+    .download-actions-row {
+      flex-direction: column;
       width: 100%;
     }
 
-    .download-meta {
-      font-size: 0.75rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .setup-cell {
-      padding: 1.25rem 1.25rem;
+    .download-btn,
+    .download-portable-btn {
+      width: 100%;
+      min-width: 0;
     }
   }
 </style>
 
 <script>
-  const copyBtn = document.getElementById('copyHashBtn');
-  const copyLabel = document.getElementById('copyHashLabel');
+  const copyBtn = document.getElementById('copyHashBtn') as HTMLButtonElement | null;
+  const copyStatus = document.getElementById('copyHashStatus');
 
-  if (copyBtn && copyLabel) {
+  if (copyBtn) {
+    let resetTimer: number | undefined;
+
+    const showResult = (label: string, announcement: string) => {
+      copyBtn.textContent = label;
+      if (copyStatus) copyStatus.textContent = announcement;
+      if (resetTimer) window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        copyBtn.textContent = 'Copy';
+        if (copyStatus) copyStatus.textContent = '';
+      }, 2200);
+    };
+
+    const fallbackCopy = (text: string) => {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        return document.execCommand('copy');
+      } catch {
+        return false;
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    };
+
     copyBtn.addEventListener('click', () => {
       const hash = copyBtn.getAttribute('data-hash');
-      if (hash && navigator.clipboard) {
-        navigator.clipboard.writeText(hash).then(() => {
-          copyLabel.textContent = 'Copied';
-          setTimeout(() => {
-            copyLabel.textContent = 'Copy';
-          }, 2000);
-        });
+      if (!hash) return;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(hash)
+          .then(() => showResult('Copied', 'SHA-256 checksum copied to clipboard.'))
+          .catch(() => {
+            showResult(
+              fallbackCopy(hash) ? 'Copied' : 'Failed',
+              'Checksum copy attempted.'
+            );
+          });
+      } else {
+        showResult(
+          fallbackCopy(hash) ? 'Copied' : 'Failed',
+          'Checksum copy attempted.'
+        );
       }
     });
   }

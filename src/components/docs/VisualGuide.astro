@@ -1,0 +1,43 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  minVersion?: string;
+  label?: string;
+}
+
+const {
+  src,
+  alt,
+  caption,
+  width,
+  height,
+  minVersion,
+  label = 'Conceptual Diagram'
+} = Astro.props;
+---
+
+<figure
+  class="visual-guide"
+  data-visual-min-version={minVersion || undefined}
+>
+  <div class="visual-guide-frame" style={`aspect-ratio: ${width} / ${height};`}>
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <figcaption class="visual-guide-caption">
+    <span>{caption}</span>
+    <span class="visual-guide-tag">
+      {minVersion ? `${label} · v${minVersion}+` : label}
+    </span>
+  </figcaption>
+</figure>

@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "reviewedVersions": [
+    "1.6.0",
+    "1.5.5",
+    "1.5.0",
+    "1.4.0",
+    "1.3.0",
+    "1.2.1",
+    "1.2.0",
+    "1.1.0",
+    "1.0.0"
+  ],
+  "features": [
+    {
+      "id": "core-capture",
+      "name": "Window & Monitor Capture + Presentation Output",
+      "introducedIn": "1.0.0",
+      "modifiedIn": ["1.2.1", "1.5.0"],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/sources-and-output/",
+      "releaseNotesTag": "v1.0.0",
+      "notes": "Core single-window Presentation Output, Pause/Freeze, and Blackout shipped in v1.0.0. Media activation was refined in v1.2.1 and the zero-copy GPU pipeline shipped in v1.5.0."
+    },
+    {
+      "id": "presenter-dock-legacy",
+      "name": "Floating Presenter Dock",
+      "introducedIn": "1.0.0",
+      "modifiedIn": ["1.2.0", "1.2.1", "1.4.0", "1.5.5"],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/presenter-controls/",
+      "releaseNotesTag": "v1.0.0",
+      "notes": "Original compact dock launched in v1.0.0 and was redesigned into the modular SwitchDeck workspace in v1.5.5."
+    },
+    {
+      "id": "global-shortcuts",
+      "name": "Global Keyboard Shortcuts",
+      "introducedIn": "1.0.0",
+      "modifiedIn": ["1.5.5", "1.6.0"],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/shortcuts/",
+      "releaseNotesTag": "v1.0.0",
+      "notes": "Earlier release notes (v1.0.0–v1.2.0) referenced direct source hotkeys 1–5; verified v1.6.0 code defaults register Sources 1–3 plus Ctrl+Shift+A."
+    },
+    {
+      "id": "image-video-sources",
+      "name": "Image & Video Sources",
+      "introducedIn": "1.1.0",
+      "modifiedIn": ["1.2.0", "1.2.1"],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/sources-and-output/",
+      "releaseNotesTag": "v1.1.0",
+      "notes": "Direct local image and video playback inside Presentation Output arrived in v1.1.0, with seek/audio refinements in v1.2.0."
+    },
+    {
+      "id": "fullscreen-output",
+      "name": "Dock-Controlled Fullscreen Output",
+      "introducedIn": "1.2.0",
+      "modifiedIn": ["1.3.0"],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/sources-and-output/#fullscreen",
+      "releaseNotesTag": "v1.2.0",
+      "notes": "Borderless fullscreen toggling from the Presenter Dock arrived in v1.2.0; automatic fullscreen on external displays arrived in v1.3.0."
+    },
+    {
+      "id": "powerpoint-sources",
+      "name": "PowerPoint Slide Decks & Live Slideshow",
+      "introducedIn": "1.3.0",
+      "modifiedIn": ["1.6.0"],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/powerpoint/",
+      "releaseNotesTag": "v1.3.0",
+      "notes": "Static .pptx decks and windowed live slideshow support arrived in v1.3.0. Dedicated Slide Control preview/live workspace was added in v1.6.0."
+    },
+    {
+      "id": "camera-sources",
+      "name": "Webcam & Camera Sources",
+      "introducedIn": "1.3.0",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/sources-and-output/#adding-sources",
+      "releaseNotesTag": "v1.3.0",
+      "notes": "Integrated webcam, USB capture card, and virtual camera sources were introduced in v1.3.0."
+    },
+    {
+      "id": "external-display-automation",
+      "name": "Smart External Display Automation",
+      "introducedIn": "1.3.0",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/sources-and-output/#external-displays",
+      "releaseNotesTag": "v1.3.0",
+      "notes": "Automatic external monitor/projector detection and optional auto-fullscreen were introduced in v1.3.0."
+    },
+    {
+      "id": "local-diagnostics",
+      "name": "Offline Diagnostics & Incident Logs",
+      "introducedIn": "1.3.0",
+      "modifiedIn": ["1.4.0", "1.5.5"],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/settings/#shortcuts-diagnostics",
+      "releaseNotesTag": "v1.3.0",
+      "notes": "Added in v1.3.0, relocated to Settings in v1.4.0, and expanded with session crash diagnostics in v1.5.5."
+    },
+    {
+      "id": "background-music",
+      "name": "Background Music & Playlists",
+      "introducedIn": "1.4.0",
+      "modifiedIn": ["1.5.5"],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/media-and-audio/",
+      "releaseNotesTag": "v1.4.0",
+      "notes": "Independent background music engine and custom playlists arrived in v1.4.0; compact floating Music Player arrived in v1.5.5."
+    },
+    {
+      "id": "windows-installer",
+      "name": "Official Windows Setup Installer (.exe)",
+      "introducedIn": "1.5.0",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/getting-started/#installer-vs-portable",
+      "releaseNotesTag": "v1.5.0",
+      "notes": "Releases v1.0.0–v1.4.0 shipped only as portable ZIP archives. The Setup Installer (.exe) began in v1.5.0."
+    },
+    {
+      "id": "adaptive-rendering",
+      "name": "Adaptive Rendering & Live Performance Monitor",
+      "introducedIn": "1.5.0",
+      "modifiedIn": ["1.5.5"],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/settings/#performance-rendering",
+      "releaseNotesTag": "v1.5.0",
+      "notes": "Auto / Prefer Hardware / Compatibility Mode (WARP) and Settings performance telemetry arrived in v1.5.0."
+    },
+    {
+      "id": "switchdeck-redesign",
+      "name": "Modular SwitchDeck Workspace (Collapsible Groups & Auto-Hide)",
+      "introducedIn": "1.5.5",
+      "modifiedIn": ["1.6.0"],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/presenter-controls/",
+      "releaseNotesTag": "v1.5.5",
+      "notes": "Collapsible Presentation/Tools/Navigation groups and the top-edge hover reveal handle were introduced in v1.5.5. Region Zoom integration was added in v1.6.0."
+    },
+    {
+      "id": "live-annotations",
+      "name": "Live Desktop Annotation Overlay (Drawing Tools)",
+      "introducedIn": "1.5.5",
+      "modifiedIn": ["1.6.0"],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/annotations/",
+      "releaseNotesTag": "v1.5.5",
+      "notes": "Capture-excluded drawing overlay with Pointer/Draw tools arrived in v1.5.5; synchronized scaling with Region Zoom arrived in v1.6.0."
+    },
+    {
+      "id": "floating-music-player",
+      "name": "Compact Floating Music Player",
+      "introducedIn": "1.5.5",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/media-and-audio/#floating-music-player",
+      "releaseNotesTag": "v1.5.5",
+      "notes": "Fixed 360 × 420 DIP always-on-top Music Player window with in-window playlist view was introduced in v1.5.5."
+    },
+    {
+      "id": "source-rack",
+      "name": "Visual Source Rack & Categorized Add Source Dialog",
+      "introducedIn": "1.6.0",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/sources-and-output/#source-rack",
+      "releaseNotesTag": "v1.6.0",
+      "notes": "Replaced the earlier Sources catalog list with a 2–6 column thumbnail Source Rack and categorized Add Source dialog in v1.6.0."
+    },
+    {
+      "id": "powerpoint-slide-control",
+      "name": "PowerPoint Slide Control Workspace (Preview vs Live)",
+      "introducedIn": "1.6.0",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/powerpoint/",
+      "releaseNotesTag": "v1.6.0",
+      "notes": "Dedicated sidebar Slide Control page with thumbnail filmstrip, independent Preview/Live state, and Take Slide button arrived in v1.6.0."
+    },
+    {
+      "id": "region-zoom",
+      "name": "Region Zoom & Application-Scoped Overlay",
+      "introducedIn": "1.6.0",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/region-zoom/",
+      "releaseNotesTag": "v1.6.0",
+      "notes": "Floating Region Zoom toolbar, interactive selection handles, passive click-through overlay, and synchronized annotation scaling arrived in v1.6.0."
+    },
+    {
+      "id": "presentation-cursor-toggle",
+      "name": "Presentation Cursor Toggle",
+      "introducedIn": "unknown",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/presenter-controls/#control-reference",
+      "releaseNotesTag": null,
+      "notes": "Present in SwitchCast v1.6.0 SwitchDeck controls; exact introduction release is not explicitly stated in official release notes."
+    },
+    {
+      "id": "hotkey-draw-mode",
+      "name": "Global Draw Mode Shortcut (Ctrl+Shift+A)",
+      "introducedIn": "unknown",
+      "modifiedIn": [],
+      "deprecatedIn": null,
+      "removedIn": null,
+      "docPath": "/docs/shortcuts/#global-shortcuts",
+      "releaseNotesTag": null,
+      "notes": "Verified in v1.6.0 default hotkeys; exact introduction release (v1.5.5 vs v1.6.0) is not explicitly specified in published release notes."
+    }
+  ],
+  "docPages": {
+    "getting-started": {
+      "primaryFeatureId": null,
+      "changedIn": ["1.5.0", "1.6.0"],
+      "changeNote": "Setup Installer (.exe) started in v1.5.0. Slide Control and visual Source Rack UI labels reflect v1.6.0."
+    },
+    "first-presentation": {
+      "primaryFeatureId": null,
+      "changedIn": ["1.6.0"],
+      "changeNote": "Steps use v1.6.0 Add Source and Source Rack labels. Earlier versions use the Sources list with queue checkboxes."
+    },
+    "sources-and-output": {
+      "primaryFeatureId": "source-rack",
+      "changedIn": ["1.1.0", "1.2.0", "1.3.0", "1.6.0"],
+      "changeNote": "The visual Source Rack and categorized Add Source dialog apply to v1.6.0+. Core window/monitor capture exists since v1.0.0."
+    },
+    "powerpoint": {
+      "primaryFeatureId": "powerpoint-sources",
+      "changedIn": ["1.6.0"],
+      "changeNote": "PowerPoint decks arrived in v1.3.0. The dedicated Slide Control workspace with Preview vs Live filmstrip requires v1.6.0+."
+    },
+    "switching-modes": {
+      "primaryFeatureId": "core-capture",
+      "changedIn": ["1.2.1", "1.5.5"],
+      "changeNote": "Media source activation across switching modes improved in v1.2.1; mode selection lives in SwitchDeck."
+    },
+    "presenter-controls": {
+      "primaryFeatureId": "presenter-dock-legacy",
+      "changedIn": ["1.2.0", "1.2.1", "1.4.0", "1.5.5", "1.6.0"],
+      "changeNote": "Collapsible groups and top-edge auto-hide require v1.5.5+. Region Zoom toolbar button requires v1.6.0+."
+    },
+    "annotations": {
+      "primaryFeatureId": "live-annotations",
+      "changedIn": ["1.6.0"],
+      "changeNote": "Live desktop annotations arrived in v1.5.5. Synchronized scaling inside zoomed Presentation Output requires v1.6.0+."
+    },
+    "region-zoom": {
+      "primaryFeatureId": "region-zoom",
+      "changedIn": [],
+      "changeNote": null
+    },
+    "media-and-audio": {
+      "primaryFeatureId": "background-music",
+      "changedIn": ["1.5.5"],
+      "changeNote": "Background music playlists arrived in v1.4.0. The compact floating Music Player (360 × 420 DIPs) requires v1.5.5+."
+    },
+    "shortcuts": {
+      "primaryFeatureId": "global-shortcuts",
+      "changedIn": ["1.5.5", "1.6.0"],
+      "changeNote": "Default bindings verified for v1.6.0. Older versions may register different default subsets (e.g., Sources 1–5 noted in v1.0.0–v1.2.0)."
+    },
+    "settings": {
+      "primaryFeatureId": null,
+      "changedIn": ["1.3.0", "1.4.0", "1.5.0", "1.5.5"],
+      "changeNote": "Diagnostics moved to Settings in v1.4.0; Adaptive Rendering and Performance Telemetry arrived in v1.5.0."
+    },
+    "troubleshooting": {
+      "primaryFeatureId": null,
+      "changedIn": [],
+      "changeNote": null
+    },
+    "faq": {
+      "primaryFeatureId": null,
+      "changedIn": [],
+      "changeNote": null
+    },
+    "glossary": {
+      "primaryFeatureId": null,
+      "changedIn": [],
+      "changeNote": null
+    }
+  }
+}

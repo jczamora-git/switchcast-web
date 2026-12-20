@@ -6,13 +6,30 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const releasesDataPath = path.resolve(__dirname, '../src/data/releases.json');
 const singleReleaseDataPath = path.resolve(__dirname, '../src/data/release.json');
+const compatibilityRegistryPath = path.resolve(__dirname, '../src/data/feature-compatibility.json');
+const compatibilityStatusPath = path.resolve(__dirname, '../src/data/release-compatibility-status.json');
 
 const REPO_OWNER = 'jczamora-git';
 const REPO_NAME = 'SwitchCast';
-const GITHUB_API_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases`;
+const GITHUB_API_URL = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/releases?per_page=100`;
+const FETCH_TIMEOUT_MS = 10000;
 
 // Official concise user-facing highlights for each version
 const OFFICIAL_HIGHLIGHTS = {
+  '1.6.0': [
+    'Added a dedicated PowerPoint Slide Control workspace with independent preview and live output states.',
+    'Redesigned Sources into a visual Source Rack grid with adjustable 2-6 column density and a categorized Add Source dialog.',
+    'Added Region Zoom with a floating toolbar, interactive selection, and persistent application-scoped overlay.',
+    'Synchronized live drawing annotations and proportional stroke thickness with zoomed Presentation Output.',
+    'Improved window thumbnail capture using non-intrusive GDI captures and expanded zoom diagnostics.'
+  ],
+  '1.5.5': [
+    'Redesigned SwitchDeck (1080 DIPs) with collapsible groups, top-edge hover reveal, and non-stealing focus stability.',
+    'Added a capture-excluded live desktop annotation overlay with Pointer and Draw input modes.',
+    'Added a compact floating Music Player (360 x 420 DIPs) with persistent background playback and in-window playlists.',
+    'Fixed GPU presentation pipeline teardown, swapchain release sequencing, and UI dispatch deadlocks.',
+    'Lowered minimum window size to 1000 x 620 DIPs with responsive navigation and added session crash diagnostics.'
+  ],
   '1.5.0': [
     'Added automatic rendering optimization for different hardware configurations.',
     'Improved presentation performance and responsiveness when switching between sources.',
@@ -61,6 +78,8 @@ const OFFICIAL_HIGHLIGHTS = {
 };
 
 const OFFICIAL_SUMMARIES = {
+  '1.6.0': 'Interactive Presenter Workspace featuring a dedicated PowerPoint Slide Control view, visual Source Rack with categorized Add Source dialog, Region Zoom overlay, and synchronized drawing annotations.',
+  '1.5.5': 'Modular Presenter Workspace with the redesigned SwitchDeck dock, capture-excluded live desktop annotation overlay, compact floating Music Player, session crash diagnostics, and GPU pipeline stability fixes.',
   '1.5.0': 'Automatic rendering optimization for different hardware configurations, zero-copy frame pipeline, self-healing graphics recovery, and live performance monitoring in Settings.',
   '1.4.0': 'Background music playback with custom playlists, SwitchDeck audio controls, responsive queued-only source filtering, and dedicated incident diagnostics in Settings.',
   '1.3.0': 'PowerPoint slide decks and live slideshow support, USB webcam and camera sources, smart external display automation, and privacy-first local diagnostics.',
@@ -81,6 +100,91 @@ function formatBytes(bytes) {
     return `${(bytes / 1024).toFixed(1)} KB`;
   }
   return `${bytes} B`;
+}
+
+function stripInlineMarkdown(text) {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function extractSummaryFromBody(body, version) {
+  if (!body || typeof body !== 'string') return null;
+  const overviewMatch = body.match(/##+\s+Overview\s*\r?\n+([\s\S]*?)(?:\r?\n---|\r?\n##|\s*$)/i);
+  if (overviewMatch) {
+    const firstParagraph = overviewMatch[1]
+      .split(/\r?\n\r?\n/)
+      .map(p => stripInlineMarkdown(p))
+      .find(p => p.length > 25 && !p.startsWith('#'));
+    if (firstParagraph) {
+      return firstParagraph.length > 220
+        ? `${firstParagraph.slice(0, 217).trim().replace(/[.,;:]$/, '')}...`
+        : firstParagraph;
+    }
+  }
+  return `Official SwitchCast Windows release v${version}.`;
+}
+
+export function extractHighlightsFromBody(body) {
+  if (!body || typeof body !== 'string') return [];
+  const bullets = [];
+  let inSkippedSection = false;
+  for (const rawLine of body.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (/^##+\s+/.test(line)) {
+      inSkippedSection = /download|checksum|security|privacy|install|system requirement|creator|quality|known/i.test(line);
+      continue;
+    }
+    if (inSkippedSection || !/^[-*]\s+/.test(line)) continue;
+    const cleaned = stripInlineMarkdown(line.replace(/^[-*]\s+/, ''));
+    if (cleaned.length < 15 || cleaned.length > 180) continue;
+    if (/^SwitchCast-(Setup-)?v/i.test(cleaned)) continue;
+    bullets.push(cleaned);
+    if (bullets.length >= 5) break;
+  }
+  return bullets;
+}
+
+function hasValidLocalManifests() {
+  if (!fs.existsSync(releasesDataPath) || !fs.existsSync(singleReleaseDataPath)) {
+    return false;
+  }
+  try {
+    const releases = JSON.parse(fs.readFileSync(releasesDataPath, 'utf8'));
+    const latest = JSON.parse(fs.readFileSync(singleReleaseDataPath, 'utf8'));
+    return (
+      Array.isArray(releases) &&
+      releases.length > 0 &&
+      Boolean(latest?.version && latest?.downloadUrl && latest.downloadUrl.startsWith('https://github.com/'))
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function computeReleaseCompatibilityStatus(allReleases, registry) {
+  const reviewed = new Set((registry?.reviewedVersions || []).map(v => String(v).replace(/^v/i, '')));
+  const publishedStable = allReleases
+    .filter(r => r.published && !r.draft && !r.prerelease)
+    .map(r => String(r.version).replace(/^v/i, ''));
+  const unclassifiedVersions = publishedStable.filter(v => !reviewed.has(v));
+  const latestStable = allReleases.find(r => r.isLatest);
+  return {
+    latestPublishedVersion: latestStable?.version || publishedStable[0] || null,
+    knownReleaseVersions: publishedStable,
+    unclassifiedVersions,
+    lastSyncedAt: new Date().toISOString()
+  };
+}
+
+function writeJsonAtomic(filePath, data) {
+  const tmpPath = `${filePath}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2) + '\n', 'utf8');
+  fs.renameSync(tmpPath, filePath);
 }
 
 // Compare semantic versions (e.g. "1.5.0" vs "1.4.0") descending
@@ -121,7 +225,10 @@ async function resolveChecksumForBinary(binaryAsset, rAssets, fallbackSha = null
   // 2. Fetch remote .sha256 file if needed
   if (!sha256 && shaAsset?.browser_download_url) {
     try {
-      const shaResponse = await fetch(shaAsset.browser_download_url);
+      const shaResponse = await fetch(shaAsset.browser_download_url, {
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        headers: { 'User-Agent': 'SwitchCast-Website-Sync-Script' }
+      });
       if (shaResponse.ok) {
         const text = await shaResponse.text();
         const match = text.trim().split(/\s+/)[0];
@@ -147,7 +254,8 @@ async function resolveChecksumForBinary(binaryAsset, rAssets, fallbackSha = null
   };
 }
 
-async function syncReleases() {
+async function syncReleases(options = {}) {
+  const allowFallback = Boolean(options.allowFallback);
   console.log('==================================================');
   console.log('SWITCHCAST WEBSITE — RELEASE METADATA SYNC');
   console.log('==================================================\n');
@@ -175,6 +283,7 @@ async function syncReleases() {
 
   try {
     const response = await fetch(GITHUB_API_URL, {
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
       headers: {
         'User-Agent': 'SwitchCast-Website-Sync-Script',
         'Accept': 'application/vnd.github.v3+json'
@@ -182,7 +291,11 @@ async function syncReleases() {
     });
 
     if (!response.ok) {
-      throw new Error(`GitHub API responded with status ${response.status}: ${response.statusText}`);
+      const rateLimitRemaining = response.headers.get('x-ratelimit-remaining');
+      const rateLimitHint = (response.status === 403 || response.status === 429) && rateLimitRemaining === '0'
+        ? ' (GitHub API rate limit exceeded)'
+        : '';
+      throw new Error(`GitHub API responded with status ${response.status}: ${response.statusText}${rateLimitHint}`);
     }
 
     const fetchedReleases = await response.json();
@@ -191,7 +304,10 @@ async function syncReleases() {
     }
 
     // 2. Filter out drafts from GitHub
-    const validReleases = fetchedReleases.filter(r => !r.draft);
+    const validReleases = fetchedReleases.filter(r => !r.draft && r.tag_name);
+    if (validReleases.length === 0) {
+      throw new Error('GitHub API returned no published non-draft releases. Aborting to preserve existing local manifests.');
+    }
 
     // 3. Process GitHub releases
     const releasesByVersion = new Map();
@@ -251,8 +367,12 @@ async function syncReleases() {
         status = 'Initial Release';
       }
 
-      const highlights = OFFICIAL_HIGHLIGHTS[version] || existing.highlights || [];
-      const summary = OFFICIAL_SUMMARIES[version] || existing.summary || `Official SwitchCast Windows release ${tag}.`;
+      const extractedHighlights = extractHighlightsFromBody(r.body);
+      const highlights = OFFICIAL_HIGHLIGHTS[version]
+        || (Array.isArray(existing.highlights) && existing.highlights.length > 0 ? existing.highlights : extractedHighlights);
+      const summary = OFFICIAL_SUMMARIES[version]
+        || existing.summary
+        || extractSummaryFromBody(r.body, version);
 
       const assets = (r.assets || []).map(a => {
         let kind = 'other';
@@ -324,58 +444,82 @@ async function syncReleases() {
       rel.isLatest = false;
     }
     const latestStable = allReleases.find(r => r.published && r.downloadable && !r.prerelease);
-    if (latestStable) {
-      latestStable.isLatest = true;
-      latestStable.status = 'Latest Release';
+    if (!latestStable || !latestStable.package?.downloadUrl) {
+      throw new Error('No published stable downloadable release found in GitHub response. Aborting to preserve existing local manifests.');
     }
+    latestStable.isLatest = true;
+    latestStable.status = 'Latest Release';
 
-    // 7. Write centralized releases manifest (src/data/releases.json)
-    fs.writeFileSync(releasesDataPath, JSON.stringify(allReleases, null, 2) + '\n', 'utf8');
+    // 7. Write centralized releases manifest (src/data/releases.json) atomically
+    writeJsonAtomic(releasesDataPath, allReleases);
     console.log(`[SwitchCast Sync] Successfully written ${allReleases.length} releases to src/data/releases.json:`);
     for (const rel of allReleases) {
       console.log(`  - v${rel.version} (${rel.status}) | Downloadable: ${rel.downloadable} | Package: ${rel.package?.name || 'None'}${rel.portablePackage ? ` | Portable: ${rel.portablePackage.name}` : ''}`);
     }
 
-    // 8. Write synchronized latest release manifest (src/data/release.json)
-    if (latestStable && latestStable.package) {
-      const latestManifest = {
-        version: latestStable.version,
-        releaseTag: latestStable.tag,
-        releaseDate: latestStable.releaseDate,
-        filename: latestStable.package.name,
-        downloadUrl: latestStable.package.downloadUrl,
-        checksumUrl: latestStable.checksum?.downloadUrl || '',
-        sha256: latestStable.checksum?.sha256 || '',
-        releaseNotesUrl: latestStable.githubUrl || `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases/tag/${latestStable.tag}`,
-        allReleasesUrl: `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases`,
-        sourceRepoUrl: `https://github.com/${REPO_OWNER}/${REPO_NAME}`,
-        packageSize: latestStable.package.size,
-        packageSizeBytes: latestStable.package.sizeBytes,
-        platform: latestStable.package.platform,
-        architecture: latestStable.package.architecture,
-        packageType: latestStable.package.type,
-        minWindowsVersion: 'Windows 10 Build 17763 (version 1809) or later / Windows 11',
-        graphicsRequirement: 'Direct3D 11 compatible GPU or WARP software rasterizer',
-        dotnetRequirement: 'Self-Contained .NET 8 (Zero runtime installations required)',
-        portableFilename: latestStable.portablePackage?.name || null,
-        portableDownloadUrl: latestStable.portablePackage?.downloadUrl || null,
-        portableChecksumUrl: latestStable.portableChecksum?.downloadUrl || null,
-        portableSha256: latestStable.portableChecksum?.sha256 || null,
-        portableSize: latestStable.portablePackage?.size || null,
-        portableSizeBytes: latestStable.portablePackage?.sizeBytes || null
-      };
+    // 8. Write synchronized latest release manifest (src/data/release.json) atomically
+    const latestManifest = {
+      version: latestStable.version,
+      releaseTag: latestStable.tag,
+      publishedAt: latestStable.publishedAt || null,
+      releaseDate: latestStable.releaseDate,
+      filename: latestStable.package.name,
+      downloadUrl: latestStable.package.downloadUrl,
+      checksumUrl: latestStable.checksum?.downloadUrl || '',
+      sha256: latestStable.checksum?.sha256 || '',
+      releaseNotesUrl: latestStable.githubUrl || `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases/tag/${latestStable.tag}`,
+      allReleasesUrl: `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases`,
+      sourceRepoUrl: `https://github.com/${REPO_OWNER}/${REPO_NAME}`,
+      packageSize: latestStable.package.size,
+      packageSizeBytes: latestStable.package.sizeBytes,
+      platform: latestStable.package.platform,
+      architecture: latestStable.package.architecture,
+      packageType: latestStable.package.type,
+      minWindowsVersion: 'Windows 10 Build 17763 (version 1809) or later / Windows 11',
+      graphicsRequirement: 'Direct3D 11 compatible GPU or WARP software rasterizer',
+      dotnetRequirement: 'Self-Contained .NET 8 (Zero runtime installations required)',
+      portableFilename: latestStable.portablePackage?.name || null,
+      portableDownloadUrl: latestStable.portablePackage?.downloadUrl || null,
+      portableChecksumUrl: latestStable.portableChecksum?.downloadUrl || null,
+      portableSha256: latestStable.portableChecksum?.sha256 || null,
+      portableSize: latestStable.portablePackage?.size || null,
+      portableSizeBytes: latestStable.portablePackage?.sizeBytes || null
+    };
 
-      fs.writeFileSync(singleReleaseDataPath, JSON.stringify(latestManifest, null, 2) + '\n', 'utf8');
-      console.log(`[SwitchCast Sync] Successfully synchronized latest release (v${latestStable.version}) in src/data/release.json.`);
+    writeJsonAtomic(singleReleaseDataPath, latestManifest);
+    console.log(`[SwitchCast Sync] Successfully synchronized latest release (v${latestStable.version}) in src/data/release.json.`);
+
+    // 9. Track unclassified releases without modifying curated feature compatibility metadata
+    if (fs.existsSync(compatibilityRegistryPath)) {
+      try {
+        const registry = JSON.parse(fs.readFileSync(compatibilityRegistryPath, 'utf8'));
+        const compatStatus = computeReleaseCompatibilityStatus(allReleases, registry);
+        writeJsonAtomic(compatibilityStatusPath, compatStatus);
+        if (compatStatus.unclassifiedVersions.length > 0) {
+          console.warn(`[SwitchCast Sync] Note: ${compatStatus.unclassifiedVersions.length} release(s) need manual feature classification: ${compatStatus.unclassifiedVersions.map(v => `v${v}`).join(', ')}`);
+          console.warn('[SwitchCast Sync] Curated docs metadata in src/data/feature-compatibility.json was preserved unchanged.');
+        } else {
+          console.log('[SwitchCast Sync] All published stable releases are classified in feature-compatibility.json.');
+        }
+      } catch (compatErr) {
+        console.warn(`[SwitchCast Sync] Warning: Could not update release-compatibility-status.json: ${compatErr.message}`);
+      }
     }
 
     console.log('\nSUCCESS: Release synchronization complete.\n');
   } catch (error) {
+    if (allowFallback && hasValidLocalManifests()) {
+      console.warn(`[SwitchCast Sync] Warning: ${error.message}`);
+      console.warn('[SwitchCast Sync] Preserving existing valid local manifests (src/data/releases.json & src/data/release.json) so the build can continue safely.\n');
+      return;
+    }
     console.error(`[SwitchCast Sync] Error during sync: ${error.message}`);
+    console.error('[SwitchCast Sync] Existing local manifests were left unmodified.');
     process.exit(1);
   }
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  syncReleases();
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  const allowFallback = process.argv.includes('--allow-fallback');
+  syncReleases({ allowFallback });
 }

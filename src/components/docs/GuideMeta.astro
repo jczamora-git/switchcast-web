@@ -1,0 +1,34 @@
+---
+interface Props {
+  difficulty?: 'Beginner' | 'Intermediate' | 'Reference';
+  readTime?: string;
+}
+
+const { difficulty, readTime } = Astro.props;
+---
+
+{(difficulty || readTime) && (
+  <div class="guide-meta-strip">
+    {difficulty && (
+      <span class="guide-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 20h.01"></path>
+          <path d="M7 20v-4"></path>
+          <path d="M12 20v-8"></path>
+          <path d="M17 20V8"></path>
+          <path d="M22 4v16"></path>
+        </svg>
+        <span>{difficulty}</span>
+      </span>
+    )}
+    {readTime && (
+      <span class="guide-meta-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>{readTime}</span>
+      </span>
+    )}
+  </div>
+)}

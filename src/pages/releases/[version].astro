@@ -157,7 +157,7 @@ const breadcrumbSchema = {
             </div>
 
             <div class="download-banner-actions-group">
-              <a href={release.package.downloadUrl} class="btn btn-primary btn-lg banner-dl-btn" download>
+              <a href={release.package.downloadUrl} class="btn btn-primary btn-lg banner-dl-btn" rel="noopener noreferrer">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
@@ -167,7 +167,7 @@ const breadcrumbSchema = {
               </a>
 
               {release.portablePackage?.downloadUrl && (
-                <a href={release.portablePackage.downloadUrl} class="btn btn-secondary btn-lg banner-dl-btn banner-portable-btn" download>
+                <a href={release.portablePackage.downloadUrl} class="btn btn-secondary btn-lg banner-dl-btn banner-portable-btn" rel="noopener noreferrer">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>

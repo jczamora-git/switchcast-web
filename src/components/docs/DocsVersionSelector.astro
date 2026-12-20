@@ -1,0 +1,36 @@
+---
+import { getAvailableDocVersions } from '../../utils/compatibility';
+
+interface Props {
+  idSuffix?: string;
+}
+
+const { idSuffix = 'desktop' } = Astro.props;
+const versions = getAvailableDocVersions();
+const selectId = `sc-doc-version-${idSuffix}`;
+---
+
+<div class="docs-version-box" data-version-selector-wrap>
+  <label for={selectId} class="docs-version-label">SwitchCast Version</label>
+  <select
+    id={selectId}
+    class="docs-version-select"
+    data-doc-version-select
+    aria-label="Select installed SwitchCast application version"
+  >
+    {versions.map((v) => (
+      <option value={v.version} selected={v.isLatest}>
+        v{v.version}{v.isLatest ? ' (Latest)' : ''}
+      </option>
+    ))}
+  </select>
+  <p class="docs-version-hint" data-version-coverage-note>
+    Showing docs for the latest release.
+  </p>
+  <button
+    type="button"
+    class="docs-version-return"
+    data-version-return-btn
+    hidden
+  ></button>
+</div>
