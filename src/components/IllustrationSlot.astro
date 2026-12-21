@@ -4,10 +4,18 @@ import { ILLUSTRATION_SLOTS, type IllustrationSlotId } from '../data/illustratio
 interface Props {
   slot: IllustrationSlotId;
   loading?: 'eager' | 'lazy';
+  showCaption?: boolean;
+  caption?: string;
   class?: string;
 }
 
-const { slot, loading = 'lazy', class: className = '' } = Astro.props;
+const {
+  slot,
+  loading = 'lazy',
+  showCaption = true,
+  caption,
+  class: className = ''
+} = Astro.props;
 const config = ILLUSTRATION_SLOTS[slot];
 
 // Automatically detect future custom .webp artwork dropped into public/illustrations/
@@ -17,31 +25,46 @@ const expectedAssetKey = config.webpPath ? `/public${config.webpPath}` : null;
 const hasCustomWebp = Boolean(expectedAssetKey && expectedAssetKey in availableWebpAssets);
 
 const imageSrc = hasCustomWebp && config.webpPath ? config.webpPath : config.fallbackSvg;
+const resolvedCaption = caption ?? config.caption;
 ---
 
-<div class={`illustration-frame ${className}`} style={`aspect-ratio: ${config.width} / ${config.height};`}>
-  <img
-    src={imageSrc}
-    alt={config.alt}
-    width={config.width}
-    height={config.height}
-    loading={loading}
-    decoding={loading === 'eager' ? 'sync' : 'async'}
-    class="illustration-img"
-  />
-</div>
+<figure class={`illustration-frame ${className}`}>
+  <div class="illustration-viewport" style={`aspect-ratio: ${config.width} / ${config.height};`}>
+    <img
+      src={imageSrc}
+      alt={config.alt}
+      width={config.width}
+      height={config.height}
+      loading={loading}
+      decoding={loading === 'eager' ? 'sync' : 'async'}
+      fetchpriority={loading === 'eager' ? 'high' : undefined}
+      class="illustration-img"
+    />
+  </div>
+  {showCaption && resolvedCaption && (
+    <figcaption class="illustration-caption">{resolvedCaption}</figcaption>
+  )}
+</figure>
 
 <style>
   .illustration-frame {
     position: relative;
     width: 100%;
+    margin: 0;
     border-radius: var(--radius-sm);
     background: #09090d;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--sc-border-base);
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .illustration-viewport {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: #09090d;
   }
 
   .illustration-img {
@@ -49,20 +72,16 @@ const imageSrc = hasCustomWebp && config.webpPath ? config.webpPath : config.fal
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .illustration-frame:hover .illustration-img {
-    transform: scale(1.015);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .illustration-img {
-      transition: none;
-    }
-
-    .illustration-frame:hover .illustration-img {
-      transform: none;
-    }
+  .illustration-caption {
+    padding: 0.58rem 0.85rem;
+    border-top: 1px solid var(--sc-border-subtle);
+    background: #101118;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: var(--sc-text-tertiary);
+    text-align: left;
   }
 </style>

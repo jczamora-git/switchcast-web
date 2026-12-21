@@ -1,5 +1,6 @@
 /**
- * SwitchCast Documentation Center — Navigation, Metadata & Static Search Index
+ * SwitchCast Help Center — Navigation, Metadata & Static Search Index
+ * Written for everyday Windows presenters (teachers, speakers, students, event hosts).
  * Verified against SwitchCast desktop application v1.6.0.
  */
 
@@ -38,27 +39,27 @@ export const DOCS_CATEGORIES: DocCategory[] = [
       {
         slug: 'getting-started',
         path: '/docs/getting-started/',
-        title: 'Introduction, Download & Installation',
-        navLabel: 'Getting Started',
-        seoTitle: 'Getting Started — SwitchCast Docs',
-        description: 'Learn what SwitchCast does, choose the Windows Installer or Portable ZIP, install safely, and prepare your display for your first session.',
+        title: 'Install SwitchCast on Windows',
+        navLabel: 'Install SwitchCast',
+        seoTitle: 'Install SwitchCast on Windows — Help Center',
+        description: 'Learn what SwitchCast does, pick between the Installer and Portable ZIP, install safely on Windows 10 or 11, and get your screen ready.',
         category: 'Getting Started',
         difficulty: 'Beginner',
         readTime: '4 min read',
         popular: true,
         keywords: [
           'install', 'download', 'setup', 'installer', 'portable', 'zip', 'exe',
-          'windows 10', 'windows 11', 'x64', 'offline', 'local', 'smartscreen',
-          'checksum', 'sha256', 'requirements', 'uninstall', 'introduction', 'overview'
+          'windows 10', 'windows 11', 'offline', 'free', 'smartscreen', 'security',
+          'checksum', 'sha256', 'requirements', 'uninstall', 'introduction', 'overview', 'beginner'
         ],
         headings: [
-          { id: 'what-is-switchcast', text: 'What Is SwitchCast?' },
-          { id: 'one-output', text: 'How One Presentation Output Works' },
-          { id: 'system-requirements', text: 'Supported Windows Environments' },
+          { id: 'what-is-switchcast', text: 'What SwitchCast Does' },
+          { id: 'one-output', text: 'How the Two Windows Work' },
+          { id: 'system-requirements', text: 'What Your PC Needs' },
           { id: 'installer-vs-portable', text: 'Installer vs Portable ZIP' },
-          { id: 'download-and-install', text: 'Download & Install Step by Step' },
-          { id: 'initial-interface', text: 'Understanding the Main Window' },
-          { id: 'display-preparation', text: 'Basic Display Preparation' }
+          { id: 'download-and-install', text: 'How to Install Step by Step' },
+          { id: 'initial-interface', text: 'Quick Tour of the Main Window' },
+          { id: 'display-preparation', text: 'Get Your Screen Ready' }
         ]
       },
       {
@@ -66,288 +67,300 @@ export const DOCS_CATEGORIES: DocCategory[] = [
         path: '/docs/first-presentation/',
         title: 'Your First Presentation',
         navLabel: 'Your First Presentation',
-        seoTitle: 'Your First Presentation — SwitchCast Docs',
-        description: 'Follow a beginner-friendly 8-step walkthrough to add sources, open Presentation Output, switch smoothly, and run classroom, meeting, or projector sessions.',
+        seoTitle: 'Your First Presentation — SwitchCast Help',
+        description: 'Run your first SwitchCast presentation in 8 easy steps—from adding content to sharing cleanly in Zoom, Meet, Teams, or on a projector.',
         category: 'Getting Started',
         difficulty: 'Beginner',
         readTime: '5 min read',
         popular: true,
         keywords: [
           'first presentation', 'tutorial', 'beginner', 'quickstart', 'step by step',
-          'classroom', 'teaching', 'online meeting', 'zoom', 'google meet', 'teams',
-          'projector', 'start presenting', 'stop presenting', 'output window'
+          'classroom', 'teaching', 'teacher', 'student', 'online meeting', 'zoom',
+          'google meet', 'teams', 'projector', 'start presenting', 'stop presenting', 'output window'
         ],
         headings: [
           { id: 'before-you-begin', text: 'Before You Begin' },
-          { id: 'step-by-step', text: '8-Step First Presentation Walkthrough' },
-          { id: 'real-world-examples', text: 'Real-World Presentation Examples' },
-          { id: 'classroom-example', text: 'Classroom Teaching', depth: 3 },
+          { id: 'step-by-step', text: 'Run Your First Session in 8 Steps' },
+          { id: 'real-world-examples', text: 'Everyday Examples' },
+          { id: 'classroom-example', text: 'Teaching a Class', depth: 3 },
           { id: 'meeting-example', text: 'Online Meetings', depth: 3 },
-          { id: 'projector-example', text: 'Physical Events with a Projector', depth: 3 }
+          { id: 'projector-example', text: 'Events with a Projector', depth: 3 }
         ]
       }
     ]
   },
   {
-    id: 'core',
-    title: 'Core Workflows',
+    id: 'content',
+    title: 'Showing Content',
     items: [
       {
         slug: 'sources-and-output',
         path: '/docs/sources-and-output/',
-        title: 'Managing Sources & Presentation Output',
+        title: 'Manage Sources, Projectors & Screen Sharing',
         navLabel: 'Sources & Output',
-        seoTitle: 'Sources & Presentation Output — SwitchCast Docs',
-        description: 'Use the visual Source Rack, Add Source dialog, and Presentation Output window for Zoom, Google Meet, Microsoft Teams, and external projectors.',
-        category: 'Core Workflows',
+        seoTitle: 'Sources, Projectors & Sharing — SwitchCast Help',
+        description: 'Add apps, cameras, images, and videos to the Source Rack, connect SwitchCast to a projector, and share one clean window in Zoom, Meet, or Teams.',
+        category: 'Showing Content',
         difficulty: 'Beginner',
         readTime: '6 min read',
         popular: true,
         keywords: [
-          'sources', 'source rack', 'add source', 'application windows', 'displays',
-          'camera', 'webcam', 'video', 'image', 'pptx', 'formats', 'activate',
+          'sources', 'source rack', 'add source', 'application window', 'share window',
+          'display', 'monitor', 'camera', 'webcam', 'video', 'image', 'photo', 'pptx',
           'queue', 'thumbnail', 'rename', 'remove', 'presentation output', 'fullscreen',
-          'external display', 'projector', 'zoom', 'google meet', 'microsoft teams', 'standby'
+          'external display', 'projector', 'tv', 'zoom', 'google meet', 'microsoft teams', 'standby'
         ],
         headings: [
-          { id: 'what-is-a-source', text: 'What Is a Source?' },
+          { id: 'what-is-a-source', text: 'What a Source Is' },
           { id: 'source-rack', text: 'Using the Source Rack' },
-          { id: 'adding-sources', text: 'Adding Sources by Type' },
-          { id: 'managing-queue', text: 'Renaming, Inspecting & Removing Sources' },
-          { id: 'presentation-output', text: 'How Presentation Output Works' },
-          { id: 'meeting-apps', text: 'Sharing in Zoom, Meet & Teams' },
-          { id: 'external-displays', text: 'Using Projectors & External Displays' },
-          { id: 'fullscreen', text: 'Fullscreen Output & Standby' }
+          { id: 'adding-sources', text: 'Add Apps, Cameras, Images & Videos' },
+          { id: 'managing-queue', text: 'Rename, Inspect & Remove Items' },
+          { id: 'presentation-output', text: 'About Presentation Output' },
+          { id: 'meeting-apps', text: 'Share in Zoom, Meet & Teams' },
+          { id: 'external-displays', text: 'Connect to a Projector or TV' },
+          { id: 'fullscreen', text: 'Fullscreen & Standby Screen' }
         ]
       },
       {
         slug: 'powerpoint',
         path: '/docs/powerpoint/',
-        title: 'PowerPoint Slide Control',
-        navLabel: 'PowerPoint Slide Control',
-        seoTitle: 'PowerPoint Slide Control — SwitchCast Docs',
-        description: 'Import .pptx decks, use the Slide Control filmstrip, separate Preview from Live slides, and navigate static or live animated PowerPoint presentations.',
-        category: 'Core Workflows',
+        title: 'Show PowerPoint Slides',
+        navLabel: 'Show PowerPoint Slides',
+        seoTitle: 'How to Show PowerPoint — SwitchCast Help',
+        description: 'Learn how to add PowerPoint decks in SwitchCast, preview upcoming slides privately, and send them live on cue with Take Slide.',
+        category: 'Showing Content',
         difficulty: 'Beginner',
         readTime: '4 min read',
         popular: true,
         keywords: [
-          'powerpoint', 'pptx', 'slides', 'slide control', 'filmstrip', 'thumbnail',
-          'preview', 'live', 'take slide', 'next slide', 'previous slide',
-          'live controls', 'static deck', 'animated slideshow', 'multiple decks'
+          'powerpoint', 'pptx', 'slides', 'show powerpoint', 'slide control', 'filmstrip',
+          'thumbnail', 'preview', 'live', 'take slide', 'next slide', 'previous slide',
+          'animations', 'static deck', 'multiple decks', 'presentation'
         ],
         headings: [
-          { id: 'requirements', text: 'Requirements & Slide Modes' },
-          { id: 'importing-decks', text: 'Importing a PowerPoint Deck' },
-          { id: 'slide-control-workspace', text: 'Inside Slide Control' },
-          { id: 'preview-vs-live', text: 'Preview vs Live Slides' },
-          { id: 'taking-and-advancing', text: 'Taking & Advancing Slides' },
-          { id: 'multiple-decks', text: 'Switching Between Multiple Decks' }
+          { id: 'requirements', text: 'What You Need' },
+          { id: 'importing-decks', text: 'Add a PowerPoint Presentation' },
+          { id: 'slide-control-workspace', text: 'How Slide Control Works' },
+          { id: 'preview-vs-live', text: 'Preview Slides Privately' },
+          { id: 'taking-and-advancing', text: 'Send & Advance Slides' },
+          { id: 'multiple-decks', text: 'Use More Than One Deck' }
         ]
       },
       {
         slug: 'switching-modes',
         path: '/docs/switching-modes/',
-        title: 'Switching Modes',
+        title: 'Choose How Sources Switch',
         navLabel: 'Switching Modes',
-        seoTitle: 'Switching Modes — SwitchCast Docs',
-        description: 'Compare Live Only (L), Active + Live (A+L), and Active Only (A) switching modes and learn how each behaves for windows, displays, media, and slides.',
-        category: 'Core Workflows',
+        seoTitle: 'Choose How Sources Switch — SwitchCast Help',
+        description: 'Understand Live Only (L), Active + Live (A+L), and Active Only (A) so you can control when windows jump to the front or update your audience screen.',
+        category: 'Showing Content',
         difficulty: 'Intermediate',
         readTime: '4 min read',
         keywords: [
           'switching mode', 'switch mode', 'live only', 'active + live', 'active only',
-          'a+l', 'focus', 'window activation', 'stage', 'preview mode', 'settings mismatch'
+          'a+l', 'focus', 'bring to front', 'backstage', 'prepare privately'
         ],
         headings: [
           { id: 'mode-overview', text: 'The Three Switching Modes' },
           { id: 'live-only', text: 'Live Only (L)' },
           { id: 'active-and-live', text: 'Active + Live (A+L)' },
           { id: 'active-only', text: 'Active Only (A)' },
-          { id: 'behavior-by-source', text: 'Behavior by Source Type' },
-          { id: 'where-to-change', text: 'Where to Change Switching Mode' }
+          { id: 'behavior-by-source', text: 'What Happens for Each Source Type' },
+          { id: 'where-to-change', text: 'How to Change the Mode' }
         ]
       }
     ]
   },
   {
-    id: 'tools',
-    title: 'Presenter Tools',
+    id: 'controls',
+    title: 'Presentation Controls',
     items: [
       {
         slug: 'presenter-controls',
         path: '/docs/presenter-controls/',
-        title: 'SwitchDeck Presenter Controls',
+        title: 'Use SwitchDeck Controls (Pause & Blackout)',
         navLabel: 'SwitchDeck Controls',
-        seoTitle: 'SwitchDeck Presenter Controls — SwitchCast Docs',
-        description: 'Master the floating SwitchDeck toolbar: source switching, collapsible control groups, Freeze vs Blackout, contextual slide/video controls, and auto-hide.',
-        category: 'Presenter Tools',
+        seoTitle: 'SwitchDeck, Pause & Blackout — SwitchCast Help',
+        description: 'Use the floating SwitchDeck bar to switch sources, pause or blackout your presentation, hide controls out of the way, and end safely.',
+        category: 'Presentation Controls',
         difficulty: 'Beginner',
         readTime: '5 min read',
         popular: true,
         keywords: [
           'switchdeck', 'presenter dock', 'dock', 'floating bar', 'pause', 'freeze',
-          'blackout', 'privacy', 'cursor', 'fullscreen', 'auto hide', 'hover handle',
-          'stop presentation', 'confirmation', 'queued sources', 'tools group'
+          'blackout', 'black screen', 'break', 'privacy', 'cursor', 'fullscreen',
+          'auto hide', 'hide bar', 'stop presentation', 'controls'
         ],
         headings: [
-          { id: 'opening-switchdeck', text: 'Opening & Positioning SwitchDeck' },
-          { id: 'control-reference', text: 'Labeled Control Reference' },
+          { id: 'opening-switchdeck', text: 'Open the Floating Control Bar' },
+          { id: 'control-reference', text: 'What Every Button Does' },
           { id: 'freeze-vs-blackout', text: 'Pause/Freeze vs Blackout' },
-          { id: 'contextual-controls', text: 'PowerPoint & Video Dock Controls' },
-          { id: 'auto-hide', text: 'Auto-Hide & Top-Edge Reveal Handle' },
-          { id: 'closing-safely', text: 'Stopping & Closing SwitchDeck' }
+          { id: 'contextual-controls', text: 'Extra PowerPoint & Video Buttons' },
+          { id: 'auto-hide', text: 'Hide SwitchDeck During Your Talk' },
+          { id: 'closing-safely', text: 'Stop & Close Safely' }
         ]
       },
       {
         slug: 'annotations',
         path: '/docs/annotations/',
-        title: 'Live Drawing & Annotations',
-        navLabel: 'Drawing & Annotations',
-        seoTitle: 'Live Drawing & Annotations — SwitchCast Docs',
-        description: 'Draw directly on screen with Pencil, Ballpen, Highlighter, and Eraser tools, pick colors and stroke widths, clear strokes, and understand capture visibility.',
-        category: 'Presenter Tools',
+        title: 'Draw on Your Presentation',
+        navLabel: 'Draw on Screen',
+        seoTitle: 'Draw on Your Presentation — SwitchCast Help',
+        description: 'Circle, underline, and highlight live on your screen with Pencil, Ballpen, Highlighter, and Eraser tools without changing your original files.',
+        category: 'Presentation Controls',
         difficulty: 'Intermediate',
         readTime: '4 min read',
         keywords: [
-          'drawing', 'annotation', 'annotations', 'pencil', 'ballpen', 'highlighter',
-          'eraser', 'pointer mode', 'colors', 'stroke width', 'thickness', 'undo',
-          'redo', 'clear all', 'esc', 'ctrl+shift+a', 'wda_excludefromcapture', 'overlay'
+          'draw', 'drawing', 'annotation', 'annotations', 'pencil', 'ballpen', 'highlighter',
+          'eraser', 'pointer mode', 'colors', 'thickness', 'undo', 'redo', 'clear all',
+          'esc', 'ctrl+shift+a', 'highlight', 'circle', 'markup'
         ],
         headings: [
-          { id: 'opening-drawing-tools', text: 'Opening Drawing Tools' },
-          { id: 'tools-and-styles', text: 'Tools, Colors & Stroke Widths' },
-          { id: 'drawing-workflow', text: 'Drawing & Exiting Draw Mode' },
-          { id: 'undo-clear-persistence', text: 'Undo, Redo, Clear All & Persistence' },
-          { id: 'source-zoom-behavior', text: 'Behavior Across Sources & Region Zoom' },
-          { id: 'capture-visibility', text: 'Screen Capture Visibility Caveats' }
+          { id: 'opening-drawing-tools', text: 'Open Drawing Tools' },
+          { id: 'tools-and-styles', text: 'Drawing Tools & Colors' },
+          { id: 'drawing-workflow', text: 'How to Draw & Return to Clicking' },
+          { id: 'undo-clear-persistence', text: 'Undo, Clear & Closing' },
+          { id: 'source-zoom-behavior', text: 'Drawings Across Sources & Zoom' },
+          { id: 'capture-visibility', text: 'Important Screen-Sharing Note' }
         ]
       },
       {
         slug: 'region-zoom',
         path: '/docs/region-zoom/',
-        title: 'Region Zoom',
+        title: 'Zoom In on a Screen Area',
         navLabel: 'Region Zoom',
-        seoTitle: 'Region Zoom — SwitchCast Docs',
-        description: 'Magnify part of an application or screen during software demos using the Region Zoom toolbar, adjustable handles, lock mode, and click-through overlay.',
-        category: 'Presenter Tools',
+        seoTitle: 'Zoom In on a Screen Area — SwitchCast Help',
+        description: 'Use Region Zoom to magnify a small area of a spreadsheet, app, or document so your audience can read every detail clearly.',
+        category: 'Presentation Controls',
         difficulty: 'Intermediate',
         readTime: '4 min read',
         keywords: [
-          'region zoom', 'zoom', 'magnify', 'select region', 'edit region', 'lock',
-          'unlock', 'apply zoom', 'reset zoom', 'resize handles', 'click-through',
-          'software demo', 'small text', 'annotations', 'enter', 'esc'
+          'region zoom', 'zoom', 'magnify', 'enlarge', 'small text', 'select region',
+          'edit region', 'lock', 'unlock', 'apply zoom', 'reset zoom', 'demo', 'enter', 'esc'
         ],
         headings: [
           { id: 'what-is-region-zoom', text: 'What Region Zoom Does' },
-          { id: 'toolbar-reference', text: 'Region Zoom Toolbar Controls' },
-          { id: 'how-to-zoom', text: 'Selecting & Applying a Zoom Region' },
-          { id: 'passive-tracking', text: 'Lock, Click-Through & App Tracking' },
-          { id: 'zoom-with-annotations', text: 'Using Region Zoom with Drawings' },
-          { id: 'fallback-selector', text: 'Fallback Selector Window' }
+          { id: 'toolbar-reference', text: 'Toolbar Controls' },
+          { id: 'how-to-zoom', text: 'How to Zoom In Step by Step' },
+          { id: 'passive-tracking', text: 'Keep Working While Zoomed' },
+          { id: 'zoom-with-annotations', text: 'Zooming with Drawings' },
+          { id: 'fallback-selector', text: 'Zooming Slides, Cameras & Videos' }
         ]
-      },
+      }
+    ]
+  },
+  {
+    id: 'audio',
+    title: 'Audio & Media',
+    items: [
       {
         slug: 'media-and-audio',
         path: '/docs/media-and-audio/',
-        title: 'Music & Media Playback',
-        navLabel: 'Music & Media',
-        seoTitle: 'Music & Media Playback — SwitchCast Docs',
-        description: 'Import audio tracks, manage playlists, use the compact floating Music Player, control video playback, and share system audio in meeting apps.',
-        category: 'Presenter Tools',
+        title: 'Play Background Music & Videos',
+        navLabel: 'Music & Videos',
+        seoTitle: 'Background Music & Videos — SwitchCast Help',
+        description: 'Create background music playlists, use the compact Music Player, control video playback, and share sound in Zoom, Google Meet, or Microsoft Teams.',
+        category: 'Audio & Media',
         difficulty: 'Beginner',
         readTime: '4 min read',
         keywords: [
-          'music', 'audio', 'playlists', 'mp3', 'wav', 'flac', 'ogg', 'm4a', 'aac', 'wma',
-          'floating music player', 'volume', 'mute', 'shuffle', 'repeat', 'video playback',
-          'loop', 'seek', 'share system audio', 'playlists.json'
+          'music', 'audio', 'sound', 'playlists', 'walk-in music', 'mp3', 'wav', 'flac',
+          'ogg', 'm4a', 'aac', 'wma', 'music player', 'volume', 'mute', 'shuffle',
+          'repeat', 'video playback', 'loop', 'share sound', 'no sound'
         ],
         headings: [
-          { id: 'supported-formats', text: 'Supported Audio & Video Formats' },
-          { id: 'managing-playlists', text: 'Creating & Managing Playlists' },
-          { id: 'floating-music-player', text: 'Using the Floating Music Player' },
-          { id: 'video-playback', text: 'Controlling Presentation Videos' },
-          { id: 'music-vs-video-audio', text: 'Background Music vs Video Audio' },
-          { id: 'audio-routing-limits', text: 'Sharing Audio in Online Meetings' }
+          { id: 'supported-formats', text: 'Supported Audio & Video Files' },
+          { id: 'managing-playlists', text: 'Create & Manage Music Playlists' },
+          { id: 'floating-music-player', text: 'Use the Floating Music Player' },
+          { id: 'video-playback', text: 'Control Presentation Videos' },
+          { id: 'music-vs-video-audio', text: 'Background Music vs Video Sound' },
+          { id: 'audio-routing-limits', text: 'Share Sound in Online Meetings' }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'troubleshooting',
+    title: 'Troubleshooting',
+    items: [
+      {
+        slug: 'troubleshooting',
+        path: '/docs/troubleshooting/',
+        title: 'Fix Common Problems',
+        navLabel: 'Fix Common Problems',
+        seoTitle: 'Fix Common Problems — SwitchCast Help',
+        description: 'Plain-English fixes for missing windows, black screens, PowerPoint issues, projector setup, missing sound, video stuttering, and hotkeys.',
+        category: 'Troubleshooting',
+        difficulty: 'Reference',
+        readTime: '6 min read',
+        popular: true,
+        keywords: [
+          'troubleshooting', 'problem', 'fix', 'help', 'black screen', 'blank',
+          'window missing', 'window not found', 'minimized', 'powerpoint not showing',
+          'projector wrong screen', 'no sound', 'audio not playing', 'video stutter',
+          'switchdeck missing', 'hotkeys not working', 'slow', 'lag', 'download'
+        ],
+        headings: [
+          { id: 'window-not-appearing', text: 'Application Window Not Found' },
+          { id: 'black-or-blank', text: 'Screen Looks Black or Blank' },
+          { id: 'powerpoint-issues', text: 'PowerPoint Not Showing Properly' },
+          { id: 'projector-issues', text: 'Projector Showing the Wrong Screen' },
+          { id: 'audio-issues', text: 'Audience Cannot Hear Sound' },
+          { id: 'video-issues', text: 'Video Will Not Play Smoothly' },
+          { id: 'controls-not-appearing', text: 'SwitchDeck Controls Disappeared' },
+          { id: 'shortcuts-issues', text: 'Keyboard Shortcuts Not Working' },
+          { id: 'performance-issues', text: 'Output Feels Slow or Choppy' },
+          { id: 'download-issues', text: 'Cannot Find Your Downloaded File' }
         ]
       }
     ]
   },
   {
     id: 'reference',
-    title: 'Reference & Help',
+    title: 'Reference',
     items: [
       {
         slug: 'shortcuts',
         path: '/docs/shortcuts/',
         title: 'Keyboard Shortcuts',
         navLabel: 'Keyboard Shortcuts',
-        seoTitle: 'Keyboard Shortcuts — SwitchCast Docs',
-        description: 'Complete verified reference of all 11 default global SwitchCast shortcuts, context-specific keys, Settings lookup, and conflict behavior.',
-        category: 'Reference & Help',
+        seoTitle: 'Keyboard Shortcuts — SwitchCast Help',
+        description: 'Quick printable list of all 11 global SwitchCast keyboard shortcuts plus keys for Draw mode, Region Zoom, and fullscreen.',
+        category: 'Reference',
         difficulty: 'Reference',
         readTime: '2 min read',
         keywords: [
-          'keyboard shortcuts', 'hotkeys', 'ctrl+shift', 'global hotkeys', 'conflicts',
-          'reset to defaults', 'esc', 'enter', 'settings shortcuts'
+          'keyboard shortcuts', 'hotkeys', 'ctrl+shift', 'cheat sheet', 'conflicts',
+          'reset to defaults', 'esc', 'enter', 'keys'
         ],
         headings: [
-          { id: 'global-shortcuts', text: 'Default Global Shortcuts' },
-          { id: 'context-shortcuts', text: 'Context-Specific Keys' },
-          { id: 'enabling-and-conflicts', text: 'Viewing, Disabling & Conflicts' }
+          { id: 'global-shortcuts', text: 'Global Shortcuts' },
+          { id: 'context-shortcuts', text: 'Helpful Context Keys' },
+          { id: 'enabling-and-conflicts', text: 'Turning Off or Fixing Conflicts' }
         ]
       },
       {
         slug: 'settings',
         path: '/docs/settings/',
-        title: 'Settings & Customization',
-        navLabel: 'Settings',
-        seoTitle: 'Settings & Customization — SwitchCast Docs',
-        description: 'Reference for every verified option in SwitchCast Settings: General, Appearance, Window, Presenter, Shortcuts, Diagnostics & Logs, and Performance.',
-        category: 'Reference & Help',
+        title: 'Settings & Display Options',
+        navLabel: 'Settings & Options',
+        seoTitle: 'Settings & Display Options — SwitchCast Help',
+        description: 'Plain-language guide to SwitchCast Settings: themes, projector detection, floating controls, shortcuts, troubleshooting logs, and smooth display options.',
+        category: 'Reference',
         difficulty: 'Reference',
         readTime: '4 min read',
         keywords: [
-          'settings', 'general', 'appearance', 'theme', 'window', 'presenter',
-          'shortcuts', 'diagnostics', 'logs', 'performance', 'rendering mode',
-          'warp', 'direct3d', 'gpu presentation', 'telemetry', 'external display'
+          'settings', 'options', 'theme', 'dark mode', 'light mode', 'projector',
+          'external display', 'presenter', 'shortcuts', 'logs', 'diagnostics',
+          'performance', 'compatibility mode', 'where files are saved'
         ],
         headings: [
-          { id: 'general-appearance', text: 'General & Appearance' },
-          { id: 'window-preferences', text: 'Window Preferences' },
-          { id: 'presenter-settings', text: 'Presenter Controls & Display Detection' },
-          { id: 'shortcuts-diagnostics', text: 'Shortcuts, Diagnostics & Logs' },
-          { id: 'performance-rendering', text: 'Performance & Adaptive Rendering' },
-          { id: 'local-data-paths', text: 'Local Data & Log Storage Paths' }
-        ]
-      },
-      {
-        slug: 'troubleshooting',
-        path: '/docs/troubleshooting/',
-        title: 'Troubleshooting',
-        navLabel: 'Troubleshooting',
-        seoTitle: 'Troubleshooting — SwitchCast Docs',
-        description: 'Actionable solutions for black screens, missing windows, PowerPoint issues, projector layout, meeting audio, video playback, hotkeys, and performance.',
-        category: 'Reference & Help',
-        difficulty: 'Reference',
-        readTime: '6 min read',
-        popular: true,
-        keywords: [
-          'troubleshooting', 'problem', 'fix', 'black screen', 'blank', 'window missing',
-          'minimized', 'powerpoint', 'projector', 'audio', 'no sound', 'video',
-          'switchdeck missing', 'hotkeys not working', 'slow', 'lag', 'warp', 'download'
-        ],
-        headings: [
-          { id: 'window-not-appearing', text: 'Application Window Not Appearing' },
-          { id: 'black-or-blank', text: 'Source Showing Black or Blank Output' },
-          { id: 'powerpoint-issues', text: 'PowerPoint Not Displaying Correctly' },
-          { id: 'projector-issues', text: 'Projector Showing Wrong Output' },
-          { id: 'audio-issues', text: 'Audience Cannot Hear Audio' },
-          { id: 'video-issues', text: 'Video Playback Problems' },
-          { id: 'controls-not-appearing', text: 'Presenter Controls Not Appearing' },
-          { id: 'shortcuts-issues', text: 'Keyboard Shortcuts Not Responding' },
-          { id: 'performance-issues', text: 'Performance or Lag Issues' },
-          { id: 'download-issues', text: 'Problems Finding Downloaded Files' }
+          { id: 'general-appearance', text: 'Theme & App Info' },
+          { id: 'window-preferences', text: 'Window Size Memory' },
+          { id: 'presenter-settings', text: 'Presenter & Projector Options' },
+          { id: 'shortcuts-diagnostics', text: 'Shortcuts & Help Logs' },
+          { id: 'performance-rendering', text: 'Smooth Display Options' },
+          { id: 'local-data-paths', text: 'Where SwitchCast Saves Your Data' }
         ]
       },
       {
@@ -355,9 +368,9 @@ export const DOCS_CATEGORIES: DocCategory[] = [
         path: '/docs/faq/',
         title: 'Frequently Asked Questions',
         navLabel: 'FAQ',
-        seoTitle: 'FAQ — SwitchCast Docs',
-        description: 'Straightforward answers about pricing, offline privacy, projectors, Zoom/Google Meet/Teams, multiple PowerPoint decks, updates, and Installer vs Portable.',
-        category: 'Reference & Help',
+        seoTitle: 'FAQ — SwitchCast Help Center',
+        description: 'Straight answers about pricing, offline privacy, projectors, Zoom/Google Meet/Teams, multiple PowerPoint decks, and updating SwitchCast.',
+        category: 'Reference',
         difficulty: 'Reference',
         readTime: '3 min read',
         keywords: [
@@ -365,7 +378,7 @@ export const DOCS_CATEGORIES: DocCategory[] = [
           'google meet', 'teams', 'privacy', 'recording', 'upload', 'updates', 'installer', 'portable'
         ],
         headings: [
-          { id: 'general-faq', text: 'General & Privacy' },
+          { id: 'general-faq', text: 'Price & Privacy' },
           { id: 'presenting-faq', text: 'Presenting & Compatibility' },
           { id: 'downloads-faq', text: 'Downloads & Updates' }
         ]
@@ -373,21 +386,21 @@ export const DOCS_CATEGORIES: DocCategory[] = [
       {
         slug: 'glossary',
         path: '/docs/glossary/',
-        title: 'Glossary',
-        navLabel: 'Glossary',
-        seoTitle: 'Glossary — SwitchCast Docs',
-        description: 'Plain-language definitions of SwitchCast terms including Source, Presentation Output, Preview, Live, SwitchDeck, Freeze, Blackout, and Region Zoom.',
-        category: 'Reference & Help',
+        title: 'Terms & Definitions',
+        navLabel: 'Terms & Glossary',
+        seoTitle: 'Terms & Definitions — SwitchCast Help',
+        description: 'Simple explanations of SwitchCast words like Source, Source Rack, Presentation Output, Preview, Live, SwitchDeck, Freeze, and Blackout.',
+        category: 'Reference',
         difficulty: 'Reference',
         readTime: '3 min read',
         keywords: [
-          'glossary', 'terms', 'definitions', 'source', 'presentation output',
-          'preview', 'live', 'switchdeck', 'freeze', 'blackout', 'region zoom', 'warp'
+          'glossary', 'terms', 'definitions', 'meaning', 'source', 'presentation output',
+          'preview', 'live', 'switchdeck', 'freeze', 'blackout', 'region zoom'
         ],
         headings: [
-          { id: 'core-terms', text: 'Core Concepts' },
-          { id: 'presenter-tool-terms', text: 'Controls & Presenter Tools' },
-          { id: 'technical-terms', text: 'Technical Terms (Plain Language)' }
+          { id: 'core-terms', text: 'Everyday Terms' },
+          { id: 'presenter-tool-terms', text: 'Controls & Tools' },
+          { id: 'technical-terms', text: 'A Few Technical Words Explained' }
         ]
       }
     ]

@@ -9,112 +9,112 @@ import FeatureAvailability from '../../components/docs/FeatureAvailability.astro
 <DocsLayout
   slug="powerpoint"
   whatYouLearn={[
-    'How to import .pptx presentations into SwitchCast.',
-    'The difference between Static Slide Decks and PowerPoint Live (Animated) capture.',
-    'How to preview slides privately and send them live with Take Slide.',
-    'How to step forward/backward on air without losing your preview place.'
+    'How to add PowerPoint (.pptx) presentations to SwitchCast.',
+    'How to peek at upcoming slides privately before showing them.',
+    'How to send slides live with Take Slide or move forward and back.',
+    'How to switch between more than one PowerPoint deck.'
   ]}
   relatedSlugs={['sources-and-output', 'presenter-controls', 'annotations', 'troubleshooting']}
 >
-  <h2 id="requirements">Requirements &amp; Slide Modes</h2>
+  <h2 id="requirements">What You Need</h2>
   <FeatureAvailability featureId="powerpoint-sources" variant="inline" />
   <p>
-    SwitchCast supports <code>.pptx</code> PowerPoint files (legacy <code>.ppt</code> files are not supported). Microsoft PowerPoint desktop must be installed on your Windows computer because SwitchCast uses PowerPoint automation both to render slide thumbnails and to run live animated slideshows.
+    SwitchCast works with <code>.pptx</code> PowerPoint files (if you have an older <code>.ppt</code> file, open it in PowerPoint and save it as <code>.pptx</code> first). You need Microsoft PowerPoint installed on your Windows PC so SwitchCast can display your slides cleanly.
   </p>
-  <AdvancedDetails summary="Technical comparison: Static Slide Deck vs PowerPoint Live">
+  <AdvancedDetails summary="Static Slide Deck vs Live Animated Slideshow">
     <div class="docs-table-wrap">
       <table class="docs-table">
         <thead>
           <tr>
-            <th>Mode Badge</th>
-            <th>How It Works</th>
-            <th>When to Use It</th>
+            <th>Slide Mode</th>
+            <th>What It Does</th>
+            <th>When to Pick It</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Static Slide Deck</strong></td>
-            <td>SwitchCast renders each slide to a cached <code>.png</code> image stored locally in <code>%TEMP%\SwitchCast\PowerPointCache\</code> and displays them directly.</td>
-            <td>Fast, rock-solid slide switching with zero animation delays or PowerPoint window management.</td>
+            <td>Shows each slide as a crisp saved picture right inside SwitchCast.</td>
+            <td>Best for fast, worry-free slide changes with no animations.</td>
           </tr>
           <tr>
             <td><strong>PowerPoint Live (Animated)</strong></td>
-            <td>SwitchCast launches PowerPoint in windowed slideshow mode (so it does not hijack your external projector) and captures it through Windows Graphics Capture.</td>
-            <td>When your deck relies on PowerPoint animations, transitions, or embedded slideshow effects.</td>
+            <td>Runs your PowerPoint slideshow inside a small window and shares it live into SwitchCast.</td>
+            <td>Best when your deck uses click-by-click bullet animations or slide transitions.</td>
           </tr>
         </tbody>
       </table>
     </div>
   </AdvancedDetails>
 
-  <h2 id="importing-decks">Importing a PowerPoint Deck</h2>
+  <h2 id="importing-decks">Add a PowerPoint Presentation</h2>
   <ol class="doc-steps">
     <li>
       <div class="doc-step-body">
-        <div class="doc-step-title">Open Add Source from the Sources tab</div>
+        <div class="doc-step-title">Go to Sources and click Add Source</div>
         <p>Click <strong>Sources</strong> in the sidebar, then click <strong>Add Source</strong>.</p>
       </div>
     </li>
     <li>
       <div class="doc-step-body">
-        <div class="doc-step-title">Choose PowerPoint and import your file</div>
-        <p>Select <strong>PowerPoint</strong> from the category dropdown, click <strong>Import .pptx…</strong>, and pick your presentation file. Click <strong>Add to Queue</strong> if it is not already queued.</p>
-        <div class="doc-step-see"><strong>You should see:</strong> Your presentation card in the <strong>Source Rack</strong> with the type label <code>PowerPoint</code>.</div>
+        <div class="doc-step-title">Pick PowerPoint and select your file</div>
+        <p>Choose <strong>PowerPoint</strong> from the category dropdown, click <strong>Import .pptx…</strong>, select your presentation, and click <strong>Add to Queue</strong>.</p>
+        <div class="doc-step-see"><strong>What you should see:</strong> Your deck appears as a card in the <strong>Source Rack</strong> labeled <code>PowerPoint</code>.</div>
       </div>
     </li>
     <li>
       <div class="doc-step-body">
         <div class="doc-step-title">Open Slide Control</div>
-        <p>Click <strong>Slide Control</strong> in the left sidebar (located between <strong>Sources</strong> and <strong>Music &amp; Playlists</strong>).</p>
-        <div class="doc-step-see"><strong>You should see:</strong> The <strong>Slide Control</strong> workspace showing your deck selector, mode badge, Preview and Live panels, and the horizontal <strong>SLIDE FILMSTRIP</strong>.</div>
+        <p>Click <strong>Slide Control</strong> in the sidebar (right between <strong>Sources</strong> and <strong>Music &amp; Playlists</strong>).</p>
+        <div class="doc-step-see"><strong>What you should see:</strong> Your deck selector, the Preview and Live boxes, and a row of small slide pictures along the bottom called the <strong>SLIDE FILMSTRIP</strong>.</div>
       </div>
     </li>
   </ol>
 
-  <h2 id="slide-control-workspace">Inside Slide Control</h2>
+  <h2 id="slide-control-workspace">How Slide Control Works</h2>
   <FeatureAvailability featureId="powerpoint-slide-control" variant="inline" />
   <VisualGuide
     src="/illustrations/docs/powerpoint-preview-live.svg"
-    alt="Diagram showing Preview panel in coral, Take Slide arrow, Live Output panel in green, and horizontal Slide Filmstrip"
-    caption="Preview slides privately (coral) while your audience watches the Live slide (green). Click Take Slide when ready."
+    alt="Conceptual diagram showing Preview slide in orange, Take Slide button, Live slide in green, and horizontal slide strip"
+    caption="Peek at upcoming slides in orange while your audience keeps watching the green Live slide."
     width={680}
     height={320}
     minVersion="1.6.0"
   />
-  <p>The v1.6.0 <strong>Slide Control</strong> workspace separates what you are looking at from what the audience sees:</p>
+  <p>Everything in <strong>Slide Control</strong> keeps what you're looking at separate from what your audience sees:</p>
   <ul>
-    <li><strong>Deck selector:</strong> Dropdown at the top (<em>"Select PowerPoint deck…"</em>) lets you browse any imported deck without interrupting what is currently on air.</li>
-    <li><strong>SELECTED SLIDE (center panel):</strong> Outlined in SwitchCast orange. Shows the slide you clicked to preview, the counter (<code>Slide X of Y</code>), and the primary <strong>Take Slide</strong> button.</li>
-    <li><strong>LIVE OUTPUT (right panel):</strong> Shows the real status badge (<code>LIVE</code>, <code>LIVE ANIMATED</code>, <code>PAUSED</code>, <code>BLACKOUT</code>, <code>NON-PPT LIVE</code>, or <code>OFF AIR</code>) and the <strong>LIVE CONTROLS</strong> buttons: <strong>Previous Slide</strong> and <strong>Next Slide</strong>.</li>
-    <li><strong>SLIDE FILMSTRIP (bottom):</strong> Horizontal scrolling strip of 16:9 slide thumbnails. An <strong>orange border</strong> marks your <strong>Preview</strong> selection; a <strong>green LIVE badge</strong> marks the slide the audience currently sees.</li>
+    <li><strong>Deck dropdown:</strong> Pick any imported deck at the top without interrupting what's live.</li>
+    <li><strong>SELECTED SLIDE (orange border):</strong> Shows the slide you're peeking at privately, plus the big <strong>Take Slide</strong> button.</li>
+    <li><strong>LIVE OUTPUT (green border):</strong> Shows what the audience is actually seeing, plus <strong>Previous Slide</strong> and <strong>Next Slide</strong> buttons under <strong>LIVE CONTROLS</strong>.</li>
+    <li><strong>SLIDE FILMSTRIP (bottom row):</strong> Scroll through your slides. An <strong>orange border</strong> marks your preview; a <strong>green LIVE badge</strong> marks what's on screen for your audience.</li>
   </ul>
 
-  <h2 id="preview-vs-live">Preview vs Live Slides</h2>
+  <h2 id="preview-vs-live">Preview Slides Privately</h2>
   <p>
-    Previewing a slide never exposes it to your audience. Consider a common scenario during a talk:
+    Clicking a slide in the filmstrip never shows it to your audience until you say so. For example:
   </p>
   <p>
-    <em>Your audience is currently watching <strong>Slide 3</strong> (marked with the green <strong>LIVE</strong> badge in the filmstrip). Someone asks a question that relates to <strong>Slide 5</strong>. You click Slide 5 in the filmstrip to inspect it inside your orange <strong>SELECTED SLIDE</strong> preview panel. The audience still sees Slide 3. When you are ready, click <strong>Take Slide</strong>—Slide 5 immediately appears inside <code>SwitchCast Presentation Output</code>.</em>
+    <em>Your class is looking at <strong>Slide 3</strong> (marked green <strong>LIVE</strong>). A student asks about a chart on <strong>Slide 5</strong>. Click Slide 5 in the filmstrip to check it inside your orange preview box—your class still sees Slide 3. When you're ready, click <strong>Take Slide</strong> and Slide 5 appears on screen.</em>
   </p>
 
-  <h2 id="taking-and-advancing">Taking &amp; Advancing Slides</h2>
+  <h2 id="taking-and-advancing">Send &amp; Advance Slides</h2>
   <ul>
-    <li><strong>Jump to any previewed slide:</strong> Click the slide thumbnail in <strong>SLIDE FILMSTRIP</strong>, then click <strong>Take Slide</strong>. If that deck is already live, SwitchCast jumps directly to that slide; otherwise it starts or switches the presentation to that deck at the chosen slide.</li>
-    <li><strong>Step live without changing your preview:</strong> Use <strong>Previous Slide</strong> and <strong>Next Slide</strong> under <strong>LIVE CONTROLS</strong>. For a <strong>PowerPoint Live (Animated)</strong> deck, these buttons advance slide animations as well as slides.</li>
-    <li><strong>Advance while working in another app:</strong> When a PowerPoint deck is the active live source, <strong>SwitchDeck</strong> automatically shows a contextual slide row with <strong>Previous Slide</strong>, progress text (<code>Slide X of Y</code> or <code>PowerPoint Live</code>), and <strong>Next Slide</strong>.</li>
+    <li><strong>Jump straight to a slide:</strong> Click the slide in <strong>SLIDE FILMSTRIP</strong>, then click <strong>Take Slide</strong>.</li>
+    <li><strong>Step forward or back on air:</strong> Click <strong>Previous Slide</strong> or <strong>Next Slide</strong> under <strong>LIVE CONTROLS</strong>. Your preview selection stays right where you left it. For animated decks, these buttons also step through animations.</li>
+    <li><strong>Control slides while using another app:</strong> Whenever a PowerPoint deck is live, the floating <strong>SwitchDeck</strong> bar automatically shows <strong>Previous Slide</strong> and <strong>Next Slide</strong> buttons.</li>
   </ul>
 
-  <DocsCallout type="tip" title="Slide State Continuity">
+  <DocsCallout type="tip" title="Switch away and come right back">
     <p>
-      If you switch away from a PowerPoint deck to show a live browser window or video, then return to that deck later, SwitchCast remembers the slide index you were on so you can pick up right where you left off.
+      If you show a web browser or video in the middle of your talk and then switch back to your PowerPoint deck, SwitchCast remembers which slide you were on.
     </p>
   </DocsCallout>
 
-  <h2 id="multiple-decks">Switching Between Multiple Decks</h2>
+  <h2 id="multiple-decks">Use More Than One Deck</h2>
   <p>
-    You can import more than one <code>.pptx</code> deck into the <strong>Source Rack</strong>. While Deck A is live on air, use the <strong>Deck</strong> dropdown inside <strong>Slide Control</strong> to inspect slides in Deck B privately. When it is time to transition, select the slide you want from Deck B and click <strong>Take Slide</strong>—the audience output switches smoothly through the same shared window.
+    Running a panel or teaching back-to-back topics? Import all your <code>.pptx</code> decks ahead of time. While Deck A is live, pick Deck B in the <strong>Deck</strong> dropdown inside <strong>Slide Control</strong> to look through its slides privately. Click <strong>Take Slide</strong> whenever you're ready to switch over.
   </p>
   <p>
-    If no decks are imported yet, <strong>Slide Control</strong> displays a quick <strong>Go to Sources</strong> button so you can import your first presentation.
+    If you haven't added a deck yet, <strong>Slide Control</strong> gives you a <strong>Go to Sources</strong> button to get started.
   </p>
 </DocsLayout>

@@ -4,6 +4,132 @@ All notable changes to the SwitchCast website and its dedicated agent harness ar
 
 ---
 
+## [3.19.0] — 2026-12-21
+
+### Fixed (Full Mobile Responsiveness & iPhone Safari Compatibility)
+- **Root-Cause Mobile Overflow Fixes**:
+  - `src/components/TutorialSection.astro`: Made `.workflow-cta-row` stretch full-width and wrap `.btn` text at `<= 860px` (eliminated `338px` horizontal overflow on `320px` screens caused by `white-space: nowrap`).
+  - `src/components/DownloadSection.astro`: Enabled `flex-wrap: wrap` on `.footer-links`, dropped `white-space: nowrap` on `.guidance-link` at `<= 640px`, added `word-break: break-all` on `.checksum-code` (eliminated `323px` overflow on `320px`).
+  - `src/pages/releases/[version].astro`: Added `overflow-wrap: anywhere; word-break: break-word;` on `.notes-content :global(code)`, `.notes-content :global(a)`, and `.step-content code`; changed `.download-banner-info` from `min-width: 260px` to `min-width: 0`; enabled `white-space: normal` on `.banner-dl-btn` at `<= 640px`; added mobile padding to `.highlights-card`/`.instructions-card` and `-webkit-overflow-scrolling: touch` on `.code-block`/`.table-container` (eliminated `387px` mobile viewport expansion on `320px` and iPhone SE `375px`).
+  - `src/components/Hero.astro`: Wrapped `.hero-release-link` cleanly and removed absolute `::after` dots on `<= 640px` so wrapped spec items never dangle at line ends.
+- **iPhone Safari Compatibility (`BaseLayout.astro`, `global.css`, `Navbar.astro`, `docs.css`, `Footer.astro`)**:
+  - Added `viewport-fit=cover` to `<meta name="viewport">` (pinch-to-zoom preserved; no `user-scalable=no` or `maximum-scale=1`), `-webkit-text-size-adjust: 100%`, and `env(safe-area-inset-*)` padding/offsets on `.skip-link`, `.navbar-wrapper`, `.mobile-panel`, `.site-footer`, `scroll-padding-top`, and sticky Docs columns.
+  - Replaced bare `100vh` with `100dvh` fallbacks across `body`, `.mobile-panel`, `.docs-sidebar-col`, `.docs-toc-col`, `.docs-mobile-nav-body`, `.docs-search-results`, and releases pages; switched `body` from `overflow-x: hidden` to `overflow-x: clip`.
+  - Raised mobile computed font size to **`16px` (`1rem`)** on `.sidebar-filter-input`, `.docs-version-select`, and `.docs-search-input` (prevents iOS Safari auto-zoom on focus). Placed the `docs-version-select` media query after the base rule so it wins the cascade.
+  - Upgraded mobile touch targets to **`>= 44×44px`** across `.mobile-toggle`, `.mobile-close-btn`, `.mobile-nav-link`, `.btn`/`.btn-sm` (`<= 820px`), `.checksum-copy-btn`, `.hash-copy-btn` (`<= 820px`), `.footer-nav-link` (`<= 640px`), `.docs-quick-chip`, `.docs-jump-pill`, `.sidebar-link`, `.docs-mobile-toc-list .toc-link`, and `.archive-highlights-toggle summary`.
+  - Added `max-height` + `overflow-y: auto` + `overscroll-behavior: contain` on `.mobile-panel` and `.docs-mobile-nav-body` so drawers scroll cleanly on short/landscape screens.
+  - Updated `src/layouts/DocsLayout.astro` to auto-close `.docs-mobile-nav` and `.docs-mobile-toc` on article/anchor click and `Escape` key (returning focus to `<summary>`).
+- **Verification**:
+  - Headless Chromium CDP audit (emulated, not physical iPhone Safari/WebKit): **77/77** page/viewport checks (`320×568` to `1440×900` + `844×390` landscape) → `overflowCount: 0`, `expandedViewportCount: 0`, `smallInputCount: 0`, `smallTouchTargetCount: 0`, `missingViewportFit: 0`, `badZoomMeta: 0`; verified screenshots at `375`, `768`, `1440`.
+  - `npm run check`: **PASS (Code 0)** — 80 files, 0 errors, 0 warnings, 0 hints
+  - `npm run build`: **PASS (Code 0)** — 35 pages + 26-route `sitemap.xml` built in 2.13s
+  - `npm run seo:verify`: **1105 passed, 3 failed (Code 1)** — pre-existing modified `public/og-switchcast.png` is `1731×909` (`1028.0 KB`) instead of `1200×630` (`< 1MB`); all HTML/meta/canonical/JSON-LD/robots/sitemap checks passed
+  - `npm run test:compat`: **PASS (Code 0)** — 9/9 test suites passed
+  - `npm run test:releases`: **PASS (Code 0)** — 7/7 test suites passed
+
+---
+
+## [3.18.0] — 2026-12-21
+
+### Changed (Global Claude-Inspired Editorial Typography: Newsreader + Instrument Sans + JetBrains Mono)
+- **Self-Hosted OFL-1.1 WOFF2 Font System (`public/fonts/*`, `src/styles/global.css`, `src/layouts/BaseLayout.astro`)**:
+  - Replaced `Instrument Serif` + `Inter` with open-source variable fonts (zero proprietary Anthropic/StackMachine assets):
+    - **Display / Headings (`--font-display`)**: `Newsreader` (variable optical-size `6..72`, `wght 400..500`, normal `132 KB` + italic `147 KB`, `font-optical-sizing: auto`, `font-synthesis: none`)
+    - **Body / UI (`--font-body`, aliased `--font-sans`)**: `Instrument Sans` (variable `wght 400..600`, `30 KB`)
+    - **Monospace (`--font-mono`)**: `JetBrains Mono` (variable `wght 400..600`, `31 KB`)
+  - Updated `public/fonts/LICENSES.txt` with SIL OFL-1.1 citations and upstream repositories.
+  - Preloaded only `newsreader-latin-opsz-wght-normal.woff2` and `instrument-sans-latin-wght-normal.woff2` (italic loads on demand).
+- **Refined Global Weight & Scale Calibration**:
+  - Applied `Newsreader` (`400` on hero/page `h1` & footer wordmark; `450` on section headings, feature titles including `.toolkit-title`, docs titles/headings, and release headings) across `Hero.astro`, `ProductCapabilities.astro`, `PresenterControls.astro`, `TutorialSection.astro`, `DownloadSection.astro`, `Footer.astro`, `src/styles/docs.css`, `src/pages/releases/index.astro`, and `src/pages/releases/[version].astro`.
+  - Preserved all layouts, dark obsidian palette, coral accent `#ff795b`, 3-column Help Center, version selector, release system, SEO metadata, and paused AI Assistant state.
+- **Verification**:
+  - `npm run check`: **PASS (Code 0)** — 80 files, 0 errors, 0 warnings, 0 hints
+  - `npm run build`: **PASS (Code 0)** — 35 pages + 26-route `sitemap.xml` built in 3.91s
+  - `npm run seo:verify`: **PASS (Code 0)** — **1108/1108** checks passed
+  - Built `dist/` audit: 4 self-hosted OFL WOFF2 files + `LICENSES.txt`, 0 active Google Fonts / Instrument Serif / Space Grotesk references across production pages, 0 AI Assistant leaks, `dist/design-preview` absent
+
+---
+
+## [3.17.0] — 2026-12-21
+
+### Changed (StackMachine-Inspired 3-Column Docs Redesign & Global Self-Hosted Typography)
+- **Self-Hosted Editorial Typography System (`public/fonts/*`, `src/styles/global.css`, `src/layouts/BaseLayout.astro`)**:
+  - Inspected `https://docs.stackmachine.com/` CSS directly: verified it uses `Inter`, `IBM Plex Mono`, and proprietary trial display font `Season VF-TRIAL` (not copied).
+  - Self-hosted 4 SIL OFL-1.1 WOFF2 files (120 KB total) plus `public/fonts/LICENSES.txt`:
+    - **Display (`--font-display`)**: `Instrument Serif` (400 normal & italic, `font-synthesis: none`, zero faux bold)
+    - **Body / UI (`--font-sans`)**: `Inter` (400–700 variable)
+    - **Monospace (`--font-mono`)**: `JetBrains Mono` (400–600 variable)
+  - Eliminated all external Google Fonts CDN requests; added `<link rel="preload">` for `Instrument Serif` and `Inter`.
+  - Applied consistent typography across Homepage (`Hero`, `ProductOverview`, `ProductCapabilities`, `PresenterControls`, `TutorialSection`, `DownloadSection`, `Navbar`, `Footer`), Docs Center, and Releases pages (`releases/index.astro`, `releases/[version].astro`)—keeping small card titles, controls, buttons, and nav in crisp `Inter` (`600`) and major editorial headings in `Instrument Serif` (`400`).
+- **Three-Column Editorial Documentation Layout (`src/components/docs/DocsSidebar.astro`, `src/layouts/DocsLayout.astro`, `src/styles/docs.css`)**:
+  - Added live sidebar filter/search input (`data-sidebar-filter`) above the version selector inside both desktop sidebar and mobile drawer (auto-expands matching collapsible groups).
+  - Added collapsible mobile/tablet **"On this page"** TOC (`.docs-mobile-toc`) visible below `1180px`, complementing the desktop sticky right-hand TOC.
+  - Tuned 3-column grid (`1400px` shell, `256px` left sidebar, centered `790px` article column, `216px` sticky right TOC) with crisp `scroll-margin-top: 5.5rem` anchors so headings never hide under the sticky 60px header.
+- **Verification**:
+  - `npm run check`: **PASS (Code 0)** — 80 files, 0 errors, 0 warnings, 0 hints
+  - `npm run build`: **PASS (Code 0)** — 35 pages + 26-route `sitemap.xml` built in 2.08s
+  - `npm run seo:verify`: **PASS (Code 0)** — **1108/1108** checks passed
+  - `npm run test:compat`: **PASS (Code 0)** — 9/9 test suites passed
+  - `npm run test:releases`: **PASS (Code 0)** — 7/7 test suites passed
+  - Built `dist/` audit: 4 WOFF2 fonts + `LICENSES.txt` present, **0** external Google Fonts refs, **0** duplicate HTML IDs in `dist/docs/`, **0** broken `/docs/` links/anchors, **0** AI Assistant leaks, `dist/design-preview` absent
+  - Browser visual QA: **BLOCKED** (`DevToolsActivePort` unavailable)
+
+---
+
+## [3.16.0] — 2026-12-21
+
+### Changed (Documentation Center → User-Focused Windows Help Center)
+- **End-User Structure & Navigation (`src/data/docs.ts`, `src/pages/docs/index.astro`, `src/layouts/DocsLayout.astro`, `src/components/docs/DocsSidebar.astro`, `src/styles/docs.css`)**:
+  - Reorganized the 14 existing `/docs/*/` guides into 6 plain-English, task-oriented Help Center categories (**Getting Started**, **Showing Content**, **Presentation Controls**, **Audio & Media**, **Troubleshooting**, **Reference**) while preserving every canonical URL, anchor, and compatibility contract.
+  - Updated `/docs/` landing page with a welcoming headline (*"How can we help you present?"*), quick clickable search chips (*PowerPoint*, *Projector*, *Zoom & Teams*, *Blackout*, *No sound*, *Region Zoom*), a 3-step *New to SwitchCast?* starting path, category jump links, and a single clean directory list per category.
+  - Simplified Help Center chrome ("Help Center Home", "Help Center Menu", "In this guide", tightened troubleshooting card rows).
+- **Plain-English Guide Rewrites (`src/pages/docs/*.astro`)**:
+  - Rewrote all guides for teachers, speakers, students, event hosts, and everyday Windows presenters—removing developer-facing jargon (`.NET 8`, `Windows App SDK`, `DIPs`, `WDA_EXCLUDEFROMCAPTURE`, `SwapChainPanel`, `SoftwareBitmap`, `WARP rasterization`, `Direct3D feature level`, `window handles`, hex color codes, and enum names like `RepeatOff/RepeatOne/RepeatAll`).
+  - Moved optional technical details (SHA-256 PowerShell command, local storage folder paths, static vs. animated PowerPoint comparison) inside collapsible `<AdvancedDetails>` sections so beginners stay focused on simple steps.
+  - Preserved the honest v1.6.0 Switching Mode Settings warning (directing users to SwitchDeck's `L / A+L / A` button), all 11 verified shortcuts, and every version-compatibility guard.
+  - Removed the obsolete v1.5.0 screenshot (`/screenshots/music-playlists.webp`) from `media-and-audio.astro` so zero legacy v1.5.0 screenshots appear as current v1.6.0 UI.
+- **Verification**:
+  - `npm run check`: **PASS (Code 0)** — 80 files, 0 errors, 0 warnings, 0 hints
+  - `npm run build`: **PASS (Code 0)** — 35 pages + 26-route `sitemap.xml` built in 1.15s
+  - `npm run seo:verify`: **PASS (Code 0)** — **1108/1108** checks passed (caught and fixed `Docs Home` meta description length from 182 → 152 chars)
+  - `npm run test:compat`: **PASS (Code 0)** — 9/9 test suites passed
+  - Built `dist/docs/` integrity audit: **0** legacy `/screenshots/` refs, **0** broken `/docs/` links or `#anchors`, **0** missing images, **0** AI Assistant leaks, `dist/design-preview` absent
+
+---
+
+## [3.15.0] — 2026-12-21
+
+### Changed (Professional UI/UX Refinement, Docs `[hidden]` Bug Fix & Technical SEO Upgrade)
+- **Design System & Accessibility (`src/styles/global.css`, `src/styles/animations.css`, `src/components/Navbar.astro`, `src/components/Footer.astro`)**:
+  - Raised muted text contrast tokens (`--sc-text-secondary: #a0a6ba`, `--sc-text-tertiary: #7c839a`) to WCAG AA+ readability on obsidian dark surfaces, removed decorative `.bg-grid` / dual radial haze, and defined `--shadow-lg`.
+  - Added global `[hidden] { display: none !important; }` reset rule, fixing a confirmed CSS bug where `display: flex` / `inline-flex` overrode the HTML `hidden` attribute on `.vh-update-note` (the Docs homepage older-version warning was visibly rendered even while `v1.6.0` was selected), `.compat-notice`, `.compat-inline`, and `.docs-version-return`.
+  - Added keyboard-accessible Skip to Main Content link in `BaseLayout.astro`, replaced floating pill navbar with a crisp architectural sticky header bar, removed arbitrary `01`/`02`/`03` numbers from mobile nav links, and fixed skipped `<h4>` heading levels in `Footer.astro` (`<h2>`).
+  - Removed unused decorative pulsing/floating/glow/scanline CSS animations while preserving restrained hover/reveal motion and `prefers-reduced-motion` overrides.
+- **Homepage Refinement (`src/components/Hero.astro`, `src/components/ProductOverview.astro`, `src/components/ProductCapabilities.astro`, `src/components/PresenterControls.astro`, `src/components/TutorialSection.astro`, `src/components/DownloadSection.astro`, `src/components/IllustrationSlot.astro`, `src/data/illustrations.ts`)**:
+  - Refined Hero with clean typographic release eyebrow, crisp solid Signal Coral accent headline (removing white-to-coral gradient), primary **Download for Windows** CTA, secondary **Read Documentation** CTA, clear availability specs (`Windows 10/11 x64 · Free & Standalone · 100% Offline · No Account Required`), and `fetchpriority="high"` on eager hero diagram.
+  - Added honest conceptual diagram captions via `IllustrationSlot.astro` and `src/data/illustrations.ts` without misrepresenting diagrams as v1.6.0 screenshots or reusing v1.5.0 screenshots.
+  - Replaced 6 repetitive identical feature rows with a **3-tier asymmetric showcase** prioritized around Persistent Presentation Output (Tier 1 full-width architectural shell), Visual Source Rack & PowerPoint Slide Control (Tier 2 asymmetric rows), and SwitchDeck / Drawing & Region Zoom / Background Music & Media (Tier 3 unified 3-column hairline grid).
+  - Converted the 3-step workflow into a unified `.editorial-shell` hairline sequence, upgraded `PresenterControls.astro` with semantic `<kbd>` shortcut badges, and removed deprecated `document.execCommand('copy')` from `DownloadSection.astro` (resolving the remaining `astro check` deprecation hint).
+- **Documentation & Releases UX (`src/pages/docs/index.astro`, `src/layouts/DocsLayout.astro`, `src/styles/docs.css`, `src/pages/releases/index.astro`, `src/pages/releases/[version].astro`)**:
+  - Eliminated duplicate guide cards on `/docs/` (guides previously appeared up to 3 times across Start Here, Popular Guides, and Categories) by introducing a distinct 3-step Quick Start Rail, category jump strip, keyboard `/` search focus, and single authoritative hairline directory grouped by category.
+  - Completed article breadcrumbs with current page title (`aria-current="page"`), tuned `.docs-prose` measure to `68ch` (`740px` container), and improved mobile nav touch targets.
+  - Upgraded `/releases/` Latest Release to an architectural `.editorial-shell` and converted Previous Versions into a compact, scannable hairline archive ledger with expandable highlight disclosures, keeping 100% of release downloads, portable ZIP links, release notes, and SHA-256 checksums dynamically driven from `src/data/releases.json`.
+  - Fixed undefined `var(--font-heading)` -> `var(--font-display)` and non-canonical `/releases` -> `/releases/` link in `src/pages/releases/[version].astro`, and removed above-the-fold `.reveal` opacity hiding on `/releases/` pages.
+- **Technical SEO & Structured Data (`src/layouts/BaseLayout.astro`, `src/pages/index.astro`, `src/layouts/DocsLayout.astro`, `src/pages/releases/[version].astro`)**:
+  - Emitted standalone JSON-LD blocks for multiple schemas per page: `SoftwareApplication` + `WebSite` + `Organization` on Homepage; `BreadcrumbList` + `TechArticle` (+ `og:type="article"`) on all 14 Docs guide pages; `BreadcrumbList` + `SoftwareApplication` on canonical downloadable Release detail pages.
+  - Dropped unsupported weight `800` from the `Space Grotesk` Google Fonts stylesheet (`wght@500;600;700`) to avoid synthetic bolding.
+  - Preserved AI Assistant pause safety (`0` leaks across `dist/` HTML/CSS/JS).
+- **Verification**:
+  - `npm run check`: **PASS (Code 0)** — 76 files, 0 errors, 0 warnings, 0 hints
+  - `npm run release:verify`: **PASS (Code 0)** — 9 releases synchronized to `v1.6.0`
+  - `npm run build`: **PASS (Code 0)** — 35 pages + 26-route `sitemap.xml` built in 1.02s
+  - `npm run seo:verify`: **PASS (Code 0)** — **1108/1108** checks passed
+  - `npm run test:compat`: **PASS (Code 0)** — 9/9 test suites passed
+  - `npm run test:releases`: **PASS (Code 0)** — 7/7 test suites passed
+  - Browser visual/interactive QA: **Not run / BLOCKED** (`Chrome DevToolsActivePort` unavailable on this machine)
+
+---
+
 ## [3.14.0] — 2026-12-21
 
 ### Changed (AI Assistant Paused & Hidden via Centralized Feature Flag)

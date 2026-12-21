@@ -10,78 +10,64 @@ import releaseData from '../../data/release.json';
 <DocsLayout
   slug="getting-started"
   whatYouLearn={[
-    'What SwitchCast solves and how one Presentation Output keeps screen sharing calm.',
-    'The difference between your private control window and what the audience sees.',
-    'Whether to choose the Windows Installer or the Portable ZIP archive.',
-    'How to download, install, launch, and prepare your display safely.'
+    'What SwitchCast helps you do during meetings, classes, and events.',
+    'Whether to pick the Installer or the Portable ZIP.',
+    'How to install and open SwitchCast safely on Windows 10 or 11.',
+    'How to set up your screen before you go live.'
   ]}
   relatedSlugs={['first-presentation', 'sources-and-output', 'faq']}
 >
-  <h2 id="what-is-switchcast">What Is SwitchCast?</h2>
+  <h2 id="what-is-switchcast">What SwitchCast Does</h2>
   <p>
-    SwitchCast is a free, standalone Windows presentation manager created by John Christopher King Zamora under Jeizi Productions.
-    Normally, when you share your screen in Zoom, Google Meet, or Microsoft Teams, you either share your entire desktop (which exposes notifications, open tabs, and private files) or you repeatedly stop and restart screen sharing every time you switch from PowerPoint to a browser or video.
+    SwitchCast is a free Windows app for presenters, teachers, students, and meeting hosts. When you share your screen in Zoom, Google Meet, or Microsoft Teams, you usually have to pick between two awkward choices: share your whole desktop (showing pop-ups, messages, and messy tabs) or keep stopping and restarting screen share every time you open a different app.
   </p>
   <p>
-    SwitchCast solves that by sitting between your apps and your audience. You choose the windows, screens, PowerPoint decks, cameras, images, and videos you want to present, then switch between them cleanly inside a single window your audience watches.
+    SwitchCast gives you a cleaner way. You line up the slides, apps, videos, and cameras you want to show ahead of time, then switch between them smoothly inside <strong>one clean window</strong> that your audience watches.
   </p>
   <p>
-    SwitchCast works <strong>100% offline and locally</strong>. It does not require an account, does not collect remote telemetry, and does not upload or record your screen anywhere.
+    It runs <strong>completely offline</strong> on your PC—no account to sign up for, no cloud uploads, and no background screen recording.
   </p>
 
-  <h2 id="one-output">How One Presentation Output Works</h2>
-  <p>
-    Think of SwitchCast like a small TV control room with two separate windows:
-  </p>
+  <h2 id="one-output">How the Two Windows Work</h2>
+  <p>When you present with SwitchCast, think of having a backstage area and a stage:</p>
   <ul>
-    <li><strong>Your control interface</strong> (<code>SwitchCast — Screen Sharing Manager</code> and the floating <strong>SwitchDeck</strong> toolbar): only you see these on your presenter screen. Here you line up sources, preview slides, control music, and trigger tools.</li>
-    <li><strong>The audience window</strong> (<code>SwitchCast Presentation Output</code>): a clean 16:9 presentation window showing only the content you send live. This is the single window you share in a meeting app or move onto a projector.</li>
+    <li><strong>Your private controls</strong> (<code>SwitchCast — Screen Sharing Manager</code> and the floating <strong>SwitchDeck</strong> bar): only you see these. Use them to line up content, peek at upcoming slides, play music, or pause your screen.</li>
+    <li><strong>What your audience sees</strong> (<code>SwitchCast Presentation Output</code>): a single, clean 16:9 window showing only the content you send live. Share this one window in your meeting call, or move it onto a projector.</li>
   </ul>
-  <p>
-    Because the audience always watches that same <code>SwitchCast Presentation Output</code> window, you can jump from a slide deck to a live browser demo, play a video, or show a camera feed without ever stopping your share.
-  </p>
 
   <VisualGuide
     src="/illustrations/docs/presentation-output.svg"
-    alt="Diagram showing applications, PowerPoint decks, cameras, and media routing into one persistent Presentation Output window"
-    caption="Your prepared sources stay organized while one constant Presentation Output faces your audience."
+    alt="Conceptual diagram showing apps, PowerPoint slides, cameras, and media going into one Presentation Output window"
+    caption="Line up everything you need privately while your audience watches one steady window."
     width={680}
     height={280}
   />
 
-  <h2 id="system-requirements">Supported Windows Environments</h2>
+  <h2 id="system-requirements">What Your PC Needs</h2>
   <div class="docs-table-wrap">
     <table class="docs-table">
       <thead>
         <tr>
+          <th>Item</th>
           <th>Requirement</th>
-          <th>Verified Specification</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>Operating System</strong></td>
-          <td>Windows 10 (64-bit, version 1809 / build 17763 or later) or Windows 11 (64-bit)</td>
+          <td><strong>Windows Version</strong></td>
+          <td>Windows 10 (64-bit, version 1809 or newer) or Windows 11 (64-bit)</td>
         </tr>
         <tr>
-          <td><strong>Architecture</strong></td>
-          <td><code>x64</code> (64-bit Windows)</td>
+          <td><strong>Extra Downloads</strong></td>
+          <td>None—everything SwitchCast needs is already included</td>
         </tr>
         <tr>
-          <td><strong>Runtime</strong></td>
-          <td>Self-contained .NET 8 and Windows App SDK — no extra runtime installs required</td>
+          <td><strong>PowerPoint Slides</strong></td>
+          <td>Microsoft PowerPoint desktop app (needed only if you present <code>.pptx</code> decks)</td>
         </tr>
         <tr>
-          <td><strong>Graphics</strong></td>
-          <td>Direct3D 11 compatible GPU, or built-in WARP software rendering fallback</td>
-        </tr>
-        <tr>
-          <td><strong>PowerPoint Support</strong></td>
-          <td>Microsoft PowerPoint desktop app is required for rendering <code>.pptx</code> slides and running live slideshows</td>
-        </tr>
-        <tr>
-          <td><strong>Internet Connection</strong></td>
-          <td>Not required to run SwitchCast (only needed to download releases)</td>
+          <td><strong>Internet</strong></td>
+          <td>Not needed while presenting—only needed to download SwitchCast</td>
         </tr>
       </tbody>
     </table>
@@ -90,147 +76,141 @@ import releaseData from '../../data/release.json';
   <h2 id="installer-vs-portable">Installer vs Portable ZIP</h2>
   <FeatureAvailability featureId="windows-installer" variant="inline" />
   <p>
-    Most presenters should pick the <strong>Windows Installer</strong> for a Start Menu shortcut and clean upgrades. Choose the <strong>Portable ZIP</strong> if you want to run SwitchCast from a folder or USB drive without installing. Both share the same local settings folder (<code>%LOCALAPPDATA%\SwitchCast\</code>).
+    Most people should choose the <strong>Windows Installer</strong>—it puts SwitchCast in your Start Menu and makes future updates simple. Pick the <strong>Portable ZIP</strong> if you want to keep SwitchCast on a USB drive or run it from a folder without installing.
   </p>
-  <AdvancedDetails summary="Detailed comparison: Installer vs Portable ZIP">
+  <AdvancedDetails summary="Compare Installer vs Portable ZIP">
     <div class="docs-table-wrap">
       <table class="docs-table">
         <thead>
           <tr>
-            <th>Feature</th>
+            <th>Detail</th>
             <th>Windows Installer (Recommended)</th>
             <th>Portable ZIP</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Latest File</strong></td>
+            <td><strong>Download File</strong></td>
             <td><code>{releaseData.filename}</code> ({releaseData.packageSize})</td>
             <td><code>{releaseData.portableFilename || 'Portable ZIP'}</code>{releaseData.portableSize ? ` (${releaseData.portableSize})` : ''}</td>
           </tr>
           <tr>
             <td><strong>Best For</strong></td>
-            <td>Most users who want normal Windows installation and clean upgrades</td>
-            <td>USB drives, locked-down PCs, or trying SwitchCast without installing</td>
+            <td>Everyday use on your own laptop or classroom PC</td>
+            <td>USB drives, shared PCs, or trying SwitchCast without installing</td>
           </tr>
           <tr>
             <td><strong>Shortcuts</strong></td>
-            <td>Creates Start Menu shortcut automatically; optional Desktop shortcut (unchecked by default)</td>
-            <td>No Start Menu or Desktop shortcuts created</td>
+            <td>Start Menu shortcut included; optional Desktop shortcut</td>
+            <td>No shortcuts created—open <code>SwitchCast.exe</code> from the folder</td>
           </tr>
           <tr>
-            <td><strong>Permissions</strong></td>
-            <td>Installs per-user by default (<code>%LOCALAPPDATA%\Programs\SwitchCast</code>) with no admin prompt required</td>
-            <td>Extract to any folder you can write to</td>
+            <td><strong>Admin Password</strong></td>
+            <td>Not needed (installs for your Windows user account)</td>
+            <td>Not needed (unzip anywhere you can save files)</td>
           </tr>
           <tr>
-            <td><strong>Uninstalling</strong></td>
-            <td>Remove through Windows Settings → Apps → Installed Apps</td>
-            <td>Delete the extracted folder (user data in <code>%LOCALAPPDATA%\SwitchCast\</code> remains unless removed manually)</td>
+            <td><strong>How to Remove</strong></td>
+            <td>Windows Settings → Apps → Installed Apps</td>
+            <td>Delete the unzipped folder</td>
           </tr>
         </tbody>
       </table>
     </div>
+    <p>Both versions keep your settings and music playlists in the same folder on your PC (<code>%LOCALAPPDATA%\SwitchCast\</code>), so switching between them keeps your setup.</p>
   </AdvancedDetails>
 
-  <h2 id="download-and-install">Download &amp; Install Step by Step</h2>
-  <p>Always download SwitchCast from the official website or GitHub Releases page.</p>
+  <h2 id="download-and-install">How to Install Step by Step</h2>
+  <p>Always get SwitchCast from this official website or the official GitHub Releases page.</p>
   <ol class="doc-steps">
     <li>
       <div class="doc-step-body">
-        <div class="doc-step-title">Download the latest release package</div>
+        <div class="doc-step-title">Download SwitchCast</div>
         <p>
-          For most presenters, download the official installer:
+          For most users, download the installer:
           <a href={releaseData.downloadUrl} rel="noopener noreferrer">{releaseData.filename}</a> ({releaseData.packageSize}).
         </p>
         {releaseData.portableDownloadUrl && (
           <p>
-            If you prefer no installer, download the portable archive instead:
+            Prefer not to install? Download the portable ZIP instead:
             <a href={releaseData.portableDownloadUrl} rel="noopener noreferrer">{releaseData.portableFilename}</a> ({releaseData.portableSize}).
           </p>
         )}
-        <p>
-          You can also browse previous builds and checksum files on the <a href="/releases/">Releases page</a>.
-        </p>
-        <div class="doc-step-see"><strong>You should see:</strong> The downloaded file in your browser's Downloads folder.</div>
+        <div class="doc-step-see"><strong>You should see:</strong> The download finish in your browser's Downloads list. Older versions are on the <a href="/releases/">Releases page</a>.</div>
       </div>
     </li>
     <li>
       <div class="doc-step-body">
-        <div class="doc-step-title">Optionally verify the SHA-256 checksum</div>
-        <p>
-          To confirm your download matches the official GitHub release file, open PowerShell in your Downloads folder and run:
-        </p>
-        <pre><code>Get-FileHash .\{releaseData.filename} -Algorithm SHA256</code></pre>
-        {releaseData.sha256 && (
-          <p>Compare the output hash against the official v{releaseData.version} value: <code>{releaseData.sha256}</code>.</p>
-        )}
+        <div class="doc-step-title">Run the Installer (or unzip the folder)</div>
+        <p><strong>Installer:</strong> Double-click <code>{releaseData.filename}</code> and follow the short setup steps. If Windows asks whether to add a Desktop shortcut, pick whichever you prefer.</p>
+        <p><strong>Portable ZIP:</strong> Right-click <code>{releaseData.portableFilename}</code>, pick <strong>Extract All…</strong>, and save the folder somewhere easy to find (like <code>Documents\SwitchCast</code>). Don't run the app straight from inside the ZIP preview window.</p>
       </div>
     </li>
     <li>
       <div class="doc-step-body">
-        <div class="doc-step-title">Install (or extract) SwitchCast</div>
-        <p><strong>If using the Installer:</strong> Double-click <code>{releaseData.filename}</code>. Follow the setup wizard, choose whether to create a Desktop shortcut, and finish installation. SwitchCast will not force-close a running copy during upgrades.</p>
-        <p><strong>If using the Portable ZIP:</strong> Right-click <code>{releaseData.portableFilename}</code>, choose <strong>Extract All…</strong>, and pick a folder such as <code>Documents\SwitchCast</code>. Do not run <code>SwitchCast.exe</code> directly from inside the zipped preview window.</p>
-      </div>
-    </li>
-    <li>
-      <div class="doc-step-body">
-        <div class="doc-step-title">Launch SwitchCast</div>
+        <div class="doc-step-title">Open SwitchCast</div>
         <p>
-          Open <strong>SwitchCast</strong> from the Start Menu (installer) or double-click <code>SwitchCast.exe</code> inside the extracted folder (portable).
+          Click <strong>SwitchCast</strong> in your Start Menu (or open <code>SwitchCast.exe</code> inside your unzipped folder).
         </p>
-        <div class="doc-step-see"><strong>You should see:</strong> The main window titled <code>SwitchCast — Screen Sharing Manager</code> opening to the <strong>Dashboard</strong> page.</div>
+        <div class="doc-step-see"><strong>You should see:</strong> The main SwitchCast window open to the <strong>Dashboard</strong>, ready for your first presentation.</div>
       </div>
     </li>
   </ol>
 
-  <DocsCallout type="warning" title="About Windows Security Prompts">
+  <DocsCallout type="warning" title="If Windows Shows a SmartScreen Warning">
     <p>
-      Because SwitchCast is distributed independently outside the Microsoft Store, Windows Defender SmartScreen may display an unrecognized-app notice on newly published versions until reputation builds up. Always verify that you downloaded the file from the official SwitchCast website or GitHub Releases repository and check the SHA-256 hash above before deciding how to proceed. Never disable Windows Defender or other security software.
+      New releases downloaded outside the Microsoft Store can sometimes trigger a Windows Defender SmartScreen notice ("Windows protected your PC"). As long as you downloaded from the official SwitchCast site or GitHub Releases, you can verify the file using the optional check below. Never turn off Windows Defender.
     </p>
   </DocsCallout>
 
-  <h2 id="initial-interface">Understanding the Main Window</h2>
-  <p>The left sidebar in SwitchCast gives you access to five areas in this exact order:</p>
+  <AdvancedDetails summary="Optional: Double-check your download file (SHA-256)">
+    <p>If your school, office IT team, or personal workflow verifies download fingerprints, open PowerShell in your Downloads folder and run:</p>
+    <pre><code>Get-FileHash .\{releaseData.filename} -Algorithm SHA256</code></pre>
+    {releaseData.sha256 && (
+      <p>The result should match the official v{releaseData.version} fingerprint: <code>{releaseData.sha256}</code>.</p>
+    )}
+  </AdvancedDetails>
+
+  <h2 id="initial-interface">Quick Tour of the Main Window</h2>
+  <p>The sidebar on the left has five sections:</p>
   <div class="docs-table-wrap">
     <table class="docs-table">
       <thead>
         <tr>
-          <th>Sidebar Item</th>
-          <th>What It Is For</th>
+          <th>Section</th>
+          <th>What You Do Here</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>Dashboard</strong></td>
-          <td>Start or stop presenting, open the <strong>Output Window</strong> and <strong>Presenter Dock</strong>, check live status, preview a source, and use quick video or music controls.</td>
+          <td>Start or stop presenting, open the <strong>Output Window</strong> and floating <strong>SwitchDeck</strong> bar, and check what's live.</td>
         </tr>
         <tr>
           <td><strong>Sources</strong></td>
-          <td>View your visual <strong>Source Rack</strong>, click <strong>Add Source</strong> to queue windows, displays, PowerPoint files, cameras, videos, or images, and activate or organize inputs.</td>
+          <td>Add apps, slides, cameras, images, or videos to your <strong>Source Rack</strong> and organize them before you go live.</td>
         </tr>
         <tr>
           <td><strong>Slide Control</strong></td>
-          <td>Dedicated PowerPoint workspace with a horizontal slide filmstrip, separate orange <strong>Preview</strong> and green <strong>LIVE</strong> indicators, <strong>Take Slide</strong>, and live slide buttons.</td>
+          <td>Peek at upcoming PowerPoint slides privately and click <strong>Take Slide</strong> when you're ready to show them.</td>
         </tr>
         <tr>
           <td><strong>Music &amp; Playlists</strong></td>
-          <td>Import audio tracks, organize custom playlists, and control background music independently from your visual presentation sources.</td>
+          <td>Play walk-in music or break playlists separately from what's on screen.</td>
         </tr>
         <tr>
           <td><strong>Settings</strong></td>
-          <td>Configure theme, window behavior, presenter options, global hotkeys overview, offline diagnostics logs, and graphics rendering mode.</td>
+          <td>Pick light/dark theme, projector preferences, keyboard shortcuts, and troubleshooting logs.</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <h2 id="display-preparation">Basic Display Preparation</h2>
-  <p>Before starting a live session, take 30 seconds to prepare your workspace:</p>
+  <h2 id="display-preparation">Get Your Screen Ready</h2>
+  <p>A quick 30-second check saves surprises during a live talk:</p>
   <ul>
-    <li><strong>Single screen (laptop only):</strong> SwitchCast works fine on one monitor. Keep your meeting app and SwitchCast controls accessible while sharing the <code>SwitchCast Presentation Output</code> window.</li>
-    <li><strong>Two screens or a projector:</strong> Press <kbd>Win</kbd> + <kbd>P</kbd> in Windows and select <strong>Extend</strong> (not Duplicate). By default, SwitchCast detects extended displays and sends <code>SwitchCast Presentation Output</code> to the projector in fullscreen while keeping your controls on your main screen.</li>
-    <li><strong>Keep captured apps un-minimized:</strong> Windows pauses screen-capture frames for minimized windows. Leave apps you plan to present open behind SwitchCast rather than minimizing them to the taskbar.</li>
+    <li><strong>Using one laptop screen?</strong> That works fine. Keep your meeting call and SwitchCast handy and share only the <code>SwitchCast Presentation Output</code> window.</li>
+    <li><strong>Using a projector or second screen?</strong> Press <kbd>Win</kbd> + <kbd>P</kbd> and pick <strong>Extend</strong> (not Duplicate). SwitchCast automatically sends the audience window fullscreen to the projector while keeping your controls on your laptop.</li>
+    <li><strong>Don't minimize apps you plan to share:</strong> Windows stops updating minimized windows. Leave them open behind SwitchCast instead of shrinking them to the taskbar.</li>
   </ul>
 </DocsLayout>

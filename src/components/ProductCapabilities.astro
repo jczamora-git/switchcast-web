@@ -1,15 +1,26 @@
 ---
-// SwitchCast Core Features — Alternating Editorial Illustration Showcase
-// Zero outdated v1.5 screenshots; uses IllustrationSlot (auto-upgrades when custom .webp assets are added)
+// SwitchCast Core Features — 3-Tier Asymmetric Editorial Architecture
+// Priority order: Persistent Output -> Source Rack & Slide Control -> Live Presenter Toolkit
+// Honest conceptual illustrations via IllustrationSlot (never misrepresents v1.5 screenshots as v1.6 UI)
 import IllustrationSlot from './IllustrationSlot.astro';
-import Icon, { type IconName } from './Icon.astro';
+import Icon from './Icon.astro';
 import type { IllustrationSlotId } from '../data/illustrations';
 
-interface FeatureItem {
+interface PrimaryFeature {
   id: string;
-  num: string;
-  tag: string;
-  icon: IconName;
+  eyebrow: string;
+  title: string;
+  description: string;
+  points: string[];
+  slot: IllustrationSlotId;
+  docHref: string;
+  docLabel: string;
+  reverse?: boolean;
+}
+
+interface SecondaryTool {
+  id: string;
+  eyebrow: string;
   title: string;
   description: string;
   slot: IllustrationSlotId;
@@ -19,71 +30,74 @@ interface FeatureItem {
   secondaryDocLabel?: string;
 }
 
-const features: FeatureItem[] = [
+const primaryFeatures: PrimaryFeature[] = [
   {
     id: 'source-rack',
-    num: '01',
-    tag: 'SOURCE RACK',
-    icon: 'grid',
-    title: 'Visual Source Rack',
-    description: 'Queue applications, displays, PowerPoint decks, cameras, videos, and images in an adjustable 2–6 column thumbnail rack. Selected and live indicators keep every input unmistakable before you go live.',
+    eyebrow: 'Visual Source Rack',
+    title: 'Keep all your presentation content within reach.',
+    description: 'Prepare everything you might need before or during your presentation. Add application windows, displays, PowerPoint decks, cameras, images, and videos to your Source Rack. See your available content at a glance and select what you want to present.',
+    points: [
+      'Organize sources in an adjustable 2–6 column layout.',
+      'Preview available content through source thumbnails.',
+      'Clearly distinguish the selected source from the one currently shown to your audience.',
+      'Find and add sources using the categorized Add Source dialog.'
+    ],
     slot: 'sourceRack',
     docHref: '/docs/sources-and-output/#source-rack',
-    docLabel: 'Source Rack Guide'
-  },
-  {
-    id: 'persistent-output',
-    num: '02',
-    tag: 'ONE SHARED WINDOW',
-    icon: 'monitor',
-    title: 'Persistent Presentation Output',
-    description: 'Route everything through one clean window—share it once in Zoom, Google Meet, or Microsoft Teams, or send it fullscreen automatically to an extended projector while keeping controls private on your screen.',
-    slot: 'externalOutput',
-    docHref: '/docs/sources-and-output/#presentation-output',
-    docLabel: 'Presentation Output Guide'
+    docLabel: 'Learn how to manage sources'
   },
   {
     id: 'powerpoint-control',
-    num: '03',
-    tag: 'SLIDE CONTROL',
-    icon: 'presentation',
-    title: 'PowerPoint Slide Control',
-    description: 'Import multiple .pptx decks into the dedicated Slide Control workspace. Browse slides privately in the horizontal filmstrip, inspect your orange Preview slide, and click Take Slide to update your green Live output.',
+    eyebrow: 'PowerPoint Slide Control',
+    title: 'Prepare your next slide without interrupting the current one.',
+    description: 'Present your PowerPoint slides with greater control. Browse your slides, choose what comes next, and send it to your audience when you\'re ready. Supports imported static slide decks and live animated PowerPoint slideshows.',
+    points: [
+      'Import multiple PowerPoint presentations.',
+      'Browse slides using the horizontal thumbnail strip.',
+      'Preview another slide while your current slide remains visible.',
+      'Use Take Slide when you\'re ready to update the presentation.',
+      'Move forward or backward through the live presentation independently of your preview.'
+    ],
     slot: 'slideControl',
     docHref: '/docs/powerpoint/',
-    docLabel: 'PowerPoint Slide Control Guide'
-  },
+    docLabel: 'Learn PowerPoint Slide Control',
+    reverse: true
+  }
+];
+
+const presenterToolkit: SecondaryTool[] = [
   {
     id: 'switchdeck',
-    num: '04',
-    tag: 'PRESENTER DOCK',
-    icon: 'sliders',
-    title: 'SwitchDeck Floating Controls',
-    description: 'Stay in control above fullscreen apps without stealing focus. Switch sources, toggle switching modes, freeze, blackout, hide to a top-edge reveal pill, and launch tools from one compact bar.',
+    eyebrow: 'Floating Panel',
+    title: 'SwitchDeck',
+    description: 'Switch sources, navigate slides, and access important presentation controls from a compact floating panel.',
     slot: 'switchdeck',
     docHref: '/docs/presenter-controls/',
-    docLabel: 'SwitchDeck Controls Guide'
+    docLabel: 'Explore Presenter Controls'
   },
   {
     id: 'drawing-zoom',
-    num: '05',
-    tag: 'ANNOTATE & MAGNIFY',
-    icon: 'pen-tool',
-    title: 'Drawing & Region Zoom',
-    description: 'Highlight live with Pencil, Ballpen, Highlighter, and Eraser tools. Select any rectangle with Region Zoom to magnify dense text or software demos while annotations scale cleanly with the zoomed output.',
+    eyebrow: 'On-Screen Markup',
+    title: 'Drawing & Annotations',
+    description: 'Highlight important information, mark up your presentation, or explain something directly on screen using Pencil, Ballpen, Highlighter, and Eraser.',
     slot: 'drawingZoom',
     docHref: '/docs/annotations/',
-    docLabel: 'Drawing Guide',
-    secondaryDocHref: '/docs/region-zoom/',
-    secondaryDocLabel: 'Region Zoom Guide'
+    docLabel: 'Drawing Guide'
+  },
+  {
+    id: 'region-zoom',
+    eyebrow: 'Detail Focus',
+    title: 'Region Zoom',
+    description: 'Enlarge a selected part of your presentation when you need to show small text, detailed interfaces, or specific information.',
+    slot: 'externalOutput',
+    docHref: '/docs/region-zoom/',
+    docLabel: 'Region Zoom Guide'
   },
   {
     id: 'music-media',
-    num: '06',
-    tag: 'AUDIO & MEDIA',
-    icon: 'music',
+    eyebrow: 'Audio & Playback',
     title: 'Background Music & Media',
-    description: 'Play local images and videos inside Presentation Output, and manage walk-in playlists separately from visual sources with the compact floating Music Player and independent volume control.',
+    description: 'Present local images and videos while managing background music and playlists separately through the Music Player.',
     slot: 'audioControls',
     docHref: '/docs/media-and-audio/',
     docLabel: 'Music & Media Guide'
@@ -96,52 +110,104 @@ const features: FeatureItem[] = [
   <div class="site-container">
 
     <div class="features-header">
-      <div class="features-header-left">
-        <span class="editorial-tag">CORE FEATURES</span>
-        <h2 id="features-heading" class="features-title">Everything You Need to Present Cleanly</h2>
+      <div>
+        <span class="editorial-tag">CORE FEATURE</span>
+        <h2 id="features-heading" class="features-title">One window for your entire presentation</h2>
       </div>
       <p class="features-subtitle">
-        Designed as a focused Windows presenter workspace—keep sources ready, control live output, and never break your audience's view.
+        Instead of sharing different applications individually, share one dedicated 16:9 Presentation Output window once and let SwitchCast handle what appears inside it.
       </p>
     </div>
 
-    <div class="features-list">
-      {features.map((feat, idx) => {
-        const isReversed = idx % 2 === 1;
-        return (
-          <article class={`feature-row ${isReversed ? 'is-reversed' : ''}`} id={`feature-${feat.id}`}>
-            <div class="feature-visual">
-              <IllustrationSlot slot={feat.slot} loading="lazy" />
+    <!-- TIER 1: SIGNATURE FEATURE — PERSISTENT PRESENTATION OUTPUT -->
+    <article class="signature-feature editorial-shell" id="feature-persistent-output">
+      <div class="signature-copy">
+        <span class="editorial-tag">PRESENTATION OUTPUT</span>
+        <h3 class="signature-headline">One consistent window throughout your session</h3>
+        <p class="signature-desc">
+          SwitchCast provides a dedicated 16:9 Presentation Output window. Instead of sharing different applications individually, share this window once and let SwitchCast handle what appears inside it.
+        </p>
+
+        <ul class="feature-points">
+          <li>Keep your presentation visible while preparing your next content.</li>
+          <li>Switch between applications, slides, cameras, and media.</li>
+          <li>Use an external projector without displaying your private controls.</li>
+          <li>Maintain one consistent presentation window throughout your session.</li>
+        </ul>
+
+        <a href="/docs/sources-and-output/#presentation-output" class="feature-doc-link">
+          <span>Learn about Presentation Output</span>
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+
+      <div class="signature-visual">
+        <IllustrationSlot slot="externalOutput" loading="lazy" />
+      </div>
+    </article>
+
+    <!-- TIER 2: PRIMARY WORKSPACE FEATURES -->
+    <div class="primary-features-stack">
+      {primaryFeatures.map((feat) => (
+        <article class={`primary-row ${feat.reverse ? 'is-reversed' : ''}`} id={`feature-${feat.id}`}>
+          <div class="primary-visual">
+            <IllustrationSlot slot={feat.slot} loading="lazy" />
+          </div>
+
+          <div class="primary-copy">
+            <span class="feature-eyebrow">{feat.eyebrow}</span>
+            <h3 class="feature-headline">{feat.title}</h3>
+            <p class="feature-desc">{feat.description}</p>
+
+            <ul class="feature-points">
+              {feat.points.map((pt) => (
+                <li>{pt}</li>
+              ))}
+            </ul>
+
+            <div class="feature-links">
+              <a href={feat.docHref} class="feature-doc-link">
+                <span>{feat.docLabel}</span>
+                <Icon name="arrow-right" size={14} />
+              </a>
             </div>
+          </div>
+        </article>
+      ))}
+    </div>
 
-            <div class="feature-copy">
-              <div class="feature-meta">
-                <span class="feature-icon-wrap">
-                  <Icon name={feat.icon} size={17} />
-                </span>
-                <span class="feature-num">{feat.num}</span>
-                <span class="feature-tag">{feat.tag}</span>
-              </div>
+    <!-- TIER 3: PRESENTER CONTROLS (4-ITEM HAIRLINE GRID) -->
+    <div class="toolkit-block">
+      <div class="toolkit-head">
+        <div>
+          <span class="editorial-tag">PRESENTER CONTROLS</span>
+          <h3 class="toolkit-heading">Stay in control without leaving your presentation.</h3>
+          <p class="toolkit-subhead">Use SwitchDeck, the floating presenter control panel, to manage your presentation while working with fullscreen applications.</p>
+        </div>
+        <a href="/docs/presenter-controls/" class="feature-doc-link">
+          <span>Explore Presenter Controls</span>
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
 
-              <h3 class="feature-headline">{feat.title}</h3>
-              <p class="feature-desc">{feat.description}</p>
+      <div class="toolkit-grid toolkit-grid-4 editorial-shell">
+        {presenterToolkit.map((tool) => (
+          <article class="toolkit-cell" id={`feature-${tool.id}`}>
+            <div class="toolkit-body">
+              <span class="feature-eyebrow">{tool.eyebrow}</span>
+              <h4 class="toolkit-title">{tool.title}</h4>
+              <p class="toolkit-desc">{tool.description}</p>
 
               <div class="feature-links">
-                <a href={feat.docHref} class="feature-doc-link">
-                  <span>{feat.docLabel}</span>
-                  <Icon name="arrow-right" size={14} />
+                <a href={tool.docHref} class="feature-doc-link">
+                  <span>{tool.docLabel}</span>
+                  <Icon name="arrow-right" size={13} />
                 </a>
-                {feat.secondaryDocHref && feat.secondaryDocLabel && (
-                  <a href={feat.secondaryDocHref} class="feature-doc-link">
-                    <span>{feat.secondaryDocLabel}</span>
-                    <Icon name="arrow-right" size={14} />
-                  </a>
-                )}
               </div>
             </div>
           </article>
-        );
-      })}
+        ))}
+      </div>
     </div>
 
   </div>
@@ -150,13 +216,13 @@ const features: FeatureItem[] = [
 <style>
   .features-section {
     position: relative;
-    padding: clamp(2.5rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3.25rem);
-    scroll-margin-top: 96px;
+    padding: clamp(2.5rem, 5vw, 4.25rem) 0 clamp(2.25rem, 4.5vw, 3.5rem);
+    scroll-margin-top: 88px;
   }
 
   .legacy-anchor {
     position: relative;
-    top: -96px;
+    top: -88px;
     display: block;
     visibility: hidden;
   }
@@ -165,126 +231,301 @@ const features: FeatureItem[] = [
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 1.5rem 2.5rem;
+    gap: 1.25rem 2.5rem;
     flex-wrap: wrap;
     border-bottom: 1px solid var(--sc-border-base);
     padding-bottom: 1.5rem;
-    margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+    margin-bottom: clamp(2rem, 4vw, 3rem);
   }
 
   .features-title {
-    font-size: clamp(1.75rem, 3.2vw, 2.3rem);
-    margin: 0.45rem 0 0;
-    color: #ededf2;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+    font-weight: 450;
+    font-optical-sizing: auto;
+    margin: 0.35rem 0 0;
+    color: var(--sc-text-primary);
   }
 
   .features-subtitle {
-    max-width: 480px;
-    font-size: 0.95rem;
+    max-width: 470px;
+    font-size: 0.96rem;
     line-height: 1.6;
     color: var(--sc-text-secondary);
     margin: 0;
   }
 
-  .features-list {
-    display: flex;
-    flex-direction: column;
-    gap: clamp(2.75rem, 5.5vw, 4.5rem);
-  }
-
-  .feature-row {
+  /* Tier 1: Signature Feature */
+  .signature-feature {
     display: grid;
-    grid-template-columns: 7fr 5fr;
-    gap: clamp(1.75rem, 4vw, 3.5rem);
-    align-items: center;
+    grid-template-columns: 5fr 6.5fr;
+    align-items: stretch;
+    margin-bottom: clamp(3rem, 5.5vw, 4.75rem);
+    background: var(--sc-bg-surface);
   }
 
-  .feature-row.is-reversed {
-    grid-template-columns: 5fr 7fr;
-  }
-
-  .feature-row.is-reversed .feature-visual {
-    order: 2;
-  }
-
-  .feature-row.is-reversed .feature-copy {
-    order: 1;
-  }
-
-  .feature-visual {
-    width: 100%;
-  }
-
-  .feature-copy {
+  .signature-copy {
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
     display: flex;
     flex-direction: column;
-    gap: 0.85rem;
-  }
-
-  .feature-meta {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-
-  .feature-icon-wrap {
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
-    color: var(--sc-accent);
-    background: var(--sc-accent-soft);
-    border: 1px solid rgba(255, 121, 91, 0.25);
+    gap: 1rem;
+    border-right: 1px solid var(--sc-border-subtle);
   }
 
-  .feature-num {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--sc-accent);
-  }
-
-  .feature-tag {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--sc-text-tertiary);
-  }
-
-  .feature-headline {
+  .signature-headline {
     font-family: var(--font-display);
-    font-size: clamp(1.35rem, 2.3vw, 1.75rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #ededf2;
+    font-size: clamp(1.65rem, 2.6vw, 2.15rem);
+    font-weight: 450;
+    font-optical-sizing: auto;
+    line-height: 1.15;
+    color: var(--sc-text-primary);
     margin: 0;
   }
 
-  .feature-desc {
+  .signature-desc {
     font-size: 0.96rem;
     line-height: 1.65;
     color: var(--sc-text-secondary);
     margin: 0;
   }
 
+  .signature-specs {
+    margin: 0.35rem 0 0.25rem;
+    border-top: 1px solid var(--sc-border-subtle);
+  }
+
+  .spec-row {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--sc-border-subtle);
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .spec-row dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sc-text-primary);
+    padding-top: 0.12rem;
+  }
+
+  .spec-row dd {
+    margin: 0;
+    color: var(--sc-text-secondary);
+  }
+
+  .signature-visual {
+    padding: clamp(1rem, 2vw, 1.5rem);
+    background: #0b0c11;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Tier 2: Primary Features */
+  .primary-features-stack {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3rem, 5.5vw, 4.75rem);
+    margin-bottom: clamp(3.25rem, 6vw, 5rem);
+  }
+
+  .primary-row {
+    display: grid;
+    grid-template-columns: 6.5fr 5fr;
+    gap: clamp(1.75rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .primary-row.is-reversed {
+    grid-template-columns: 5fr 6.5fr;
+  }
+
+  .primary-row.is-reversed .primary-visual {
+    order: 2;
+  }
+
+  .primary-row.is-reversed .primary-copy {
+    order: 1;
+  }
+
+  .primary-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .feature-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--sc-accent);
+  }
+
+  .feature-headline {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.4vw, 1.92rem);
+    font-weight: 450;
+    font-optical-sizing: auto;
+    line-height: 1.18;
+    color: var(--sc-text-primary);
+    margin: 0;
+  }
+
+  .feature-desc {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--sc-text-secondary);
+    margin: 0;
+  }
+
+  .feature-points {
+    list-style: none;
+    margin: 0.2rem 0 0.25rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .feature-points li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--sc-text-secondary);
+  }
+
+  .feature-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.56rem;
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--sc-accent);
+  }
+
+  /* Tier 3: Presenter Controls */
+  .toolkit-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .toolkit-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.55rem, 2.5vw, 1.95rem);
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--sc-text-primary);
+    margin: 0.35rem 0 0.45rem;
+  }
+
+  .toolkit-subhead {
+    max-width: 560px;
+    font-size: 0.94rem;
+    line-height: 1.58;
+    color: var(--sc-text-secondary);
+    margin: 0;
+  }
+
+  .toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .toolkit-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @media (max-width: 1080px) {
+    .toolkit-grid-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .toolkit-grid-4 .toolkit-cell:nth-child(2n) {
+      border-right: none;
+    }
+
+    .toolkit-grid-4 .toolkit-cell:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--sc-border-subtle);
+    }
+  }
+
+  .toolkit-cell {
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--sc-border-subtle);
+    background: var(--sc-bg-surface);
+  }
+
+  .toolkit-cell:last-child {
+    border-right: none;
+  }
+
+  .toolkit-visual {
+    padding: 0.9rem 0.9rem 0;
+    background: #0d0e14;
+  }
+
+  .toolkit-visual :global(.illustration-frame) {
+    border-color: var(--sc-border-subtle);
+  }
+
+  .toolkit-body {
+    padding: 1.35rem 1.45rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    flex: 1;
+  }
+
+  .toolkit-title {
+    font-family: var(--font-display);
+    font-size: 1.24rem;
+    font-weight: 450;
+    font-optical-sizing: auto;
+    line-height: 1.22;
+    color: var(--sc-text-primary);
+    margin: 0;
+  }
+
+  .toolkit-desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--sc-text-secondary);
+    margin: 0 0 0.4rem;
+    flex: 1;
+  }
+
+  /* Shared Links */
   .feature-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.85rem 1.35rem;
+    gap: 0.65rem 1.25rem;
     margin-top: 0.25rem;
   }
 
   .feature-doc-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.38rem;
-    font-size: 0.88rem;
+    gap: 0.36rem;
+    font-size: 0.87rem;
     font-weight: 600;
     color: var(--sc-accent);
-    transition: color 0.15s ease, transform 0.15s ease;
+    transition: color 0.16s ease, transform 0.16s ease;
   }
 
   .feature-doc-link:hover {
@@ -292,19 +533,49 @@ const features: FeatureItem[] = [
     transform: translateX(2px);
   }
 
-  @media (max-width: 920px) {
-    .feature-row,
-    .feature-row.is-reversed {
+  @media (max-width: 960px) {
+    .signature-feature {
+      grid-template-columns: 1fr;
+    }
+
+    .signature-copy {
+      border-right: none;
+      border-bottom: 1px solid var(--sc-border-subtle);
+    }
+
+    .primary-row,
+    .primary-row.is-reversed {
       grid-template-columns: 1fr;
       gap: 1.35rem;
     }
 
-    .feature-row.is-reversed .feature-visual {
+    .primary-row.is-reversed .primary-visual {
       order: 1;
     }
 
-    .feature-row.is-reversed .feature-copy {
+    .primary-row.is-reversed .primary-copy {
       order: 2;
+    }
+
+    .toolkit-grid,
+    .toolkit-grid-4 {
+      grid-template-columns: 1fr;
+    }
+
+    .toolkit-cell {
+      border-right: none;
+      border-bottom: 1px solid var(--sc-border-subtle);
+    }
+
+    .toolkit-cell:last-child {
+      border-bottom: none;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .spec-row {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
     }
   }
 </style>

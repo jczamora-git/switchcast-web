@@ -9,40 +9,40 @@ import FeatureAvailability from '../../components/docs/FeatureAvailability.astro
 <DocsLayout
   slug="presenter-controls"
   whatYouLearn={[
-    'How to open SwitchDeck and keep it floating above fullscreen apps without stealing focus.',
-    'What every button and collapsible group on SwitchDeck does.',
-    'The exact difference between Pause/Freeze and Blackout.',
-    'How auto-hide, the top-edge reveal handle, and Stop confirmation work.'
+    'How to open SwitchDeck and keep controls handy during your talk.',
+    'The difference between Pause/Freeze and Blackout.',
+    'How to tuck SwitchDeck away at the top edge of your screen.',
+    'How to stop your presentation safely.'
   ]}
   relatedSlugs={['switching-modes', 'annotations', 'region-zoom', 'shortcuts']}
 >
-  <h2 id="opening-switchdeck">Opening &amp; Positioning SwitchDeck</h2>
+  <h2 id="opening-switchdeck">Open the Floating Control Bar</h2>
   <p>
-    <strong>SwitchDeck</strong> (window title: <code>SwitchCast Presenter Dock</code>) is SwitchCast's compact, always-on-top floating control bar. It opens automatically when you start presenting (when <strong>Auto-Open Presenter Dock</strong> is on in Settings). You can also toggle it manually by clicking <strong>Presenter Dock</strong> on the <strong>Dashboard</strong> or pressing <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>.
+    <strong>SwitchDeck</strong> (window title: <code>SwitchCast Presenter Dock</code>) is a small bar that floats above your apps while you present. It lets you switch sources, pause, blackout, go fullscreen, and open presenter tools without switching back to the main SwitchCast window.
   </p>
   <p>
-    SwitchDeck is designed not to steal keyboard or mouse focus when shown above other applications, so you can keep presenting in PowerPoint, a browser, or a demo app without interruption.
+    It opens automatically when you start presenting. To show or hide it yourself, click <strong>Presenter Dock</strong> on the <strong>Dashboard</strong> or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>.
   </p>
 
-  <h2 id="control-reference">Labeled Control Reference</h2>
+  <h2 id="control-reference">What Every Button Does</h2>
   <FeatureAvailability featureId="switchdeck-redesign" variant="inline" />
   <VisualGuide
     src="/illustrations/docs/switchdeck-controls.svg"
-    alt="Simplified annotated SwitchDeck control bar with status pill, source navigation, mode badge, Presentation group, Tools group, and auto-hide pill"
-    caption="Overview of the collapsible SwitchDeck control groups and top-edge auto-hide handle."
+    alt="Conceptual diagram showing SwitchDeck controls, collapsible sections, and the top-edge hide pill"
+    caption="Controls are grouped into Source switching, Presentation, Tools, and Navigation."
     width={680}
     height={230}
     minVersion="1.5.5"
   />
-  <p>SwitchDeck organizes controls into always-visible source navigation plus three collapsible groups (<strong>Presentation</strong>, <strong>Tools</strong>, and <strong>Navigation</strong>).</p>
+  <p>SwitchDeck keeps source switching always visible, and organizes everything else into three collapsible groups: <strong>Presentation</strong>, <strong>Tools</strong>, and <strong>Navigation</strong>.</p>
 
-  <AdvancedDetails summary="Full button-by-button SwitchDeck reference">
+  <AdvancedDetails summary="See every button on SwitchDeck">
     <div class="docs-table-wrap">
       <table class="docs-table">
         <thead>
           <tr>
-            <th>Group</th>
-            <th>Control / Button</th>
+            <th>Section</th>
+            <th>Button</th>
             <th>What It Does</th>
           </tr>
         </thead>
@@ -50,141 +50,129 @@ import FeatureAvailability from '../../components/docs/FeatureAvailability.astro
           <tr>
             <td><strong>Status</strong></td>
             <td>Status pill</td>
-            <td>Displays <code>LIVE</code>, <code>PAUSED</code>, <code>BLACKOUT</code>, <code>STARTING…</code>, <code>ERROR</code>, or <code>STANDBY</code>.</td>
+            <td>Shows if you're <code>LIVE</code>, <code>PAUSED</code>, in <code>BLACKOUT</code>, or on <code>STANDBY</code>.</td>
           </tr>
           <tr>
-            <td><strong>Source Navigation</strong> <em>(always visible)</em></td>
-            <td>Previous / Next Source chevrons</td>
-            <td>Steps backward or forward through your queued sources.</td>
+            <td><strong>Sources</strong></td>
+            <td>Previous / Next arrows</td>
+            <td>Moves backward or forward through your Source Rack.</td>
           </tr>
           <tr>
-            <td><strong>Source Navigation</strong></td>
+            <td><strong>Sources</strong></td>
             <td>Active Source dropdown</td>
-            <td>Opens the <strong>Queued Sources</strong> menu to switch straight to any item or unqueue an item via its remove checkbox.</td>
+            <td>Jump straight to any queued item (or remove it from your lineup).</td>
           </tr>
           <tr>
-            <td><strong>Source Navigation</strong></td>
-            <td>Mode badge (<code>L</code> / <code>A+L</code> / <code>A</code>)</td>
-            <td>Opens the <strong>Switching Mode</strong> popup menu. See <a href="/docs/switching-modes/">Switching Modes</a>.</td>
+            <td><strong>Sources</strong></td>
+            <td>Mode button (<code>L</code> / <code>A+L</code> / <code>A</code>)</td>
+            <td>Changes how windows switch. See <a href="/docs/switching-modes/">Choose How Sources Switch</a>.</td>
           </tr>
           <tr>
-            <td><strong>Presentation</strong> <em>(expanded by default)</em></td>
+            <td><strong>Presentation</strong></td>
             <td>Pause / Resume</td>
-            <td>Freezes the audience output on the current frame (and pauses active video playback).</td>
+            <td>Freezes the current picture on screen (and pauses any playing video).</td>
           </tr>
           <tr>
             <td><strong>Presentation</strong></td>
             <td>Stop</td>
-            <td>Stops the live presentation and closes Presentation Output and presenter tools.</td>
+            <td>Ends the presentation and closes the audience window.</td>
           </tr>
           <tr>
             <td><strong>Presentation</strong></td>
             <td>Blackout</td>
-            <td>Covers the audience output with a solid black privacy screen.</td>
+            <td>Turns the audience screen solid black for breaks or private moments.</td>
           </tr>
           <tr>
             <td><strong>Presentation</strong></td>
             <td>Presentation Cursor</td>
-            <td>Toggles cursor visibility inside the presentation output (default: shown).</td>
+            <td>Shows or hides your mouse pointer inside the audience window.</td>
           </tr>
           <tr>
             <td><strong>Presentation</strong></td>
             <td>Fullscreen</td>
-            <td>Toggles borderless fullscreen on <code>SwitchCast Presentation Output</code> without dropping your share.</td>
+            <td>Switches the audience window to fullscreen (or back) without stopping your share.</td>
           </tr>
           <tr>
-            <td><strong>Tools</strong> <em>(expanded by default)</em></td>
+            <td><strong>Tools</strong></td>
             <td>Drawing Tools</td>
-            <td>Shows or hides the floating <code>SwitchCast Drawing Tools</code> toolbar. See <a href="/docs/annotations/">Live Drawing &amp; Annotations</a>.</td>
+            <td>Opens the <a href="/docs/annotations/">Draw on Screen</a> toolbar.</td>
           </tr>
           <tr>
             <td><strong>Tools</strong></td>
             <td>Music &amp; Playlists</td>
-            <td>Shows or hides the compact floating <code>SwitchCast Music &amp; Playlists</code> player window.</td>
+            <td>Opens the compact <a href="/docs/media-and-audio/#floating-music-player">Music Player</a> window.</td>
           </tr>
           <tr>
             <td><strong>Tools</strong></td>
             <td>Region Zoom</td>
-            <td>Shows or hides the floating <code>SwitchCast Region Zoom Tools</code> toolbar (enabled once presenting; displays magnification badge such as <code>2.0x</code> when active).</td>
-          </tr>
-          <tr>
-            <td><strong>Navigation</strong> <em>(collapsed by default)</em></td>
-            <td>Presentation Output Window</td>
-            <td>Brings <code>SwitchCast Presentation Output</code> to the front.</td>
+            <td>Opens <a href="/docs/region-zoom/">Region Zoom</a> to magnify part of your screen.</td>
           </tr>
           <tr>
             <td><strong>Navigation</strong></td>
-            <td>Control Dashboard</td>
-            <td>Brings the main <code>SwitchCast — Screen Sharing Manager</code> window to the front.</td>
+            <td>Output Window / Dashboard</td>
+            <td>Brings either window back to the front if it gets buried.</td>
           </tr>
           <tr>
-            <td><strong>Window Controls</strong></td>
+            <td><strong>Corner Buttons</strong></td>
             <td>Hide (<code>—</code>) / Close (<code>×</code>)</td>
-            <td><strong>Hide</strong> auto-hides SwitchDeck to the top edge of your screen. <strong>Close</strong> stops the presentation (after confirmation if live) and closes SwitchDeck.</td>
+            <td><strong>Hide</strong> tucks SwitchDeck to the top edge of your screen. <strong>Close</strong> asks before ending a live session.</td>
           </tr>
         </tbody>
       </table>
     </div>
   </AdvancedDetails>
 
-  <DocsCallout type="note" title="Collapsed Group Indicators">
+  <DocsCallout type="note" title="Small dots on collapsed sections">
     <p>
-      If you collapse the <strong>Presentation</strong> or <strong>Tools</strong> group to save space, a small accent dot appears on the group header whenever a state inside is active (for example, Pause, Blackout, Drawing Tools, Music Player, music playback, or Region Zoom).
+      If you collapse <strong>Presentation</strong> or <strong>Tools</strong> to keep the bar tiny, a small orange dot lets you know if something inside is still on—like Pause, Blackout, Music, Drawing, or Region Zoom.
     </p>
   </DocsCallout>
 
   <h2 id="freeze-vs-blackout">Pause/Freeze vs Blackout</h2>
-  <p>Both Pause and Blackout give you privacy backstage, but your audience sees something very different:</p>
+  <p>Both give you privacy to set up your next screen—pick the one that fits the moment:</p>
   <div class="docs-table-wrap">
     <table class="docs-table">
       <thead>
         <tr>
-          <th>Feature</th>
+          <th>&nbsp;</th>
           <th>Pause / Freeze (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>)</th>
           <th>Blackout (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>What the audience sees</strong></td>
-          <td>The <strong>last frame stays visible</strong>, frozen in place, with a <code>PAUSED — Content Frozen</code> pill in the output window.</td>
-          <td>A <strong>100% solid black screen</strong> covering everything on the output canvas.</td>
+          <td><strong>Audience sees</strong></td>
+          <td>Your <strong>last slide or screen frozen in place</strong> with a small <code>PAUSED</code> badge.</td>
+          <td>A <strong>completely black screen</strong>.</td>
         </tr>
         <tr>
-          <td><strong>Video playback</strong></td>
-          <td>Pauses the active video.</td>
-          <td>Pauses the active video; resumes when leaving Blackout if it was previously active.</td>
+          <td><strong>Video clips</strong></td>
+          <td>Pauses automatically.</td>
+          <td>Pauses automatically (and resumes when you end Blackout).</td>
         </tr>
         <tr>
-          <td><strong>Best time to use it</strong></td>
-          <td>Holding a chart or slide steady while you briefly navigate backstage or prepare the next app.</td>
-          <td>Taking a break, handling sensitive logins/messages, or redirecting attention to the speaker.</td>
+          <td><strong>Best for</strong></td>
+          <td>Keeping a chart up while you quietly open your next window.</td>
+          <td>Breaks, typing passwords, checking messages, or bringing attention back to you.</td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <h2 id="contextual-controls">PowerPoint &amp; Video Dock Controls</h2>
-  <p>SwitchDeck reveals extra controls automatically when those source types are live on air:</p>
+  <h2 id="contextual-controls">Extra PowerPoint &amp; Video Buttons</h2>
+  <p>SwitchDeck automatically shows extra controls only when you need them:</p>
   <ul>
-    <li><strong>When PowerPoint is live:</strong> Shows a slide bar with <strong>Previous Slide</strong>, progress readout (<code>Slide X of Y</code> or <code>PowerPoint Live</code>), and <strong>Next Slide</strong>.</li>
-    <li><strong>When Video is live:</strong> Shows a transport bar with <strong>Seek −10s</strong>, <strong>Play / Pause / Replay Video</strong>, <strong>Seek +10s</strong>, current time code (<code>mm:ss / mm:ss</code>), and <strong>Mute / Unmute Video Audio</strong>.</li>
+    <li><strong>When slides are live:</strong> Shows <strong>Previous Slide</strong>, your slide counter (<code>Slide X of Y</code>), and <strong>Next Slide</strong>.</li>
+    <li><strong>When a video is live:</strong> Shows <strong>−10s</strong>, <strong>Play / Pause / Replay</strong>, <strong>+10s</strong>, time remaining, and <strong>Mute / Unmute</strong>.</li>
   </ul>
 
-  <h2 id="auto-hide">Auto-Hide &amp; Top-Edge Reveal Handle</h2>
+  <h2 id="auto-hide">Hide SwitchDeck During Your Talk</h2>
   <p>
-    Click the <strong>Hide SwitchDeck</strong> button (<code>—</code>) to clear SwitchDeck off your desktop while keeping your presentation live. A compact dark pill with a downward chevron appears centered along the top edge of your screen (<code>120 × 20</code> DIPs). Move your mouse over that top-edge pill to reveal SwitchDeck again immediately without stealing focus.
+    Want a completely clear screen? Click <strong>Hide</strong> (<code>—</code>) on SwitchDeck. Your presentation stays live, and a tiny pill sits centered along the top edge of your screen. Move your mouse over that top pill anytime to bring SwitchDeck right back.
   </p>
 
-  <h2 id="closing-safely">Stopping &amp; Closing SwitchDeck</h2>
+  <h2 id="closing-safely">Stop &amp; Close Safely</h2>
   <p>
-    Clicking the close button (<code>×</code>) while a presentation is live opens a centered confirmation dialog titled <strong>"Stop presentation and close Dock?"</strong> with two options:
-  </p>
-  <ul>
-    <li><strong>Cancel:</strong> Keeps your presentation running and SwitchDeck open.</li>
-    <li><strong>Stop &amp; Close:</strong> Ends the presentation cleanly, closes <code>SwitchCast Presentation Output</code> and presenter tools, and brings back the main Dashboard.</li>
-  </ul>
-  <p>
-    If no presentation is active, closing SwitchDeck dismisses it immediately and returns focus to the Dashboard.
+    If you click the close button (<code>×</code>) while presenting live, SwitchCast asks <strong>"Stop presentation and close Dock?"</strong> so you can't end a meeting by mistake. Click <strong>Cancel</strong> to stay live, or <strong>Stop &amp; Close</strong> to wrap up cleanly and return to the Dashboard.
   </p>
 </DocsLayout>

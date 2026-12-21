@@ -7,9 +7,8 @@ const isReleasesActive = pathname.startsWith('/releases');
 ---
 
 <header class="navbar-wrapper" id="navbar">
-  <!-- Desktop / Default Top Navigation Pill -->
-  <div class="navbar-glass-container" id="navDesktopBar">
-    
+  <div class="site-container navbar-inner" id="navDesktopBar">
+
     <!-- Brand Logo -->
     <a href="/" class="brand-link" aria-label="SwitchCast Home">
       <div class="brand-icon-wrapper">
@@ -34,13 +33,13 @@ const isReleasesActive = pathname.startsWith('/releases');
           <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
         </svg>
       </a>
-      
-      <a href="/#download" class="btn btn-primary btn-sm nav-download-btn" aria-label="Go to SwitchCast download section">
+
+      <a href="/#download" class="btn btn-primary btn-sm nav-download-btn" aria-label="Download SwitchCast for Windows">
         <span>Get App</span>
       </a>
 
       <!-- Mobile Hamburger Button -->
-      <button class="mobile-toggle" id="mobileMenuToggle" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobilePanel">
+      <button type="button" class="mobile-toggle" id="mobileMenuToggle" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobilePanel">
         <span class="bar bar-1"></span>
         <span class="bar bar-2"></span>
       </button>
@@ -80,24 +79,15 @@ const isReleasesActive = pathname.startsWith('/releases');
 
     <!-- Vertically Stacked Links -->
     <nav class="mobile-panel-nav" aria-label="Mobile Navigation Links">
-      <a href="/#features" class="mobile-nav-link">
-        <span class="nav-num">01</span>
-        <span>Features</span>
-      </a>
-      <a href="/docs/" class={`mobile-nav-link ${isDocsActive ? 'is-active' : ''}`} aria-current={isDocsActive ? 'page' : undefined}>
-        <span class="nav-num">02</span>
-        <span>Docs</span>
-      </a>
-      <a href="/releases/" class={`mobile-nav-link ${isReleasesActive ? 'is-active' : ''}`} aria-current={isReleasesActive ? 'page' : undefined}>
-        <span class="nav-num">03</span>
-        <span>Releases</span>
-      </a>
+      <a href="/#features" class="mobile-nav-link">Features</a>
+      <a href="/docs/" class={`mobile-nav-link ${isDocsActive ? 'is-active' : ''}`} aria-current={isDocsActive ? 'page' : undefined}>Documentation</a>
+      <a href="/releases/" class={`mobile-nav-link ${isReleasesActive ? 'is-active' : ''}`} aria-current={isReleasesActive ? 'page' : undefined}>Releases</a>
     </nav>
 
     <!-- Subtle Hairline Divider -->
     <div class="mobile-panel-divider" aria-hidden="true"></div>
 
-    <!-- Bottom Actions: GitHub & Get App Button -->
+    <!-- Bottom Actions: GitHub & Download Button -->
     <div class="mobile-panel-actions">
       <a href={releaseData.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="mobile-nav-link github-mobile-link">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -106,12 +96,8 @@ const isReleasesActive = pathname.startsWith('/releases');
         <span>GitHub Repository</span>
       </a>
 
-      <a href="/#download" class="btn btn-primary btn-md mobile-download-btn" aria-label="Go to SwitchCast download section">
-        <span>Get App</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
+      <a href="/#download" class="btn btn-primary mobile-download-btn" aria-label="Download SwitchCast for Windows">
+        <span>Download v{releaseData.version}</span>
       </a>
     </div>
   </div>
@@ -120,39 +106,25 @@ const isReleasesActive = pathname.startsWith('/releases');
 <style>
   .navbar-wrapper {
     position: sticky;
-    top: 0.85rem;
+    top: 0;
     left: 0;
     right: 0;
     z-index: 120;
     width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 1rem;
-    pointer-events: none;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    background: rgba(9, 9, 13, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--sc-border-subtle);
   }
 
-  /* Refined Floating Glass Container (Desktop / Closed State) */
-  .navbar-glass-container {
-    pointer-events: auto;
+  .navbar-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 52px;
-    padding: 0 1rem;
-    background: linear-gradient(180deg, rgba(24, 25, 34, 0.78) 0%, rgba(14, 15, 21, 0.84) 100%);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: var(--radius-full);
-    box-shadow: 
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-      0 16px 38px rgba(0, 0, 0, 0.55),
-      0 2px 6px rgba(0, 0, 0, 0.35);
-    transition: opacity 0.2s ease, border-color 0.25s ease;
-  }
-
-  .navbar-glass-container:hover {
-    border-color: rgba(255, 255, 255, 0.15);
+    height: 60px;
   }
 
   .brand-link {
@@ -173,9 +145,9 @@ const isReleasesActive = pathname.startsWith('/releases');
   }
 
   .brand-name {
-    font-family: var(--font-display);
-    font-size: 1.02rem;
-    font-weight: 700;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
     letter-spacing: -0.02em;
     color: #ffffff;
   }
@@ -243,10 +215,10 @@ const isReleasesActive = pathname.startsWith('/releases');
   }
 
   .nav-download-btn {
-    padding: 0.38rem 1rem;
-    font-size: 0.82rem;
+    padding: 0.42rem 0.95rem;
+    font-size: 0.83rem;
     font-weight: 600;
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-sm);
   }
 
   /* Mobile Toggle (Hamburger Button) */
@@ -256,14 +228,15 @@ const isReleasesActive = pathname.startsWith('/releases');
     justify-content: center;
     align-items: center;
     gap: 5px;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     background: transparent;
-    border: none;
+    border: 1px solid transparent;
     cursor: pointer;
     padding: 0;
     border-radius: var(--radius-sm);
     color: var(--sc-text-primary);
+    -webkit-tap-highlight-color: transparent;
   }
 
   .mobile-toggle:focus-visible {
@@ -308,16 +281,18 @@ const isReleasesActive = pathname.startsWith('/releases');
     touch-action: none;
   }
 
-  /* Unified Mobile Glass Panel: Soft translucent glass, not heavy or milky */
+  /* Unified Mobile Glass Panel: Soft translucent glass, scrollable on short/landscape screens */
   .mobile-panel {
     position: absolute;
-    top: 0.75rem;
-    left: 0.75rem;
-    right: 0.75rem;
+    top: max(0.75rem, env(safe-area-inset-top, 0px));
+    left: max(0.75rem, env(safe-area-inset-left, 0px));
+    right: max(0.75rem, env(safe-area-inset-right, 0px));
     max-width: 480px;
+    max-height: calc(100vh - 1.5rem);
+    max-height: calc(100dvh - 1.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
     margin: 0 auto;
     z-index: 2;
-    background: rgba(18, 19, 26, 0.82);
+    background: rgba(18, 19, 26, 0.9);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -325,7 +300,9 @@ const isReleasesActive = pathname.startsWith('/releases');
     box-shadow: 
       inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
       0 20px 48px rgba(0, 0, 0, 0.55);
-    overflow: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     transform: translateY(-6px);
     transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -339,8 +316,8 @@ const isReleasesActive = pathname.startsWith('/releases');
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 52px;
-    padding: 0 1.15rem;
+    min-height: 56px;
+    padding: 0 0.85rem 0 1.15rem;
     background: rgba(255, 255, 255, 0.02);
   }
 
@@ -348,14 +325,15 @@ const isReleasesActive = pathname.startsWith('/releases');
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 44px;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: var(--radius-sm);
     color: var(--sc-text-primary);
     cursor: pointer;
     transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .mobile-close-btn:hover {
@@ -379,9 +357,10 @@ const isReleasesActive = pathname.startsWith('/releases');
   }
 
   .mobile-nav-link {
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     font-weight: 500;
     color: var(--sc-text-primary);
+    min-height: 44px;
     padding: 0.65rem 0.75rem;
     display: flex;
     align-items: center;
@@ -443,30 +422,24 @@ const isReleasesActive = pathname.startsWith('/releases');
       display: flex;
     }
 
-    .navbar-glass-container {
-      padding: 0 0.85rem 0 1rem;
-      height: 48px;
+    .navbar-inner {
+      height: 56px;
     }
   }
 
   @media (max-width: 480px) {
-    .navbar-wrapper {
-      padding: 0 0.65rem;
-      top: 0.65rem;
-    }
-
     .nav-download-btn {
       display: none;
     }
 
     .brand-name {
-      font-size: 0.96rem;
+      font-size: 0.98rem;
     }
 
     .mobile-panel {
-      top: 0.6rem;
-      left: 0.6rem;
-      right: 0.6rem;
+      top: max(0.6rem, env(safe-area-inset-top, 0px));
+      left: max(0.6rem, env(safe-area-inset-left, 0px));
+      right: max(0.6rem, env(safe-area-inset-right, 0px));
       max-width: calc(100vw - 1.2rem);
     }
   }

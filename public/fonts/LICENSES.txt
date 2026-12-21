@@ -1,0 +1,22 @@
+Self-Hosted Font Licenses — SwitchCast Official Website
+=========================================================
+
+All font files in public/fonts/ are distributed under the
+SIL Open Font License, Version 1.1 (OFL-1.1):
+https://openfontlicense.org/
+
+1. Newsreader (variable optical-size serif, wght 400–500, normal & italic)
+   Files: newsreader-latin-opsz-wght-normal.woff2
+          newsreader-latin-opsz-wght-italic.woff2
+   License: SIL Open Font License 1.1
+   Source: https://github.com/productiontype/Newsreader
+
+2. Instrument Sans (variable sans-serif, wght 400–600)
+   File: instrument-sans-latin-wght-normal.woff2
+   License: SIL Open Font License 1.1
+   Source: https://github.com/googlefonts/instrument-sans
+
+3. JetBrains Mono (variable monospace, wght 400–600)
+   File: jetbrains-mono-latin-wght-normal.woff2
+   License: SIL Open Font License 1.1
+   Source: https://github.com/JetBrains/JetBrainsMono

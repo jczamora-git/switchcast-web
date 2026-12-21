@@ -9,10 +9,9 @@ import FeatureAvailability from '../../components/docs/FeatureAvailability.astro
 <DocsLayout
   slug="region-zoom"
   whatYouLearn={[
-    'How Region Zoom enlarges a small area of a window or screen for your audience.',
-    'Every control on the SwitchCast Region Zoom Tools toolbar.',
-    'How to select, adjust, lock, apply, and reset a zoom region.',
-    'How passive click-through, app tracking, and drawing annotations work with Region Zoom.'
+    'How to enlarge a small area of a spreadsheet, document, or app.',
+    'How to pick, adjust, lock, and reset your zoom box.',
+    'How to keep clicking normally inside the app while your audience sees it zoomed in.'
   ]}
   relatedSlugs={['annotations', 'presenter-controls', 'sources-and-output']}
 >
@@ -20,126 +19,121 @@ import FeatureAvailability from '../../components/docs/FeatureAvailability.astro
   <FeatureAvailability featureId="region-zoom" variant="inline" />
   <VisualGuide
     src="/illustrations/docs/region-zoom.svg"
-    alt="Two-step Region Zoom diagram: selecting a rectangle with 8 resize handles on the left, then magnified 2.0x audience output on the right"
-    caption="Frame any area on your screen with 8 resize handles and press Enter to magnify it for your audience."
+    alt="Conceptual diagram showing an orange selection box on the left and a zoomed-in 2.0x audience view on the right"
+    caption="Draw a box around small text or charts and press Enter to zoom in for your audience."
     width={680}
     height={280}
     minVersion="1.6.0"
   />
   <p>
-    <strong>Region Zoom</strong> lets you magnify a chosen rectangle of your active source inside <code>SwitchCast Presentation Output</code> without changing Windows display scaling or shrinking your working window.
+    <strong>Region Zoom</strong> enlarges just one part of your screen for your audience—without changing your Windows text size or making your own app harder to use.
   </p>
   <p>
-    <strong>Example:</strong> You are demonstrating a dense software dashboard, spreadsheet, or code editor during a webinar. Remote viewers on laptops cannot read the tiny menu numbers. With Region Zoom, you draw a box around just the table you are explaining—your audience sees a crisp zoomed-in view while you continue clicking normally inside the original app.
+    <strong>When to use it:</strong> Imagine showing a crowded Excel sheet or website menu during a Zoom call. Draw a box around the exact column you're talking about—viewers see a big, clear close-up while you keep scrolling and clicking normally.
   </p>
 
-  <h2 id="toolbar-reference">Region Zoom Toolbar Controls</h2>
+  <h2 id="toolbar-reference">Toolbar Controls</h2>
   <p>
-    Once a presentation is live, click <strong>Region Zoom</strong> inside <strong>SwitchDeck → Tools</strong> to open the floating <code>SwitchCast Region Zoom Tools</code> toolbar (default position: right edge of your presenter monitor).
+    Once you're presenting live, click <strong>Region Zoom</strong> inside <strong>SwitchDeck → Tools</strong> to open the floating toolbar on the right side of your screen.
   </p>
-  <AdvancedDetails summary="All Region Zoom toolbar controls &amp; tooltips">
+  <AdvancedDetails summary="See every Region Zoom button">
     <div class="docs-table-wrap">
       <table class="docs-table">
         <thead>
           <tr>
-            <th>Button / Control</th>
+            <th>Button</th>
             <th>What It Does</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Select Region</strong></td>
-            <td>Opens interactive selection mode so you can drag a rectangle over the area to magnify.</td>
+            <td>Lets you drag a new box over the area you want to magnify.</td>
           </tr>
           <tr>
             <td><strong>Edit Region</strong></td>
-            <td>Re-opens resize handles on an existing or pending region (disabled when locked or when no region exists).</td>
+            <td>Brings back the corner handles so you can move or resize the box.</td>
           </tr>
           <tr>
             <td><strong>Lock / Unlock Region</strong></td>
-            <td>Locks the region to prevent accidental edits and keeps mouse clicks passing through to your app. Unlock to resize or reposition.</td>
+            <td>Locks your box so you don't bump it by accident.</td>
           </tr>
           <tr>
-            <td><strong>Zoom In (+)</strong></td>
-            <td>Tightens the zoom rectangle around its center (magnifies further, down to 5% normalized area).</td>
-          </tr>
-          <tr>
-            <td><strong>Zoom Out (−)</strong></td>
-            <td>Expands the zoom rectangle around its center (resets zoom automatically when expanded back to nearly full frame).</td>
+            <td><strong>Zoom In (+) / Zoom Out (−)</strong></td>
+            <td>Tightens or widens the zoomed area smoothly.</td>
           </tr>
           <tr>
             <td><strong>Zoom Level Badge</strong></td>
-            <td>Displays the current magnification estimate (for example, <code>2.0x</code>) while zoom is active.</td>
+            <td>Shows roughly how zoomed in you are (for example, <code>2.0x</code>).</td>
           </tr>
           <tr>
             <td><strong>Apply Pending Zoom</strong></td>
-            <td>Sends your selected region live to <code>SwitchCast Presentation Output</code>.</td>
+            <td>Sends your selected box live to your audience.</td>
           </tr>
           <tr>
             <td><strong>Reset Zoom</strong></td>
-            <td>Returns the audience view to the full unzoomed source and clears any lock.</td>
+            <td>Returns your audience to the normal full view.</td>
           </tr>
           <tr>
-            <td><strong>Close Region Zoom Toolbar</strong></td>
-            <td>Hides the toolbar while <strong>keeping</strong> the active zoom running on air.</td>
+            <td><strong>Close Toolbar</strong></td>
+            <td>Hides the toolbar while keeping your zoom active.</td>
           </tr>
         </tbody>
       </table>
     </div>
   </AdvancedDetails>
 
-  <h2 id="how-to-zoom">Selecting &amp; Applying a Zoom Region</h2>
+  <h2 id="how-to-zoom">How to Zoom In Step by Step</h2>
   <ol class="doc-steps">
     <li>
       <div class="doc-step-body">
-        <div class="doc-step-title">Start presenting and open Region Zoom</div>
-        <p>Region Zoom requires an active presentation. Open <strong>SwitchDeck → Tools → Region Zoom</strong>.</p>
+        <div class="doc-step-title">Open Region Zoom while live</div>
+        <p>Click <strong>SwitchDeck → Tools → Region Zoom</strong>.</p>
       </div>
     </li>
     <li>
       <div class="doc-step-body">
-        <div class="doc-step-title">Click Select Region and drag over the target area</div>
-        <p>Drag to draw an orange rectangle over the area you want your audience to see up close. Drag inside the rectangle to move it, or use the <strong>8 resize handles</strong> around its border to fine-tune the framing. Right-click or press <kbd>Esc</kbd> to cancel selection.</p>
-        <div class="doc-step-see"><strong>You should see:</strong> An orange outline highlighting your target area with the rest of the source gently dimmed on your screen (audience view has not changed yet).</div>
+        <div class="doc-step-title">Draw a box around the detail</div>
+        <p>Click <strong>Select Region</strong>, then drag an orange box over the area you want bigger. Drag inside the box to move it, or pull any of the 8 edge handles to resize it. Press <kbd>Esc</kbd> or right-click to cancel.</p>
+        <div class="doc-step-see"><strong>What you should see:</strong> An orange outline on your screen (your audience doesn't zoom in until the next step).</div>
       </div>
     </li>
     <li>
       <div class="doc-step-body">
-        <div class="doc-step-title">Apply the zoom</div>
-        <p>Press <kbd>Enter</kbd> or click <strong>Apply Pending Zoom</strong> on the toolbar.</p>
-        <div class="doc-step-see"><strong>You should see:</strong> <code>SwitchCast Presentation Output</code> smoothly magnifies to show only the selected region, and the toolbar displays the magnification badge (e.g., <code>2.0x</code>).</div>
+        <div class="doc-step-title">Zoom in for your audience</div>
+        <p>Press <kbd>Enter</kbd> or click <strong>Apply Pending Zoom</strong>.</p>
+        <div class="doc-step-see"><strong>What you should see:</strong> <code>SwitchCast Presentation Output</code> zooms cleanly into your box and displays a badge like <code>2.0x</code>.</div>
       </div>
     </li>
     <li>
       <div class="doc-step-body">
-        <div class="doc-step-title">Adjust or return to normal view</div>
-        <p>Use <strong>Zoom In (+)</strong> / <strong>Zoom Out (−)</strong> or <strong>Edit Region</strong> to reframe. When finished explaining the detail, click <strong>Reset Zoom</strong> to show the entire source again.</p>
+        <div class="doc-step-title">Go back to normal view</div>
+        <p>Use <strong>Zoom In (+)</strong> / <strong>Zoom Out (−)</strong> to adjust, or click <strong>Reset Zoom</strong> when you're ready to show the whole screen again.</p>
       </div>
     </li>
   </ol>
 
-  <h2 id="passive-tracking">Lock, Click-Through &amp; App Tracking</h2>
+  <h2 id="passive-tracking">Keep Working While Zoomed</h2>
   <p>
-    After applying zoom on an application window or monitor source, SwitchCast keeps a <strong>passive click-through overlay</strong> showing the orange frame and dimmed exterior for your reference only. All mouse clicks and keyboard typing pass right through to the original app so you can keep working normally.
+    While zoomed in, the orange outline stays visible only to you as a helpful guide—your mouse clicks and typing go straight through to your app. If you switch briefly to another window (like email or notes), the outline hides itself automatically and comes right back when you return to the shared app.
   </p>
-  <ul>
-    <li><strong>Application-scoped tracking:</strong> For a captured application window, if you switch to an unrelated app (like email or chat) or minimize the captured window, SwitchCast automatically hides the orange frame overlay until you bring the captured app back to the foreground.</li>
-    <li><strong>Excluded from capture:</strong> Both the <code>SwitchCast Region Zoom Tools</code> toolbar and the desktop zoom overlay enforce Windows capture exclusion (<code>WDA_EXCLUDEFROMCAPTURE</code>), so they stay private and invisible in screenshots and full-display captures.</li>
-  </ul>
-
-  <h2 id="zoom-with-annotations">Using Region Zoom with Drawings</h2>
   <p>
-    In v1.6.0, live annotations sit inside the zoomed output container in <code>SwitchCast Presentation Output</code>. When you zoom in on a region that has drawings, your annotations magnify, move, and clip cleanly alongside the zoomed content, with proportional stroke scaling.
+    Both the orange outline and the Region Zoom toolbar stay hidden from your audience and from standard screenshots.
   </p>
 
-  <DocsCallout type="note" title="Tip When Using Both Toolbars Together">
+  <h2 id="zoom-with-annotations">Zooming with Drawings</h2>
+  <p>
+    Drawings and Region Zoom work together seamlessly: any circles or highlights you add move and zoom right along with the enlarged area.
+  </p>
+
+  <DocsCallout type="note" title="Tip when using Drawing &amp; Zoom together">
     <p>
-      When using <strong>Drawing Tools</strong> in Draw mode, exit Draw mode (<kbd>Esc</kbd> or <strong>Pointer Mode</strong>) before clicking buttons on the <strong>Region Zoom</strong> toolbar so your clicks reach the zoom controls directly.
+      If Draw mode is turned on, press <kbd>Esc</kbd> first so your mouse can click the <strong>Region Zoom</strong> buttons normally.
     </p>
   </DocsCallout>
 
-  <h2 id="fallback-selector">Fallback Selector Window</h2>
+  <h2 id="fallback-selector">Zooming Slides, Cameras &amp; Videos</h2>
   <p>
-    For non-window sources (such as <strong>PowerPoint</strong>, <strong>Camera</strong>, <strong>Video</strong>, or <strong>Image</strong>), or if your system prevents the transparent desktop overlay from excluding itself from capture, SwitchCast automatically opens the dedicated <strong>Region Zoom — Presenter Only</strong> window (<code>960 × 620</code>). Drag or resize the rectangle inside that preview window, then click <strong>Apply Zoom</strong> (or press <kbd>Enter</kbd>), <strong>Reset Zoom</strong>, or <strong>Cancel (Esc)</strong>.
+    When you zoom in on a PowerPoint slide, camera, video, or photo, SwitchCast opens a private <strong>Region Zoom — Presenter Only</strong> preview window. Drag your box there, then press <kbd>Enter</kbd> (or click <strong>Apply Zoom</strong>) to show it live.
   </p>
 </DocsLayout>

@@ -84,11 +84,11 @@ const pageBannerPayload = !isHome && slug
 const breadcrumbItems = isHome
   ? [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.origin}/` },
-      { '@type': 'ListItem', position: 2, name: 'Docs', item: canonicalUrl }
+      { '@type': 'ListItem', position: 2, name: 'Help Center', item: canonicalUrl }
     ]
   : [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_CONFIG.origin}/` },
-      { '@type': 'ListItem', position: 2, name: 'Docs', item: getCanonicalUrl('/docs') },
+      { '@type': 'ListItem', position: 2, name: 'Help Center', item: getCanonicalUrl('/docs') },
       { '@type': 'ListItem', position: 3, name: docEntry?.navLabel ?? title, item: canonicalUrl }
     ];
 
@@ -97,6 +97,33 @@ const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
   itemListElement: breadcrumbItems
 };
+
+const pageSchemas: Array<Record<string, any>> = [breadcrumbSchema];
+if (!isHome) {
+  pageSchemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: title,
+    description,
+    url: canonicalUrl,
+    inLanguage: 'en',
+    author: {
+      '@type': 'Person',
+      name: SITE_CONFIG.author.name,
+      url: SITE_CONFIG.author.url
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.publisher.name,
+      url: SITE_CONFIG.publisher.url
+    },
+    about: {
+      '@type': 'SoftwareApplication',
+      name: 'SwitchCast',
+      operatingSystem: 'Windows 10, Windows 11'
+    }
+  });
+}
 ---
 
 <BaseLayout
@@ -104,8 +131,9 @@ const breadcrumbSchema = {
   description={description}
   ogTitle={seoTitle}
   ogDescription={description}
+  ogType={isHome ? 'website' : 'article'}
   canonicalUrl={canonicalUrl}
-  schema={breadcrumbSchema}
+  schema={pageSchemas}
   docSlug={isHome ? '' : (slug ?? '')}
 >
   <Navbar />
@@ -120,7 +148,7 @@ const breadcrumbSchema = {
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
-          <span>Documentation Menu</span>
+          <span>Help Center Menu</span>
         </span>
         <span class="docs-mobile-nav-chevron" aria-hidden="true">▾</span>
       </summary>
@@ -141,9 +169,11 @@ const breadcrumbSchema = {
           <nav class="docs-breadcrumbs" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span class="breadcrumb-sep" aria-hidden="true">/</span>
-            <a href="/docs/">Docs</a>
+            <a href="/docs/">Help Center</a>
             <span class="breadcrumb-sep" aria-hidden="true">/</span>
-            <span>{category}</span>
+            <span class="breadcrumb-cat">{category}</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-current" aria-current="page">{docEntry?.navLabel ?? title}</span>
           </nav>
         )}
 
@@ -181,10 +211,26 @@ const breadcrumbSchema = {
           </aside>
         )}
 
+        {!isHome && headings.length > 0 && (
+          <details class="docs-mobile-toc">
+            <summary>
+              <span>On this page</span>
+              <span class="docs-mobile-nav-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <ul class="docs-mobile-toc-list">
+              {headings.map((h) => (
+                <li class={h.depth === 3 ? 'toc-item-sub' : ''}>
+                  <a href={`#${h.id}`} class="toc-link">{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
         <div class="docs-gate-wrap" data-docs-content-gate>
           {!isHome && whatYouLearn.length > 0 && (
             <section class="docs-learn-box" aria-labelledby="what-you-learn-heading">
-              <div id="what-you-learn-heading" class="docs-learn-title">What you'll learn</div>
+              <div id="what-you-learn-heading" class="docs-learn-title">In this guide</div>
               <ul class="docs-learn-list">
                 {whatYouLearn.map((item) => (
                   <li>{item}</li>
@@ -570,6 +616,43 @@ const breadcrumbSchema = {
   </script>
 
   <script>
+    // Sidebar live filter (works independently in both desktop & mobile drawers)
+    document.querySelectorAll<HTMLInputElement>('[data-sidebar-filter]').forEach((input) => {
+      const nav = input.closest('.docs-sidebar-nav');
+      if (!nav) return;
+      const groups = Array.from(nav.querySelectorAll<HTMLDetailsElement>('.sidebar-group'));
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        groups.forEach((group) => {
+          const items = Array.from(group.querySelectorAll<HTMLLIElement>('li'));
+          let visibleCount = 0;
+          items.forEach((li) => {
+            const text = (li.textContent || '').toLowerCase();
+            const match = !q || text.includes(q);
+            li.hidden = !match;
+            if (match) visibleCount++;
+          });
+          group.hidden = visibleCount === 0;
+          if (q && visibleCount > 0) group.open = true;
+        });
+      });
+    });
+
+    // Auto-close mobile docs menu & mobile TOC on navigation or Escape
+    document.querySelectorAll<HTMLDetailsElement>('.docs-mobile-nav, .docs-mobile-toc').forEach((details) => {
+      details.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          details.open = false;
+        });
+      });
+      details.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && details.open) {
+          details.open = false;
+          details.querySelector<HTMLElement>('summary')?.focus();
+        }
+      });
+    });
+
     // Add accessible anchor links to section headings and highlight active TOC link on scroll
     const content = document.getElementById('docsContent');
     if (content) {

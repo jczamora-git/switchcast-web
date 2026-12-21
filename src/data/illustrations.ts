@@ -25,6 +25,7 @@ export interface IllustrationSlotConfig {
   width: number;
   height: number;
   alt: string;
+  caption: string;
 }
 
 export const ILLUSTRATION_SLOTS: Record<IllustrationSlotId, IllustrationSlotConfig> = {
@@ -34,7 +35,8 @@ export const ILLUSTRATION_SLOTS: Record<IllustrationSlotId, IllustrationSlotConf
     fallbackSvg: '/illustrations/hero-output-diagram.svg',
     width: 960,
     height: 460,
-    alt: 'Conceptual diagram showing applications, PowerPoint slides, cameras, and media converging into one persistent SwitchCast Presentation Output'
+    alt: 'Conceptual diagram showing applications, PowerPoint slides, cameras, and media converging into one persistent SwitchCast Presentation Output',
+    caption: 'Conceptual diagram — route applications, PowerPoint decks, cameras, and media into one persistent Presentation Output window.'
   },
   sourceRack: {
     id: 'sourceRack',
@@ -42,7 +44,8 @@ export const ILLUSTRATION_SLOTS: Record<IllustrationSlotId, IllustrationSlotConf
     fallbackSvg: '/illustrations/source-rack-diagram.svg',
     width: 640,
     height: 400,
-    alt: 'Conceptual illustration of the visual Source Rack grid distinguishing queued, selected, and live source tiles'
+    alt: 'Conceptual illustration of the visual Source Rack grid distinguishing queued, selected, and live source tiles',
+    caption: 'Conceptual diagram — adjustable 2–6 column Source Rack with live and selected states.'
   },
   externalOutput: {
     id: 'externalOutput',
@@ -50,7 +53,8 @@ export const ILLUSTRATION_SLOTS: Record<IllustrationSlotId, IllustrationSlotConf
     fallbackSvg: '/illustrations/external-display.svg',
     width: 800,
     height: 500,
-    alt: 'Conceptual diagram showing SwitchCast controls on the presenter display and clean output routed to an external screen or projector'
+    alt: 'Conceptual diagram showing SwitchCast controls on the presenter display and clean output routed to an external screen or projector',
+    caption: 'Conceptual diagram — private presenter controls on your screen, clean full-frame output for meetings or projectors.'
   },
   slideControl: {
     id: 'slideControl',
@@ -58,7 +62,8 @@ export const ILLUSTRATION_SLOTS: Record<IllustrationSlotId, IllustrationSlotConf
     fallbackSvg: '/illustrations/slide-control-diagram.svg',
     width: 640,
     height: 400,
-    alt: 'Conceptual diagram illustrating PowerPoint Slide Control with separate Preview and Live slide panels and Take Slide transition'
+    alt: 'Conceptual diagram illustrating PowerPoint Slide Control with separate Preview and Live slide panels and Take Slide transition',
+    caption: 'Conceptual diagram — browse slides privately in Preview before sending them to Live output.'
   },
   drawingZoom: {
     id: 'drawingZoom',
@@ -66,7 +71,8 @@ export const ILLUSTRATION_SLOTS: Record<IllustrationSlotId, IllustrationSlotConf
     fallbackSvg: '/illustrations/drawing-zoom-diagram.svg',
     width: 640,
     height: 400,
-    alt: 'Conceptual illustration of live drawing strokes and a selected Region Zoom frame on a presentation canvas'
+    alt: 'Conceptual illustration of live drawing strokes and a selected Region Zoom frame on a presentation canvas',
+    caption: 'Conceptual diagram — live annotations scale cleanly with the magnified Region Zoom frame.'
   },
   switchdeck: {
     id: 'switchdeck',
@@ -74,7 +80,8 @@ export const ILLUSTRATION_SLOTS: Record<IllustrationSlotId, IllustrationSlotConf
     fallbackSvg: '/illustrations/switchdeck-diagram.svg',
     width: 640,
     height: 400,
-    alt: 'Conceptual illustration of the floating SwitchDeck presenter toolbar with source navigation, mode badge, pause, blackout, and tool controls'
+    alt: 'Conceptual illustration of the floating SwitchDeck presenter toolbar with source navigation, mode badge, pause, blackout, and tool controls',
+    caption: 'Conceptual diagram — floating SwitchDeck toolbar with source switching, modes, freeze, and blackout.'
   },
   audioControls: {
     id: 'audioControls',
@@ -82,6 +89,7 @@ export const ILLUSTRATION_SLOTS: Record<IllustrationSlotId, IllustrationSlotConf
     fallbackSvg: '/illustrations/audio-controls-diagram.svg',
     width: 640,
     height: 400,
-    alt: 'Conceptual illustration of independent background music playlists and audio playback controls separated from visual presentation output'
+    alt: 'Conceptual illustration of independent background music playlists and audio playback controls separated from visual presentation output',
+    caption: 'Conceptual diagram — independent background music playlists separated from visual sources.'
   }
 };

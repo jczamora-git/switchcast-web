@@ -1,43 +1,31 @@
 ---
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import DocsVersionHighlights from '../../components/docs/DocsVersionHighlights.astro';
-import Icon, { type IconName } from '../../components/Icon.astro';
-import { DOCS_CATEGORIES, ALL_DOCS, getDocsSearchIndex } from '../../data/docs';
+import { DOCS_CATEGORIES, getDocsSearchIndex } from '../../data/docs';
 import releaseData from '../../data/release.json';
 
-const popularDocs = ALL_DOCS.filter((d) => d.popular);
 const searchIndex = getDocsSearchIndex();
-
-const iconBySlug: Record<string, IconName> = {
-  'getting-started': 'plus-square',
-  'first-presentation': 'play',
-  'sources-and-output': 'grid',
-  'powerpoint': 'presentation',
-  'switching-modes': 'shuffle',
-  'presenter-controls': 'sliders',
-  'annotations': 'pen-tool',
-  'region-zoom': 'zoom-in',
-  'media-and-audio': 'music',
-  'shortcuts': 'keyboard',
-  'settings': 'cpu',
-  'troubleshooting': 'shield',
-  'faq': 'layers',
-  'glossary': 'monitor'
-};
+const quickTopics = [
+  { label: 'PowerPoint', query: 'PowerPoint' },
+  { label: 'Projector', query: 'Projector' },
+  { label: 'Zoom & Teams', query: 'Zoom' },
+  { label: 'Blackout', query: 'Blackout' },
+  { label: 'No sound', query: 'sound' },
+  { label: 'Region Zoom', query: 'Region Zoom' }
+];
 ---
 
 <DocsLayout
   isHome={true}
-  title="SwitchCast Documentation"
-  seoTitle="SwitchCast Documentation — Guides & Tutorials"
-  description="Official SwitchCast user documentation: installation, first presentation, Source Rack, PowerPoint, SwitchDeck, Region Zoom, and troubleshooting."
+  title="SwitchCast Help Center"
+  seoTitle="SwitchCast Help Center — User Guides"
+  description="Step-by-step SwitchCast guides for Windows: installing, presenting PowerPoint slides, connecting a projector, sharing in Zoom or Teams, and fixing issues."
 >
   <section class="docs-home-hero">
-    <span class="editorial-tag">USER MANUAL · v{releaseData.version}</span>
-    <h1 class="docs-home-title">SwitchCast Documentation</h1>
+    <span class="editorial-tag">HELP CENTER · v{releaseData.version}</span>
+    <h1 class="docs-home-title">How can we help you present?</h1>
     <p class="docs-home-lead">
-      Step-by-step guides to install, configure, and present confidently with SwitchCast on Windows.
-      Whether you are teaching a class, running a webinar, or presenting on a projector, start here.
+      Step-by-step guides written for teachers, speakers, students, and meeting hosts. No technical background needed.
     </p>
 
     <div class="docs-search-wrap">
@@ -49,91 +37,86 @@ const iconBySlug: Record<string, IconName> = {
         type="search"
         id="docsSearchInput"
         class="docs-search-input"
-        placeholder="Search guides, shortcuts, tools, or issues (e.g. Region Zoom, PowerPoint, blackout)..."
-        aria-label="Search SwitchCast documentation"
+        placeholder="Search guides, e.g. PowerPoint, projector, blackout, no sound..."
+        aria-label="Search SwitchCast Help Center"
         autocomplete="off"
       />
       <div id="docsSearchResults" class="docs-search-results" hidden aria-live="polite"></div>
     </div>
-  </section>
 
-  <!-- Start Here -->
-  <section class="docs-home-section" aria-labelledby="quick-start-heading">
-    <h2 id="quick-start-heading" class="docs-section-heading">Start Here</h2>
-    <div class="docs-topic-grid">
-      <a href="/docs/getting-started/" class="docs-topic-card">
-        <div class="docs-card-head">
-          <span class="docs-card-icon"><Icon name="plus-square" size={15} /></span>
-          <span class="docs-card-meta">Beginner · 4 min</span>
-        </div>
-        <span class="topic-card-title">Download &amp; Install</span>
-        <span class="topic-card-desc">Choose the Windows Installer or Portable ZIP and prepare your display safely.</span>
-      </a>
-      <a href="/docs/first-presentation/" class="docs-topic-card">
-        <div class="docs-card-head">
-          <span class="docs-card-icon"><Icon name="play" size={15} /></span>
-          <span class="docs-card-meta">Beginner · 5 min</span>
-        </div>
-        <span class="topic-card-title">Your First Presentation</span>
-        <span class="topic-card-desc">Step-by-step walkthrough from opening SwitchCast to switching live sources.</span>
-      </a>
-      <a href="/docs/troubleshooting/" class="docs-topic-card">
-        <div class="docs-card-head">
-          <span class="docs-card-icon"><Icon name="shield" size={15} /></span>
-          <span class="docs-card-meta">Reference · 6 min</span>
-        </div>
-        <span class="topic-card-title">Troubleshooting</span>
-        <span class="topic-card-desc">Fast fixes for black screens, meeting audio, projector layout, and hotkeys.</span>
-      </a>
-      <a href={`/releases/${releaseData.releaseTag}/`} class="docs-topic-card">
-        <div class="docs-card-head">
-          <span class="docs-card-icon"><Icon name="layers" size={15} /></span>
-          <span class="docs-card-meta">v{releaseData.version}</span>
-        </div>
-        <span class="topic-card-title">Latest Release Notes</span>
-        <span class="topic-card-desc">Review verified changes, downloads, and SHA-256 checksums for v{releaseData.version}.</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- Version Highlights (Syncs dynamically with version selector) -->
-  <DocsVersionHighlights />
-
-  <!-- Popular Tutorials -->
-  <section class="docs-home-section" aria-labelledby="popular-heading">
-    <h2 id="popular-heading" class="docs-section-heading">Popular Guides</h2>
-    <div class="docs-topic-grid">
-      {popularDocs.map((doc) => (
-        <a href={doc.path} class="docs-topic-card">
-          <div class="docs-card-head">
-            <span class="docs-card-icon"><Icon name={iconBySlug[doc.slug] || 'layers'} size={15} /></span>
-            <span class="docs-card-meta">{doc.difficulty} · {doc.readTime}</span>
-          </div>
-          <span class="topic-card-title">{doc.navLabel}</span>
-          <span class="topic-card-desc">{doc.description}</span>
-        </a>
+    <div class="docs-quick-topics" aria-label="Common search topics">
+      <span class="docs-quick-label">Try:</span>
+      {quickTopics.map((topic) => (
+        <button type="button" class="docs-quick-chip" data-quick-query={topic.query}>
+          {topic.label}
+        </button>
       ))}
     </div>
   </section>
 
-  <!-- All Topics Grouped by Category -->
+  <!-- Simple 3-Step Starting Path -->
+  <section class="docs-home-section" aria-labelledby="quick-start-heading">
+    <div class="docs-section-row">
+      <h2 id="quick-start-heading" class="docs-section-heading">New to SwitchCast? Start here</h2>
+      <a href="/docs/troubleshooting/" class="docs-section-link">Fix a problem →</a>
+    </div>
+    <div class="docs-quickstart-rail editorial-shell">
+      <a href="/docs/getting-started/" class="docs-qs-step">
+        <span class="docs-qs-num">Step 1</span>
+        <span class="docs-qs-title">Install SwitchCast</span>
+        <span class="docs-qs-desc">Download the Windows Installer or Portable ZIP and open the app safely.</span>
+      </a>
+      <a href="/docs/first-presentation/" class="docs-qs-step">
+        <span class="docs-qs-num">Step 2</span>
+        <span class="docs-qs-title">Your First Presentation</span>
+        <span class="docs-qs-desc">Walk through adding content, opening output, and switching live in 5 minutes.</span>
+      </a>
+      <a href="/docs/sources-and-output/#external-displays" class="docs-qs-step">
+        <span class="docs-qs-num">Step 3</span>
+        <span class="docs-qs-title">Connect a Projector or Call</span>
+        <span class="docs-qs-desc">Share one clean window in Zoom, Meet, or Teams—or put it on a projector.</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Jump to Category -->
+  <nav class="docs-category-jumps docs-home-section" aria-label="Jump to help category">
+    {DOCS_CATEGORIES.map((cat) => (
+      <a href={`#cat-${cat.id}`} class="docs-jump-pill">
+        <span>{cat.title}</span>
+        <span class="docs-jump-count">{cat.items.length}</span>
+      </a>
+    ))}
+  </nav>
+
+  <!-- All Guides Grouped by Category (Single Authoritative Entry Per Guide) -->
   {DOCS_CATEGORIES.map((cat) => (
     <section class="docs-home-section" aria-labelledby={`cat-${cat.id}`}>
-      <h2 id={`cat-${cat.id}`} class="docs-section-heading">{cat.title}</h2>
-      <div class="docs-topic-grid">
+      <div class="docs-section-row">
+        <h2 id={`cat-${cat.id}`} class="docs-section-heading">{cat.title}</h2>
+        <span class="docs-section-note">{cat.items.length} {cat.items.length === 1 ? 'guide' : 'guides'}</span>
+      </div>
+      <div class="docs-directory-list editorial-shell">
         {cat.items.map((doc) => (
-          <a href={doc.path} class="docs-topic-card">
-            <div class="docs-card-head">
-              <span class="docs-card-icon"><Icon name={iconBySlug[doc.slug] || 'layers'} size={15} /></span>
-              <span class="docs-card-meta">{doc.difficulty} · {doc.readTime}</span>
+          <a href={doc.path} class="docs-directory-row">
+            <div class="docs-dir-main">
+              <span class="docs-dir-title">{doc.title}</span>
+              <span class="docs-dir-desc">{doc.description}</span>
             </div>
-            <span class="topic-card-title">{doc.title}</span>
-            <span class="topic-card-desc">{doc.description}</span>
+            <div class="docs-dir-meta">
+              <span>{doc.difficulty}</span>
+              <span aria-hidden="true">·</span>
+              <span>{doc.readTime}</span>
+              <span class="docs-dir-arrow" aria-hidden="true">→</span>
+            </div>
           </a>
         ))}
       </div>
     </section>
   ))}
+
+  <!-- Version Highlights (Syncs dynamically with sidebar version selector) -->
+  <DocsVersionHighlights />
 
   <script id="docsSearchData" type="application/json" set:html={JSON.stringify(searchIndex)} />
 
@@ -225,7 +208,7 @@ const iconBySlug: Record<string, IconName> = {
 
         resultsEl.hidden = false;
         if (matches.length === 0) {
-          resultsEl.innerHTML = `<div class="search-empty">No guides matched "${escapeHtml(query.trim())}". Try keywords like <strong>PowerPoint</strong>, <strong>zoom</strong>, <strong>blackout</strong>, or <strong>audio</strong>.</div>`;
+          resultsEl.innerHTML = `<div class="search-empty">No guides matched "${escapeHtml(query.trim())}". Try words like <strong>PowerPoint</strong>, <strong>projector</strong>, <strong>blackout</strong>, or <strong>sound</strong>.</div>`;
           return;
         }
 
@@ -250,6 +233,23 @@ const iconBySlug: Record<string, IconName> = {
           input.value = '';
           renderResults('');
         }
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-quick-query]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = btn.getAttribute('data-quick-query') || '';
+          input.value = q;
+          renderResults(q);
+          input.focus();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+        const active = document.activeElement;
+        if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT')) return;
+        e.preventDefault();
+        input.focus();
       });
 
       window.addEventListener('switchcast:version-change', (ev) => {

@@ -72,6 +72,39 @@ const breadcrumbSchema = {
     }
   ]
 };
+
+const releaseSchemas: Array<Record<string, any>> = [breadcrumbSchema];
+if (!isAlias && release.downloadable && release.package?.downloadUrl) {
+  const isoPublished = release.publishedAt ? release.publishedAt.split('T')[0] : undefined;
+  releaseSchemas.push({
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SwitchCast",
+    "operatingSystem": "Windows 10 (1809+), Windows 11",
+    "applicationCategory": "BusinessApplication, MultimediaApplication",
+    "softwareVersion": release.version,
+    ...(isoPublished ? { "datePublished": isoPublished } : {}),
+    "fileSize": release.package.size,
+    "downloadUrl": release.package.downloadUrl,
+    "releaseNotes": canonicalUrl,
+    "url": canonicalUrl,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": SITE_CONFIG.author.name,
+      "url": SITE_CONFIG.author.url
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": SITE_CONFIG.publisher.name,
+      "url": SITE_CONFIG.publisher.url
+    }
+  });
+}
 ---
 
 <BaseLayout 
@@ -79,21 +112,21 @@ const breadcrumbSchema = {
   description={pageDescription} 
   canonicalUrl={canonicalUrl}
   noindex={isAlias}
-  schema={breadcrumbSchema}
+  schema={releaseSchemas}
 >
   <Navbar />
   <main id="main-content" class="release-detail-page">
     <div class="container container-narrow">
       
       <!-- Back Navigation Breadcrumb -->
-      <nav class="back-nav reveal" aria-label="Breadcrumb">
+      <nav class="back-nav" aria-label="Breadcrumb">
         <a href="/releases/" class="back-link">
           ← Back to all releases
         </a>
       </nav>
 
       <!-- Release Header -->
-      <header class="detail-header reveal">
+      <header class="detail-header">
         <div class="detail-badges">
           <span class={`badge-status ${release.isLatest ? 'badge-latest' : 'badge-previous'}`}>
             {release.status}
@@ -324,8 +357,8 @@ const breadcrumbSchema = {
       </section>
 
       <!-- Bottom Navigation -->
-      <div class="bottom-nav reveal">
-        <a href="/releases" class="back-link">
+      <div class="bottom-nav">
+        <a href="/releases/" class="back-link">
           ← Back to all releases
         </a>
       </div>
@@ -340,6 +373,7 @@ const breadcrumbSchema = {
     padding-top: 2.5rem;
     padding-bottom: 5rem;
     min-height: 80vh;
+    min-height: 80dvh;
   }
 
   .back-nav {
@@ -401,10 +435,11 @@ const breadcrumbSchema = {
 
   .detail-title {
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 4vw, 3.25rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: #ffffff;
+    font-size: clamp(2.3rem, 4.2vw, 3.25rem);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    letter-spacing: -0.024em;
+    color: var(--sc-text-primary);
     margin-bottom: 0.75rem;
   }
 
@@ -425,10 +460,10 @@ const breadcrumbSchema = {
   }
 
   .highlights-heading {
-    font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--sc-text-primary);
     margin-bottom: 1rem;
   }
 
@@ -477,14 +512,14 @@ const breadcrumbSchema = {
 
   .download-banner-info {
     flex: 1;
-    min-width: 260px;
+    min-width: 0;
   }
 
   .download-banner-title {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--sc-text-primary);
     margin-bottom: 0.4rem;
   }
 
@@ -628,10 +663,10 @@ const breadcrumbSchema = {
   }
 
   .notes-heading {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--sc-text-primary);
   }
 
   .notes-content {
@@ -640,10 +675,11 @@ const breadcrumbSchema = {
 
   .notes-content :global(.release-heading) {
     font-family: var(--font-display);
-    color: #ffffff;
+    font-weight: 400;
+    color: var(--sc-text-primary);
     margin-top: 2.25rem;
     margin-bottom: 1rem;
-    line-height: 1.25;
+    line-height: 1.15;
   }
 
   .notes-content :global(.h1) {
@@ -651,16 +687,18 @@ const breadcrumbSchema = {
   }
 
   .notes-content :global(.h2) {
-    font-size: 1.35rem;
-    font-weight: 700;
+    font-size: 1.55rem;
+    font-weight: 450;
+    font-optical-sizing: auto;
     border-bottom: 1px solid var(--sc-border-subtle);
     padding-bottom: 0.5rem;
   }
 
   .notes-content :global(.h3) {
-    font-size: 1.15rem;
+    font-family: var(--font-sans);
+    font-size: 1.08rem;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--sc-text-primary);
     margin-top: 1.75rem;
   }
 
@@ -715,6 +753,8 @@ const breadcrumbSchema = {
     border-radius: var(--radius-sm);
     padding: 1rem 1.25rem;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
     margin: 1.25rem 0;
     font-family: var(--font-mono);
     font-size: 0.85rem;
@@ -729,12 +769,15 @@ const breadcrumbSchema = {
     padding: 0.15rem 0.35rem;
     border-radius: 3px;
     color: #ffffff;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .notes-content :global(a) {
     color: var(--sc-accent);
     text-decoration: underline;
     text-underline-offset: 2px;
+    overflow-wrap: anywhere;
   }
 
   .notes-content :global(a:hover) {
@@ -743,6 +786,8 @@ const breadcrumbSchema = {
 
   .notes-content :global(.table-container) {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
     margin: 1.5rem 0;
     border: 1px solid var(--sc-border-subtle);
     border-radius: var(--radius-sm);
@@ -780,10 +825,10 @@ const breadcrumbSchema = {
   }
 
   .instructions-heading {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #ffffff;
-    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--sc-text-primary);
+    font-family: var(--font-sans);
     margin-bottom: 1.25rem;
     letter-spacing: -0.01em;
   }
@@ -824,8 +869,9 @@ const breadcrumbSchema = {
 
   .step-content strong {
     font-size: 0.88rem;
-    color: #ffffff;
-    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--sc-text-primary);
+    font-family: var(--font-sans);
   }
 
   .step-content p {
@@ -842,6 +888,8 @@ const breadcrumbSchema = {
     font-size: 0.78rem;
     font-family: var(--font-mono);
     color: var(--sc-text-primary);
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .download-banner-actions-group {
@@ -880,25 +928,41 @@ const breadcrumbSchema = {
     }
   }
 
+  @media (max-width: 820px) {
+    .hash-copy-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
   @media (max-width: 640px) {
-    .download-banner {
-      padding: 1.5rem 1.25rem;
+    .highlights-card,
+    .instructions-card,
+    .download-banner,
+    .release-notes-section {
+      padding: 1.4rem 1.2rem;
     }
 
     .banner-dl-btn {
       width: 100%;
       text-align: center;
       justify-content: center;
-    }
-
-    .release-notes-section {
-      padding: 1.5rem 1.25rem;
+      white-space: normal;
     }
 
     .banner-footer-row {
       flex-direction: column;
       align-items: flex-start;
       gap: 0.75rem;
+    }
+
+    .checksum-block {
+      min-width: 0;
+      width: 100%;
     }
   }
 </style>

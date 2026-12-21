@@ -23,6 +23,7 @@ const softwareSchema = {
   "@type": "SoftwareApplication",
   "name": "SwitchCast",
   "operatingSystem": "Windows 10 (1809+), Windows 11",
+  "softwareRequirements": releaseData.minWindowsVersion,
   "applicationCategory": "BusinessApplication, MultimediaApplication",
   "softwareVersion": releaseData.version,
   ...(releaseIsoDate ? { "dateModified": releaseIsoDate } : {}),
@@ -48,6 +49,31 @@ const softwareSchema = {
   },
   "description": pageDescription
 };
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": SITE_CONFIG.siteName,
+  "url": canonicalUrl,
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": SITE_CONFIG.publisher.name,
+    "url": SITE_CONFIG.publisher.url
+  }
+};
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": SITE_CONFIG.publisher.name,
+  "url": SITE_CONFIG.publisher.url,
+  "founder": {
+    "@type": "Person",
+    "name": SITE_CONFIG.author.name
+  },
+  "logo": `${SITE_CONFIG.origin}/assets/switchcast-logo.svg`
+};
 ---
 
 <BaseLayout 
@@ -58,7 +84,7 @@ const softwareSchema = {
   twitterTitle={SITE_CONFIG.twitterTitle}
   twitterDescription={SITE_CONFIG.twitterDescription}
   canonicalUrl={canonicalUrl}
-  schema={softwareSchema}
+  schema={[softwareSchema, websiteSchema, organizationSchema]}
 >
   <Navbar />
   <main id="main-content">

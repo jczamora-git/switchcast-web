@@ -6,346 +6,227 @@ import releaseData from '../../data/release.json';
 <DocsLayout
   slug="troubleshooting"
   whatYouLearn={[
-    'Fast, safe fixes for the 10 most common SwitchCast issues.',
-    'How to collect local diagnostic reports without uploading anything automatically.'
+    'Quick, easy fixes for the 10 most common SwitchCast problems.',
+    'Safe checks you can try without turning off Windows security.'
   ]}
   relatedSlugs={['settings', 'sources-and-output', 'media-and-audio', 'faq']}
 >
   <p>
-    Every issue below follows the same quick checklist. Try the steps in order—none of them require disabling antivirus software or modifying Windows system security.
+    Try the quick steps below in order. None of them require turning off antivirus software or changing Windows security settings.
   </p>
 
   <!-- 1 -->
   <section class="issue-card" id="window-not-appearing">
-    <div class="issue-card-header"><h2>Application Window Not Appearing</h2></div>
+    <div class="issue-card-header"><h2>Application Window Not Found</h2></div>
     <div class="issue-card-body">
       <div class="issue-row">
-        <div class="issue-label">Problem</div>
-        <div class="issue-value"><p>An app you want to present does not show up inside <strong>Add Source → Application Windows</strong>.</p></div>
+        <div class="issue-label">What happened</div>
+        <div class="issue-value"><p>An app you want to share doesn't appear under <strong>Add Source → Application Windows</strong>.</p></div>
       </div>
       <div class="issue-row">
-        <div class="issue-label">Possible Cause</div>
-        <div class="issue-value"><p>The app was opened after the dialog loaded, is minimized to the system tray, or is running as a background process without a normal window.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">What to Try</div>
+        <div class="issue-label">Quick fixes</div>
         <div class="issue-value">
           <ul>
-            <li>Restore the app so it is visible on your desktop (not minimized).</li>
-            <li>Click <strong>Refresh</strong> inside the <strong>Add Source</strong> dialog.</li>
-            <li>Clear any text inside <strong>Filter available sources…</strong>.</li>
+            <li>Make sure the app is open on your desktop (not minimized to the taskbar).</li>
+            <li>Click <strong>Refresh</strong> inside the <strong>Add Source</strong> window.</li>
+            <li>Clear anything typed into the search box (<strong>Filter available sources…</strong>).</li>
           </ul>
         </div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">Expected Result</div>
-        <div class="issue-value"><p>The open application window appears in the list and can be selected and added to the queue.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">When to Report</div>
-        <div class="issue-value"><p>If a standard visible desktop window still never appears after clicking Refresh, copy a diagnostic report from <strong>Settings → Diagnostics &amp; Logs</strong> and open an issue on <a href={`${releaseData.sourceRepoUrl}/issues`} target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 2 -->
   <section class="issue-card" id="black-or-blank">
-    <div class="issue-card-header"><h2>Source Showing Black or Blank Output</h2></div>
+    <div class="issue-card-header"><h2>Screen Looks Black or Blank</h2></div>
     <div class="issue-card-body">
       <div class="issue-row">
-        <div class="issue-label">Problem</div>
-        <div class="issue-value"><p><code>SwitchCast Presentation Output</code> shows a black, frozen, or blank frame for a selected source.</p></div>
+        <div class="issue-label">What happened</div>
+        <div class="issue-value"><p><code>SwitchCast Presentation Output</code> shows a black or blank screen.</p></div>
       </div>
       <div class="issue-row">
-        <div class="issue-label">Possible Cause</div>
-        <div class="issue-value"><p><strong>Blackout</strong> may be enabled, the captured window may be minimized, the app may block OS screen capture (DRM/protected content), or a GPU driver issue may affect hardware rendering.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">What to Try</div>
+        <div class="issue-label">Quick fixes</div>
         <div class="issue-value">
           <ul>
-            <li>Check the status pill on <strong>SwitchDeck</strong> or <strong>Dashboard</strong>—if it says <code>BLACKOUT</code>, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> or click <strong>End Blackout</strong>.</li>
-            <li>Restore the source window if it is minimized to the taskbar (Windows suspends capture frames for minimized windows).</li>
-            <li>If the source is DRM-protected video or a banking/password window, Windows blocks third-party capture by design.</li>
-            <li>Open <strong>Settings → Performance → Rendering Mode</strong> and try <strong>Compatibility Mode</strong> (WARP), then restart your presentation.</li>
+            <li>Check <strong>SwitchDeck</strong>—if it says <code>BLACKOUT</code>, press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> or click <strong>End Blackout</strong>.</li>
+            <li>If the shared app is minimized, restore it so Windows keeps sending its picture.</li>
+            <li>Note: streaming apps (like Netflix) and banking/password windows block screen capture on purpose—Windows keeps those black for privacy.</li>
+            <li>Still blank? Open <strong>Settings → Performance → Rendering Mode</strong>, pick <strong>Compatibility Mode</strong>, and restart your presentation.</li>
           </ul>
         </div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">Expected Result</div>
-        <div class="issue-value"><p>The live window or media content appears cleanly inside <code>SwitchCast Presentation Output</code>.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">When to Report</div>
-        <div class="issue-value"><p>If non-protected, un-minimized windows remain black even in <strong>Compatibility Mode</strong>, include the active backend/GPU info from <strong>Settings → Performance</strong> in a GitHub issue.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 3 -->
   <section class="issue-card" id="powerpoint-issues">
-    <div class="issue-card-header"><h2>PowerPoint Not Displaying Correctly</h2></div>
+    <div class="issue-card-header"><h2>PowerPoint Not Showing Properly</h2></div>
     <div class="issue-card-body">
       <div class="issue-row">
-        <div class="issue-label">Problem</div>
-        <div class="issue-value"><p>Slides fail to import, look blank, or live slideshow capture does not show animations.</p></div>
+        <div class="issue-label">What happened</div>
+        <div class="issue-value"><p>Slides won't import, appear blank, or don't animate.</p></div>
       </div>
       <div class="issue-row">
-        <div class="issue-label">Possible Cause</div>
-        <div class="issue-value"><p>The file is an older <code>.ppt</code> format, Microsoft PowerPoint desktop is not installed, PowerPoint has a blocking dialog open, or the file path was moved.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">What to Try</div>
+        <div class="issue-label">Quick fixes</div>
         <div class="issue-value">
           <ul>
-            <li>Confirm the file ends with <code>.pptx</code> (save legacy <code>.ppt</code> files as <code>.pptx</code> in PowerPoint first).</li>
-            <li>Verify Microsoft PowerPoint desktop opens the file normally with no activation, repair, or Protected View prompt.</li>
-            <li>If a card shows <strong>Unavailable</strong> in the <strong>Source Rack</strong>, remove it and re-import from its current folder.</li>
-            <li>For static decks, click <strong>Refresh thumbnail</strong> in the card's <strong>…</strong> menu.</li>
+            <li>Make sure your file ends in <code>.pptx</code>. (If it's an older <code>.ppt</code> file, open it in PowerPoint and save it as <code>.pptx</code>.)</li>
+            <li>Open the file once in Microsoft PowerPoint desktop to dismiss any pop-up messages (like Protected View or sign-in prompts).</li>
+            <li>If the card says <strong>Unavailable</strong> in your Source Rack, remove it and add it again from its current folder.</li>
+            <li>For missing preview pictures, click the card's <strong>…</strong> menu and pick <strong>Refresh thumbnail</strong>.</li>
           </ul>
         </div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">Expected Result</div>
-        <div class="issue-value"><p>Slide thumbnails appear in <strong>Slide Control → SLIDE FILMSTRIP</strong> and display immediately when you click <strong>Take Slide</strong>.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">When to Report</div>
-        <div class="issue-value"><p>If a valid <code>.pptx</code> file with PowerPoint installed fails repeatedly, open <strong>Settings → Diagnostics &amp; Logs</strong>, copy the latest incident report, and submit it on GitHub.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 4 -->
   <section class="issue-card" id="projector-issues">
-    <div class="issue-card-header"><h2>Projector Showing Wrong Output</h2></div>
+    <div class="issue-card-header"><h2>Projector Showing the Wrong Screen</h2></div>
     <div class="issue-card-body">
       <div class="issue-row">
-        <div class="issue-label">Problem</div>
-        <div class="issue-value"><p>The projector mirrors your laptop controls or puts Presentation Output on the wrong monitor.</p></div>
+        <div class="issue-label">What happened</div>
+        <div class="issue-value"><p>The projector copies your laptop controls, or the presentation shows up on the wrong monitor.</p></div>
       </div>
       <div class="issue-row">
-        <div class="issue-label">Possible Cause</div>
-        <div class="issue-value"><p>Windows is set to <strong>Duplicate</strong> instead of <strong>Extend</strong>, or <strong>Preferred Presentation Display</strong> points to a different screen.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">What to Try</div>
+        <div class="issue-label">Quick fixes</div>
         <div class="issue-value">
           <ul>
-            <li>Press <kbd>Win</kbd> + <kbd>P</kbd> and select <strong>Extend</strong>.</li>
-            <li>In SwitchCast, open <strong>Settings → Presenter</strong> and verify <strong>Auto-Detect External Display</strong> is <strong>On</strong>.</li>
-            <li>If you have three or more screens, choose the projector explicitly in <strong>Preferred Presentation Display</strong>.</li>
+            <li>Press <kbd>Win</kbd> + <kbd>P</kbd> on your keyboard and pick <strong>Extend</strong> (not Duplicate).</li>
+            <li>Open <strong>Settings → Presenter</strong> in SwitchCast and check that <strong>Auto-Detect External Display</strong> is <strong>On</strong>.</li>
+            <li>Using 3 or more screens? Pick the projector from <strong>Preferred Presentation Display</strong>.</li>
           </ul>
         </div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">Expected Result</div>
-        <div class="issue-value"><p>Your laptop shows SwitchCast controls while the projector displays only <code>SwitchCast Presentation Output</code> in fullscreen.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">When to Report</div>
-        <div class="issue-value"><p>If <code>SwitchCast Presentation Output</code> repeatedly chooses the wrong screen in Extend mode after selecting a Preferred Display, share your monitor layout details in a GitHub issue.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 5 -->
   <section class="issue-card" id="audio-issues">
-    <div class="issue-card-header"><h2>Audience Cannot Hear Audio</h2></div>
+    <div class="issue-card-header"><h2>Audience Cannot Hear Sound</h2></div>
     <div class="issue-card-body">
       <div class="issue-row">
-        <div class="issue-label">Problem</div>
-        <div class="issue-value"><p>You can hear a presentation video or background music locally, but online meeting participants cannot.</p></div>
+        <div class="issue-label">What happened</div>
+        <div class="issue-value"><p>You can hear music or video on your computer, but people in your online meeting can't.</p></div>
       </div>
       <div class="issue-row">
-        <div class="issue-label">Possible Cause</div>
-        <div class="issue-value"><p>System audio sharing is disabled in Zoom, Google Meet, or Microsoft Teams, or the video/music volume in SwitchCast is muted.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">What to Try</div>
+        <div class="issue-label">Quick fixes</div>
         <div class="issue-value">
           <ul>
-            <li>Confirm audio plays on your own speakers/headphones and is not muted in the <strong>VIDEO ON AIR</strong> bar or <strong>Music Player</strong>.</li>
-            <li>In your conferencing app, stop and restart screen sharing with <strong>Share sound</strong> / <strong>Include computer sound</strong> / <strong>Share system audio</strong> checked.</li>
-            <li>Verify Windows output volume matches the device selected by your meeting app.</li>
+            <li>Make sure volume isn't muted on the <strong>VIDEO ON AIR</strong> bar, <strong>Music Player</strong>, or Windows taskbar.</li>
+            <li>In Zoom, Google Meet, or Teams, stop sharing and share again with <strong>Share sound</strong> / <strong>Include computer sound</strong> / <strong>Share system audio</strong> checked.</li>
           </ul>
         </div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">Expected Result</div>
-        <div class="issue-value"><p>Remote attendees hear video audio and/or background music alongside the shared window.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">When to Report</div>
-        <div class="issue-value"><p>If <strong>no audio plays locally on your PC</strong> from a supported <code>.mp4</code>/<code>.mp3</code>/<code>.wav</code> file when unmuted, report the file format and logs on GitHub.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 6 -->
   <section class="issue-card" id="video-issues">
-    <div class="issue-card-header"><h2>Video Playback Problems</h2></div>
+    <div class="issue-card-header"><h2>Video Will Not Play Smoothly</h2></div>
     <div class="issue-card-body">
       <div class="issue-row">
-        <div class="issue-label">Problem</div>
-        <div class="issue-value"><p>A video source will not play, stutters, or appears frozen on air.</p></div>
+        <div class="issue-label">What happened</div>
+        <div class="issue-value"><p>A video clip won't play, pauses, or stutters.</p></div>
       </div>
       <div class="issue-row">
-        <div class="issue-label">Possible Cause</div>
-        <div class="issue-value"><p>Unsupported video codec, missing file path, or presentation is currently in <strong>Pause</strong> or <strong>Blackout</strong> mode.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">What to Try</div>
+        <div class="issue-label">Quick fixes</div>
         <div class="issue-value">
           <ul>
-            <li>Check that the video is one of the supported containers: <code>.mp4</code>, <code>.m4v</code>, <code>.wmv</code>, <code>.mov</code>, <code>.avi</code>, or <code>.mkv</code>.</li>
-            <li>Confirm the status pill says <code>LIVE</code> (not <code>PAUSED</code> or <code>BLACKOUT</code>).</li>
-            <li>Test the video file in the standard Windows Media Player / Movies &amp; TV app to ensure Windows has the required codec.</li>
-            <li>Try converting unusual formats to standard H.264/AAC <code>.mp4</code>.</li>
+            <li>Check that SwitchCast isn't in <code>PAUSED</code> or <code>BLACKOUT</code> mode.</li>
+            <li>Confirm the file is a supported type: <code>.mp4</code>, <code>.m4v</code>, <code>.wmv</code>, <code>.mov</code>, <code>.avi</code>, or <code>.mkv</code>.</li>
+            <li>Double-click the clip in Windows first—if Windows can't play it smoothly either, try converting it to a standard <code>.mp4</code> file.</li>
           </ul>
         </div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">Expected Result</div>
-        <div class="issue-value"><p>The video plays smoothly inside <code>SwitchCast Presentation Output</code> with working seek, loop, pause, and mute controls.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">When to Report</div>
-        <div class="issue-value"><p>If a standard H.264 <code>.mp4</code> plays in Windows Media Player but fails inside SwitchCast, attach the incident log on GitHub.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 7 -->
   <section class="issue-card" id="controls-not-appearing">
-    <div class="issue-card-header"><h2>Presenter Controls Not Appearing</h2></div>
+    <div class="issue-card-header"><h2>SwitchDeck Controls Disappeared</h2></div>
     <div class="issue-card-body">
       <div class="issue-row">
-        <div class="issue-label">Problem</div>
-        <div class="issue-value"><p>You started presenting, but <strong>SwitchDeck</strong> (the floating dock) is not visible on screen.</p></div>
+        <div class="issue-label">What happened</div>
+        <div class="issue-value"><p>You started presenting, but the floating <strong>SwitchDeck</strong> bar isn't on screen.</p></div>
       </div>
       <div class="issue-row">
-        <div class="issue-label">Possible Cause</div>
-        <div class="issue-value"><p><strong>Auto-Open Presenter Dock</strong> is disabled, SwitchDeck was auto-hidden to the top edge of the screen, or <strong>Dock Always on Top</strong> is turned off.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">What to Try</div>
+        <div class="issue-label">Quick fixes</div>
         <div class="issue-value">
           <ul>
-            <li>Move your mouse to the top-center edge of your presenter monitor to check for the small auto-hide reveal pill.</li>
-            <li>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> or click <strong>Presenter Dock</strong> in the <strong>Dashboard</strong> header.</li>
-            <li>Check <strong>Settings → Presenter</strong> and verify <strong>Auto-Open Presenter Dock</strong> and <strong>Dock Always on Top</strong> are <strong>On</strong>.</li>
+            <li>Move your mouse to the very top-center of your screen to check if SwitchDeck is tucked away (hidden).</li>
+            <li>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> or click <strong>Presenter Dock</strong> on the <strong>Dashboard</strong>.</li>
+            <li>In <strong>Settings → Presenter</strong>, make sure <strong>Auto-Open Presenter Dock</strong> and <strong>Dock Always on Top</strong> are <strong>On</strong>.</li>
           </ul>
         </div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">Expected Result</div>
-        <div class="issue-value"><p>SwitchDeck floats visibly above your active applications without stealing keyboard focus.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">When to Report</div>
-        <div class="issue-value"><p>If SwitchDeck never appears even after clicking <strong>Presenter Dock</strong> on the Dashboard, copy diagnostics from <strong>Settings → Diagnostics &amp; Logs</strong> and report it.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 8 -->
   <section class="issue-card" id="shortcuts-issues">
-    <div class="issue-card-header"><h2>Keyboard Shortcuts Not Responding</h2></div>
+    <div class="issue-card-header"><h2>Keyboard Shortcuts Not Working</h2></div>
     <div class="issue-card-body">
       <div class="issue-row">
-        <div class="issue-label">Problem</div>
-        <div class="issue-value"><p>Global hotkeys such as <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>→</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> do nothing.</p></div>
+        <div class="issue-label">What happened</div>
+        <div class="issue-value"><p>Pressing shortcuts like <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>→</kbd> or <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> does nothing.</p></div>
       </div>
       <div class="issue-row">
-        <div class="issue-label">Possible Cause</div>
-        <div class="issue-value"><p><strong>Enable Global Hotkeys</strong> is off, another running program already claimed the same shortcut, or an older <code>settings.json</code> lacks newer bindings like <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">What to Try</div>
+        <div class="issue-label">Quick fixes</div>
         <div class="issue-value">
           <ul>
-            <li>Open <strong>Settings → Presenter</strong> and confirm <strong>Enable Global Hotkeys</strong> is <strong>On</strong>.</li>
-            <li>Open <strong>Settings → Shortcuts</strong> and click <strong>Reset to Defaults</strong> if you upgraded from an older version.</li>
-            <li>Close background tools (recording suites, screenshot utilities, or overlay apps) that might hold the same <code>Ctrl+Shift</code> combination, then restart SwitchCast.</li>
+            <li>Make sure <strong>Enable Global Hotkeys</strong> is <strong>On</strong> under <strong>Settings → Presenter</strong>.</li>
+            <li>Just updated SwitchCast? Open <strong>Settings → Shortcuts</strong> and click <strong>Reset to Defaults</strong>.</li>
+            <li>Close screenshot or recording tools that might be using the same key combination, then reopen SwitchCast.</li>
           </ul>
         </div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">Expected Result</div>
-        <div class="issue-value"><p>Shortcuts trigger source switching, Pause, Blackout, SwitchDeck, and Draw mode immediately even from other apps.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">When to Report</div>
-        <div class="issue-value"><p>If shortcuts fail with no conflicting apps running and global hotkeys enabled, check <code>%LOCALAPPDATA%\SwitchCast\Logs\</code> and report the issue.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 9 -->
   <section class="issue-card" id="performance-issues">
-    <div class="issue-card-header"><h2>Performance or Lag Issues</h2></div>
+    <div class="issue-card-header"><h2>Output Feels Slow or Choppy</h2></div>
     <div class="issue-card-body">
       <div class="issue-row">
-        <div class="issue-label">Problem</div>
-        <div class="issue-value"><p>Screen output feels choppy, slow to switch, or uses more CPU/memory than expected.</p></div>
+        <div class="issue-label">What happened</div>
+        <div class="issue-value"><p>Switching sources feels sluggish or video looks choppy.</p></div>
       </div>
       <div class="issue-row">
-        <div class="issue-label">Possible Cause</div>
-        <div class="issue-value"><p>Running on software rendering on a heavy 4K display, high background GPU load from meeting/browser apps, or experimental GPU presentation toggled on incompatible drivers.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">What to Try</div>
+        <div class="issue-label">Quick fixes</div>
         <div class="issue-value">
           <ul>
-            <li>Open <strong>Settings → Performance</strong> and confirm <strong>Rendering Mode</strong> is set to <strong>Auto (Recommended)</strong> (or try <strong>Prefer Hardware</strong> if on a capable GPU).</li>
-            <li>If you turned on <strong>GPU-Resident Presentation (EXPERIMENTAL)</strong>, toggle it back <strong>Off</strong> while idle.</li>
-            <li>Close unused heavy browser tabs or video calls running simultaneously.</li>
-            <li>Briefly toggle <strong>Enable Performance Telemetry</strong> while testing to check Output FPS and dropped frames, then turn it back off.</li>
+            <li>Close extra heavy browser tabs or programs you don't need during your talk.</li>
+            <li>Open <strong>Settings → Performance</strong> and leave <strong>Rendering Mode</strong> on <strong>Auto (Recommended)</strong>, with experimental options turned <strong>Off</strong>.</li>
           </ul>
         </div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">Expected Result</div>
-        <div class="issue-value"><p>Smooth frame delivery inside <code>SwitchCast Presentation Output</code> with responsive source switching.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">When to Report</div>
-        <div class="issue-value"><p>If lag persists across sources, share your GPU adapter, Direct3D level, Rendering Mode, and telemetry readout on GitHub.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 10 -->
   <section class="issue-card" id="download-issues">
-    <div class="issue-card-header"><h2>Problems Finding Downloaded Files</h2></div>
+    <div class="issue-card-header"><h2>Cannot Find Your Downloaded File</h2></div>
     <div class="issue-card-body">
       <div class="issue-row">
-        <div class="issue-label">Problem</div>
-        <div class="issue-value"><p>You clicked Download, but cannot locate the SwitchCast installer or Portable ZIP.</p></div>
+        <div class="issue-label">What happened</div>
+        <div class="issue-value"><p>You clicked Download, but can't find the installer or ZIP file.</p></div>
       </div>
       <div class="issue-row">
-        <div class="issue-label">Possible Cause</div>
-        <div class="issue-value"><p>Your browser saved the file to a custom folder, the download is still finishing, or a browser prompt is waiting for confirmation.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">What to Try</div>
+        <div class="issue-label">Quick fixes</div>
         <div class="issue-value">
           <ul>
-            <li>Press <kbd>Ctrl</kbd>+<kbd>J</kbd> in your browser (Chrome, Edge, or Firefox) to open Downloads history, then click <strong>Show in folder</strong> next to <code>{releaseData.filename}</code> or <code>{releaseData.portableFilename}</code>.</li>
-            <li>Check the default Windows <code>Downloads</code> folder in File Explorer.</li>
-            <li>If the file is missing or incomplete, re-download directly from the <a href="/releases/">SwitchCast Releases page</a>.</li>
+            <li>Press <kbd>Ctrl</kbd>+<kbd>J</kbd> in your browser to see your Downloads list, then click <strong>Show in folder</strong> next to <code>{releaseData.filename}</code> or <code>{releaseData.portableFilename}</code>.</li>
+            <li>Check your Windows <strong>Downloads</strong> folder in File Explorer.</li>
+            <li>Need a fresh copy? Grab it from the <a href="/releases/">SwitchCast Releases page</a>.</li>
           </ul>
         </div>
       </div>
-      <div class="issue-row">
-        <div class="issue-label">Expected Result</div>
-        <div class="issue-value"><p>You locate the complete <code>.exe</code> installer or <code>.zip</code> archive ready to verify and run.</p></div>
-      </div>
-      <div class="issue-row">
-        <div class="issue-label">When to Report</div>
-        <div class="issue-value"><p>If a link on the website returns a 404 or fails to download from GitHub Releases, report the exact link and release version on GitHub.</p></div>
-      </div>
     </div>
   </section>
+
+  <h2 id="still-stuck">Still Need Help?</h2>
+  <p>
+    Open <strong>Settings → Diagnostics &amp; Logs</strong> inside SwitchCast to view or copy a private report (nothing is ever uploaded automatically), then share what happened on <a href={`${releaseData.sourceRepoUrl}/issues`} target="_blank" rel="noopener noreferrer">GitHub Issues</a>.
+  </p>
 </DocsLayout>

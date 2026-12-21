@@ -10,6 +10,7 @@ interface Props {
   description?: string;
   ogTitle?: string;
   ogDescription?: string;
+  ogType?: 'website' | 'article';
   twitterTitle?: string;
   twitterDescription?: string;
   canonicalUrl?: string;
@@ -25,6 +26,7 @@ const {
   description,
   ogTitle,
   ogDescription,
+  ogType = 'website',
   twitterTitle,
   twitterDescription,
   canonicalUrl: customCanonical,
@@ -53,27 +55,28 @@ const meta = buildPageMetadata({
 
 // If custom canonical is explicitly passed, honor it
 const canonicalHref = customCanonical ?? meta.canonicalUrl;
+const schemaItems = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
     <link rel="canonical" href={canonicalHref} />
     <meta name="robots" content={meta.noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <meta name="google-site-verification" content={meta.googleSiteVerification} />
-    <meta name="theme-color" content="#08080a" />
+    <meta name="theme-color" content="#09090d" />
     <meta name="color-scheme" content="dark" />
 
     <!-- Favicon & Icons -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/svg+xml" href="/assets/switchcast-logo.svg" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={meta.siteName} />
     <meta property="og:url" content={canonicalHref} />
     <meta property="og:title" content={meta.ogTitle} />
@@ -92,26 +95,25 @@ const canonicalHref = customCanonical ?? meta.canonicalUrl;
     <meta name="twitter:image" content={meta.image} />
     <meta name="twitter:image:alt" content={meta.imageAlt} />
 
-    <!-- Google Fonts: Inter, Space Grotesk, JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Preload Self-Hosted Critical Fonts (OFL-1.1, Zero Third-Party Requests) -->
+    <link rel="preload" href="/fonts/newsreader-latin-opsz-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Structured Data JSON-LD (Page Specific) -->
-    {schema && (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    )}
+    {schemaItems.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
   </head>
   <body>
-    <div class="bg-grid" aria-hidden="true"></div>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <slot />
     {PUBLIC_ASSISTANT_VISIBLE && <AssistantWidget docSlug={docSlug} />}
 
-    <!-- Scroll Reveal and Global Interactions Script -->
+    <!-- Scroll Reveal Script -->
     <script>
-      // Intersection Observer for staggered scroll reveals
       document.addEventListener('DOMContentLoaded', () => {
         const reveals = document.querySelectorAll('.reveal');
+        if (!reveals.length) return;
         if ('IntersectionObserver' in window) {
           const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -120,7 +122,7 @@ const canonicalHref = customCanonical ?? meta.canonicalUrl;
                 observer.unobserve(entry.target);
               }
             });
-          }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+          }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
 
           reveals.forEach(el => observer.observe(el));
         } else {

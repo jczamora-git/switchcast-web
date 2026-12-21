@@ -1,9 +1,6 @@
 ---
-// Supporting Verified Controls Strip — Zero Emojis, Vector Icons, Linked to Docs
-import Icon, { type IconName } from './Icon.astro';
-
+// Quick-Reference Live Control Matrix — Linked to Verified Docs
 interface ControlItem {
-  icon: IconName;
   title: string;
   shortcut: string;
   description: string;
@@ -12,31 +9,27 @@ interface ControlItem {
 
 const controls: ControlItem[] = [
   {
-    icon: 'pause',
     title: 'Freeze / Pause',
-    shortcut: 'Ctrl+Shift+P',
-    description: 'Hold the last frame steady on screen while preparing your next window privately.',
+    shortcut: 'Ctrl + Shift + P',
+    description: 'Temporarily hold the current presentation frame while you prepare your next content.',
     href: '/docs/presenter-controls/#freeze-vs-blackout'
   },
   {
-    icon: 'eye-off',
     title: 'Privacy Blackout',
-    shortcut: 'Ctrl+Shift+B',
-    description: 'Drop audience output to solid black and pause active video instantly during breaks.',
+    shortcut: 'Ctrl + Shift + B',
+    description: 'Turn the audience output black during breaks or whenever you need to hide the presentation.',
     href: '/docs/presenter-controls/#freeze-vs-blackout'
   },
   {
-    icon: 'shuffle',
     title: 'Switching Modes',
     shortcut: 'L / A+L / A',
-    description: 'Choose Live Only, Active + Live, or Active Only to control window focus independently.',
+    description: 'Choose how selecting a source affects your current presentation and audience output.',
     href: '/docs/switching-modes/'
   },
   {
-    icon: 'keyboard',
     title: 'Global Shortcuts',
-    shortcut: 'Ctrl+Shift+1–3, A',
-    description: 'Cycle sources, jump to inputs 1–3, toggle SwitchDeck, or activate Draw mode system-wide.',
+    shortcut: 'Ctrl + Shift + 1–3, A',
+    description: 'Quickly access supported source and presenter controls using keyboard shortcuts.',
     href: '/docs/shortcuts/'
   }
 ];
@@ -44,22 +37,23 @@ const controls: ControlItem[] = [
 
 <section id="controls" class="controls-section" aria-labelledby="controls-heading">
   <div class="site-container">
-    <div class="controls-bar">
+    <div class="controls-bar editorial-shell">
       <div class="controls-bar-head">
-        <span class="editorial-tag">SUPPORTING CONTROLS</span>
-        <h2 id="controls-heading" class="controls-heading">Built for Live Moments</h2>
+        <div>
+          <span class="editorial-tag">QUICK PRESENTATION CONTROLS</span>
+          <h2 id="controls-heading" class="controls-heading">Ready for unexpected moments.</h2>
+          <p class="controls-lead">Important controls are available through global keyboard shortcuts, so you can respond quickly without interrupting your presentation.</p>
+        </div>
+        <a href="/docs/shortcuts/" class="controls-all-link">View All Keyboard Shortcuts →</a>
       </div>
 
       <div class="controls-grid">
         {controls.map((item) => (
           <a href={item.href} class="control-item">
             <div class="control-top">
-              <span class="control-icon">
-                <Icon name={item.icon} size={16} />
-              </span>
-              <span class="control-shortcut">{item.shortcut}</span>
+              <h3 class="control-title">{item.title}</h3>
+              <kbd class="control-shortcut">{item.shortcut}</kbd>
             </div>
-            <h3 class="control-title">{item.title}</h3>
             <p class="control-desc">{item.description}</p>
           </a>
         ))}
@@ -70,46 +64,65 @@ const controls: ControlItem[] = [
 
 <style>
   .controls-section {
-    padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.5rem, 5vw, 4rem);
-    scroll-margin-top: 96px;
+    padding: clamp(1rem, 2.5vw, 2rem) 0 clamp(2.5rem, 5vw, 4rem);
+    scroll-margin-top: 88px;
   }
 
   .controls-bar {
-    border: 1px solid var(--sc-border-base);
-    border-radius: var(--radius-sm);
-    background: rgba(22, 22, 31, 0.45);
-    overflow: hidden;
+    background: var(--sc-bg-surface);
   }
 
   .controls-bar-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    padding: 1.15rem 1.5rem;
+    gap: 0.75rem 1.5rem;
+    padding: 1.25rem 1.5rem;
     border-bottom: 1px solid var(--sc-border-subtle);
-    background: rgba(14, 14, 20, 0.55);
+    background: #101118;
   }
 
   .controls-heading {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #ededf2;
-    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.42rem, 2.1vw, 1.72rem);
+    font-weight: 450;
+    font-optical-sizing: auto;
+    color: var(--sc-text-primary);
+    margin: 0.25rem 0 0;
+  }
+
+  .controls-lead {
+    margin: 0.35rem 0 0;
+    max-width: 600px;
+    font-size: 0.89rem;
+    line-height: 1.5;
+    color: var(--sc-text-secondary);
+  }
+
+  .controls-all-link {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--sc-accent);
+  }
+
+  .controls-all-link:hover {
+    color: var(--sc-accent-hover);
   }
 
   .controls-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .control-item {
     display: flex;
     flex-direction: column;
-    padding: 1.35rem 1.4rem;
+    gap: 0.65rem;
+    padding: 1.35rem 1.45rem;
     border-right: 1px solid var(--sc-border-subtle);
-    transition: background 0.18s ease;
+    transition: background-color 0.16s ease;
   }
 
   .control-item:last-child {
@@ -117,60 +130,48 @@ const controls: ControlItem[] = [
   }
 
   .control-item:hover {
-    background: rgba(255, 121, 91, 0.04);
+    background: var(--sc-bg-surface-hover);
   }
 
   .control-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.85rem;
+    gap: 0.45rem;
   }
 
-  .control-icon {
-    width: 30px;
-    height: 30px;
-    border-radius: 5px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--sc-accent);
-    background: var(--sc-accent-soft);
-    border: 1px solid rgba(255, 121, 91, 0.22);
-    flex-shrink: 0;
+  .control-title {
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--sc-text-primary);
+    margin: 0;
   }
 
   .control-shortcut {
     font-family: var(--font-mono);
-    font-size: 0.66rem;
+    font-size: 0.68rem;
     font-weight: 600;
-    color: var(--sc-text-secondary);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 0.16rem 0.42rem;
-    border-radius: 3px;
+    color: var(--sc-text-primary);
+    background: #0d0e14;
+    border: 1px solid var(--sc-border-base);
+    border-bottom-width: 2px;
+    padding: 0.14rem 0.42rem;
+    border-radius: 4px;
     white-space: nowrap;
   }
 
-  .control-title {
-    font-family: var(--font-display);
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: #ededf2;
-    margin: 0 0 0.35rem;
-  }
-
   .control-desc {
-    font-size: 0.83rem;
-    line-height: 1.5;
+    font-size: 0.85rem;
+    line-height: 1.55;
     color: var(--sc-text-secondary);
     margin: 0;
   }
 
   @media (max-width: 1020px) {
     .controls-grid {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .control-item:nth-child(2n) {

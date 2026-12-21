@@ -10,92 +10,91 @@ import FeatureAvailability from '../../components/docs/FeatureAvailability.astro
 <DocsLayout
   slug="sources-and-output"
   whatYouLearn={[
-    'What a source is and how the visual Source Rack organizes your queue.',
-    'Every supported source category and file format in the Add Source dialog.',
-    'How to rename, inspect, refresh, activate, and remove sources safely.',
-    'How to share Presentation Output in Zoom, Google Meet, Microsoft Teams, and on projectors.'
+    'What a source is and how the Source Rack keeps your talk organized.',
+    'How to add apps, screens, cameras, PowerPoint decks, images, and videos.',
+    'How to share Presentation Output in Zoom, Google Meet, or Microsoft Teams.',
+    'How to connect SwitchCast to a projector or second TV.'
   ]}
   relatedSlugs={['first-presentation', 'powerpoint', 'switching-modes', 'troubleshooting']}
 >
-  <h2 id="what-is-a-source">What Is a Source?</h2>
+  <h2 id="what-is-a-source">What a Source Is</h2>
   <p>
-    A <strong>source</strong> is any piece of content you prepare to show your audience through SwitchCast. Preparing a source adds it to your presentation queue—it does <strong>not</strong> immediately show it on air.
+    A <strong>source</strong> is anything you want to show your audience—a browser window, a PowerPoint presentation, a webcam, a photo, a video clip, or a whole monitor. Adding a source puts it in your lineup without showing it on screen right away.
   </p>
   <p>
-    This separation lets you organize everything calmly before the meeting starts. You can inspect a card, rename its label, or queue a new browser tab mid-presentation without altering what the audience is currently watching.
+    That means you can prepare everything calmly before people join, rename items so they're easy to recognize, or add a last-minute link mid-talk without interrupting what's currently live.
   </p>
 
   <h2 id="source-rack">Using the Source Rack</h2>
   <FeatureAvailability featureId="source-rack" variant="inline" />
   <VisualGuide
     src="/illustrations/docs/source-rack.svg"
-    alt="Diagram illustrating Source Rack card states: Live in green, Selected in coral, Unavailable dimmed, and Single-click vs Activate behavior"
-    caption="Single-click selects a source privately; clicking Activate sends it to Presentation Output."
+    alt="Conceptual diagram showing Source Rack cards with green LIVE, orange SELECTED, and dimmed Unavailable states"
+    caption="Click once to select a card privately; click Activate when you're ready to show it live."
     width={680}
     height={340}
     minVersion="1.6.0"
   />
   <p>
-    In v1.6.0, the <strong>Sources</strong> page uses a visual <strong>Source Rack</strong> grid showing compact 16:9 thumbnail cards for every queued input.
+    On the <strong>Sources</strong> page, your lineup appears as a grid of preview cards called the <strong>Source Rack</strong>:
   </p>
   <ul>
-    <li><strong>Input number (top-left):</strong> Shows the source's order in the queue (<code>1</code>, <code>2</code>, <code>3</code>, …). Your first three sources match the default <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>–<kbd>3</kbd> hotkeys.</li>
-    <li><strong>LIVE badge (top-right):</strong> A green <strong>LIVE</strong> badge marks the source currently shown in <code>SwitchCast Presentation Output</code>.</li>
-    <li><strong>Unavailable badge (bottom-left):</strong> Shown at dimmed opacity if a window was closed, a camera was unplugged, or a file was moved or deleted.</li>
-    <li><strong>Card footer:</strong> Displays the source's title (or your custom label), type label (<code>Window</code>, <code>Display</code>, <code>Image</code>, <code>Video</code>, <code>PowerPoint</code>, or <code>Camera</code>), and the <strong>…</strong> actions button.</li>
-    <li><strong>Column density (2–6 per row):</strong> Use the <strong>−</strong> and <strong>+</strong> buttons next to <strong>Source Rack</strong> to adjust how many cards fit per row (default is <code>3</code>). SwitchCast saves your preference automatically. On narrower windows, columns may shrink below 2 to prevent crowding.</li>
+    <li><strong>Number (top-left):</strong> Shows the order in your lineup (<code>1</code>, <code>2</code>, <code>3</code>, …). The first three match your quick keyboard shortcuts <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>–<kbd>3</kbd>.</li>
+    <li><strong>Green LIVE badge (top-right):</strong> Marks the exact item your audience sees right now.</li>
+    <li><strong>Unavailable badge (bottom-left):</strong> Appears dimmed if an app was closed, a webcam was unplugged, or a file was moved.</li>
+    <li><strong>Card size (2–6 per row):</strong> Use the <strong>−</strong> and <strong>+</strong> buttons next to <strong>Source Rack</strong> to show bigger thumbnails or fit more cards on screen. SwitchCast remembers your choice next time you open it.</li>
   </ul>
 
-  <DocsCallout type="info" title="Selecting vs Activating">
+  <DocsCallout type="info" title="Clicking a card won't accidentally put it live">
     <p>
-      <strong>Single-clicking</strong> a card selects it so you can inspect its details or actions in the top bar—it does <strong>not</strong> change what the audience sees. Clicking <strong>Activate</strong> sends that source to <code>SwitchCast Presentation Output</code> (or follows the current <a href="/docs/switching-modes/">Switching Mode</a> if already live).
+      <strong>Single-clicking</strong> a card only highlights it so you can inspect or rename it. To actually show it to your audience, click <strong>Activate</strong>.
     </p>
   </DocsCallout>
 
-  <h2 id="adding-sources">Adding Sources by Type</h2>
+  <h2 id="adding-sources">Add Apps, Cameras, Images &amp; Videos</h2>
   <p>
-    Click <strong>Add Source</strong> in the <strong>Sources</strong> header (or the trailing tile at the end of the rack) to open the <strong>Add Source</strong> dialog. Use the category dropdown to choose a type, optionally type in <strong>Filter available sources…</strong>, select an item, and click <strong>Add to Queue</strong>. Already-queued items show a <strong>Queued</strong> badge to prevent duplicates.
+    Click <strong>Add Source</strong> in the top bar (or the <strong>+</strong> tile at the end of the rack). Pick a category, type a word in <strong>Filter available sources…</strong> if your list is long, pick your item, and click <strong>Add to Queue</strong>. Anything already in your lineup displays a <strong>Queued</strong> label so you don't add duplicates by accident.
   </p>
-  <AdvancedDetails summary="All supported source categories &amp; file extensions">
+  <AdvancedDetails summary="See all source types &amp; supported files">
     <div class="docs-table-wrap">
       <table class="docs-table">
         <thead>
           <tr>
-            <th>Category</th>
+            <th>Type</th>
             <th>How to Add</th>
-            <th>Verified Formats &amp; Notes</th>
+            <th>Good to Know</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong>Application Windows</strong></td>
-            <td>Pick any open desktop window from the list and click <strong>Add to Queue</strong>.</td>
-            <td>Leave the window open (not minimized) during capture. Uses lightweight thumbnails while queued.</td>
+            <td>Pick any open program from the list.</td>
+            <td>Keep it open (not minimized) so Windows keeps sending its picture.</td>
           </tr>
           <tr>
             <td><strong>Displays</strong></td>
-            <td>Pick a connected monitor from the list.</td>
-            <td>Shares that entire screen. Avoid choosing the monitor holding your private controls during a live call.</td>
+            <td>Pick a connected monitor.</td>
+            <td>Shows that entire screen. Best for a clean second monitor—avoid showing the screen with your private controls.</td>
           </tr>
           <tr>
             <td><strong>PowerPoint</strong></td>
-            <td>Click <strong>Import .pptx…</strong> and pick a presentation file.</td>
-            <td>Supports <code>.pptx</code> files (not legacy <code>.ppt</code>). See <a href="/docs/powerpoint/">PowerPoint Slide Control</a>.</td>
+            <td>Click <strong>Import .pptx…</strong> and choose your deck.</td>
+            <td>Uses <code>.pptx</code> files (not older <code>.ppt</code>). See <a href="/docs/powerpoint/">Show PowerPoint Slides</a>.</td>
           </tr>
           <tr>
             <td><strong>Camera</strong></td>
-            <td>Pick a connected integrated webcam, USB camera, or virtual camera.</td>
-            <td>Cameras activate only when taken live and release cleanly when you switch away or stop presenting.</td>
+            <td>Pick your webcam, USB camera, or virtual camera.</td>
+            <td>Turns on only when live and releases cleanly when you switch away.</td>
           </tr>
           <tr>
             <td><strong>Video</strong></td>
-            <td>Click <strong>Browse Video…</strong> and select a local video file.</td>
-            <td><code>.mp4</code>, <code>.m4v</code>, <code>.wmv</code>, <code>.mov</code>, <code>.avi</code>, <code>.mkv</code>.</td>
+            <td>Click <strong>Browse Video…</strong> and pick a local clip.</td>
+            <td>Supports <code>.mp4</code>, <code>.m4v</code>, <code>.wmv</code>, <code>.mov</code>, <code>.avi</code>, and <code>.mkv</code>.</td>
           </tr>
           <tr>
             <td><strong>Image</strong></td>
-            <td>Click <strong>Browse Image…</strong> and select a local image file.</td>
-            <td><code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.bmp</code>, <code>.gif</code>, <code>.webp</code>, <code>.tif</code>, <code>.tiff</code>.</td>
+            <td>Click <strong>Browse Image…</strong> and pick a picture.</td>
+            <td>Supports <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.bmp</code>, <code>.gif</code>, <code>.webp</code>, <code>.tif</code>, and <code>.tiff</code>.</td>
           </tr>
         </tbody>
       </table>
@@ -104,91 +103,91 @@ import FeatureAvailability from '../../components/docs/FeatureAvailability.astro
 
   <DocsFigure
     src="/illustrations/source-switching.svg"
-    alt="Conceptual diagram illustrating switching between queued sources inside SwitchCast"
-    caption="Queued sources wait in the rack until you activate or switch to them."
-    badge="Concept Diagram"
+    alt="Conceptual diagram showing prepared sources waiting to switch into Presentation Output"
+    caption="Everything stays queued until you're ready to show it."
+    badge="Conceptual Diagram"
     width={800}
     height={500}
   />
 
-  <h2 id="managing-queue">Renaming, Inspecting &amp; Removing Sources</h2>
-  <p>Right-click any source card or click its <strong>…</strong> button to open the source actions menu (also available as icon buttons in the selected source bar):</p>
+  <h2 id="managing-queue">Rename, Inspect &amp; Remove Items</h2>
+  <p>Right-click any card or click its <strong>…</strong> button to see quick actions:</p>
   <ul>
-    <li><strong>Activate:</strong> Starts presenting or switches to this source (shown when available and not already live).</li>
-    <li><strong>Rename label:</strong> Opens <strong>Rename Source Label</strong> so you can give a clear presenter-friendly name (for example, <em>"Q4 Demo Browser"</em>). Saving a blank label resets it to the default name.</li>
-    <li><strong>Properties:</strong> Opens <strong>Source Properties</strong> showing Display Label, Type, Status, Source ID, Details, and the file path for media or PowerPoint sources.</li>
-    <li><strong>Refresh thumbnail:</strong> Re-captures the card preview (available for Window, Image, Video, and PowerPoint sources).</li>
-    <li><strong>Remove from Queue:</strong> Removes the card from your rack. This does <strong>not</strong> delete your files or close your application windows. If the removed source is currently live, SwitchCast stops the presentation first.</li>
+    <li><strong>Activate:</strong> Starts presenting or switches your audience to this item.</li>
+    <li><strong>Rename label:</strong> Give it a clear name like <em>"Lesson Slides"</em> or <em>"Demo Browser"</em>. Saving a blank name restores the original title.</li>
+    <li><strong>Properties:</strong> Check the item's type, status, and saved file location.</li>
+    <li><strong>Refresh thumbnail:</strong> Updates the preview image if the window or slide changed.</li>
+    <li><strong>Remove from Queue:</strong> Takes the card out of SwitchCast. It <strong>never</strong> deletes your files or closes your programs. If you remove what's currently live, SwitchCast stops presenting first.</li>
   </ul>
 
-  <h2 id="presentation-output">How Presentation Output Works</h2>
+  <h2 id="presentation-output">About Presentation Output</h2>
   <p>
-    <code>SwitchCast Presentation Output</code> is a separate, borderless-friendly 16:9 canvas window (default <code>1280 × 720</code> DIPs). Keeping this single window open and shared means your audience never sees your private SwitchCast Dashboard, chat messages, file explorer, or email notifications.
+    <code>SwitchCast Presentation Output</code> is the clean 16:9 window your audience watches. Because you keep sharing that one window the entire time, your audience never sees your SwitchCast dashboard, email pop-ups, chat messages, or open folders.
   </p>
   <p>
-    If you close <code>SwitchCast Presentation Output</code> while presenting live, SwitchCast safely stops the presentation and closes floating presenter tools.
+    Closing <code>SwitchCast Presentation Output</code> while live safely ends the presentation and closes floating presenter tools.
   </p>
 
-  <h2 id="meeting-apps">Sharing in Zoom, Meet &amp; Teams</h2>
-  <p>SwitchCast works with any conferencing app that lets you share a single Windows window—no plugin or integration is required.</p>
+  <h2 id="meeting-apps">Share in Zoom, Meet &amp; Teams</h2>
+  <p>SwitchCast works with any video call app that lets you share a single window—no plugins needed.</p>
   <ol class="doc-steps">
     <li>
       <div class="doc-step-body">
-        <div class="doc-step-title">Start your presentation in SwitchCast first</div>
-        <p>Open <code>SwitchCast Presentation Output</code> and click <strong>Start Presenting</strong> so the window has live content visible.</p>
+        <div class="doc-step-title">Start presenting in SwitchCast first</div>
+        <p>Open <code>SwitchCast Presentation Output</code> and click <strong>Start Presenting</strong> so there's live content inside it.</p>
       </div>
     </li>
     <li>
       <div class="doc-step-body">
-        <div class="doc-step-title">Share the specific window in your meeting app</div>
+        <div class="doc-step-title">Pick that window in your call app</div>
         <ul>
-          <li><strong>Zoom:</strong> Click <strong>Share Screen</strong> → choose the <strong>Basic</strong> tab → select <code>SwitchCast Presentation Output</code> → click <strong>Share</strong>.</li>
-          <li><strong>Google Meet:</strong> Click <strong>Present now</strong> → choose <strong>A window</strong> → select <code>SwitchCast Presentation Output</code> → click <strong>Share</strong>.</li>
-          <li><strong>Microsoft Teams:</strong> Click <strong>Share</strong> → choose <strong>Window</strong> → select <code>SwitchCast Presentation Output</code>.</li>
+          <li><strong>Zoom:</strong> <strong>Share Screen</strong> → <strong>Basic</strong> → select <code>SwitchCast Presentation Output</code> → <strong>Share</strong>.</li>
+          <li><strong>Google Meet:</strong> <strong>Present now</strong> → <strong>A window</strong> → select <code>SwitchCast Presentation Output</code> → <strong>Share</strong>.</li>
+          <li><strong>Microsoft Teams:</strong> <strong>Share</strong> → <strong>Window</strong> → select <code>SwitchCast Presentation Output</code>.</li>
         </ul>
-        <p>Meeting app button names vary slightly by version and platform, so look for the option to share a <strong>single window</strong> rather than your full screen.</p>
+        <p>Button names vary slightly across versions—always pick a <strong>single window</strong> instead of your whole screen.</p>
       </div>
     </li>
     <li>
       <div class="doc-step-body">
-        <div class="doc-step-title">Enable system audio if playing videos or music</div>
-        <p>Check the meeting app's <strong>Share sound</strong> / <strong>Include computer sound</strong> / <strong>Share system audio</strong> option if attendees need to hear audio. See <a href="/docs/media-and-audio/#audio-routing-limits">Audio Routing Limitations</a>.</p>
+        <div class="doc-step-title">Turn on sound sharing (if needed)</div>
+        <p>If you're playing videos or music, check your call app's <strong>Share sound</strong> or <strong>Include computer sound</strong> box. See <a href="/docs/media-and-audio/#audio-routing-limits">Share Sound in Online Meetings</a>.</p>
       </div>
     </li>
   </ol>
 
-  <DocsCallout type="warning" title="Keep SwitchCast Floating Windows Out of View">
+  <DocsCallout type="warning" title="Don't share your whole desktop">
     <p>
-      If you accidentally share your <strong>entire desktop</strong> instead of <code>SwitchCast Presentation Output</code>, your audience will see the SwitchCast Dashboard, the <strong>SwitchDeck</strong> bar, the <strong>Drawing Tools</strong> toolbar, and the <strong>Music Player</strong> window because those three presenter windows are not hidden from full-display capture. Always share the <code>SwitchCast Presentation Output</code> window specifically.
+      If you accidentally share your entire screen instead of <code>SwitchCast Presentation Output</code>, your audience will see your SwitchCast controls, floating <strong>SwitchDeck</strong> bar, <strong>Drawing Tools</strong>, and <strong>Music Player</strong>. Always choose the single <code>SwitchCast Presentation Output</code> window.
     </p>
   </DocsCallout>
 
-  <h2 id="external-displays">Using Projectors &amp; External Displays</h2>
+  <h2 id="external-displays">Connect to a Projector or TV</h2>
   <FeatureAvailability featureId="external-display-automation" variant="inline" />
   <p>
-    SwitchCast includes automatic external display routing managed under <strong>Settings → Presenter</strong>:
+    Plug in your projector or TV, press <kbd>Win</kbd> + <kbd>P</kbd>, and choose <strong>Extend</strong>. SwitchCast handles the rest automatically using the options in <strong>Settings → Presenter</strong>:
   </p>
   <ul>
-    <li><strong>Auto-Detect External Display</strong> (on by default): Automatically detects connected TVs, second monitors, or projectors in Windows <strong>Extend</strong> mode and moves <code>SwitchCast Presentation Output</code> onto that screen.</li>
-    <li><strong>Automatically Fullscreen on External Display</strong> (on by default): Expands the output window to borderless fullscreen on the external display while keeping your Dashboard and SwitchDeck on your presenter screen.</li>
-    <li><strong>Preferred Presentation Display:</strong> Choose <strong>Auto (Recommended)</strong> or pick a specific monitor if you use three or more displays.</li>
+    <li><strong>Auto-Detect External Display</strong> (on by default): Automatically moves <code>SwitchCast Presentation Output</code> onto the projector or TV.</li>
+    <li><strong>Automatically Fullscreen on External Display</strong> (on by default): Fills the projector screen cleanly while leaving your controls on your laptop.</li>
+    <li><strong>Preferred Presentation Display:</strong> Leave on <strong>Auto (Recommended)</strong>, or pick a specific screen if you have three or more monitors.</li>
   </ul>
 
   <DocsFigure
     src="/illustrations/external-display.svg"
-    alt="Diagram showing SwitchCast controls on the presenter laptop screen and clean presentation output on an external projector"
-    caption="Controls stay on your laptop while clean Presentation Output moves to the projector."
-    badge="Concept Diagram"
+    alt="Conceptual diagram showing presenter controls on a laptop and clean output on a projector"
+    caption="Controls stay private on your laptop while the projector shows only the audience view."
+    badge="Conceptual Diagram"
     width={800}
     height={500}
   />
 
-  <h2 id="fullscreen">Fullscreen Output &amp; Standby</h2>
+  <h2 id="fullscreen">Fullscreen &amp; Standby Screen</h2>
   <FeatureAvailability featureId="fullscreen-output" variant="inline" />
   <p>
-    When no source is active yet, <code>SwitchCast Presentation Output</code> shows a clean <strong>Standby</strong> screen reading <em>"Ready to Present"</em> so you can open and share the window before your talk begins.
+    Before you send anything live, <code>SwitchCast Presentation Output</code> displays a neat <em>"Ready to Present"</em> standby screen so you can share it calmly before your talk begins.
   </p>
   <p>
-    To toggle borderless fullscreen manually on any display, click the <strong>Fullscreen</strong> button inside <strong>SwitchDeck → Presentation</strong>. To exit fullscreen quickly, click that button again or press <kbd>Esc</kbd> while the Presentation Output window is focused. SwitchCast keeps the same window handle alive during the transition so your meeting share never drops.
+    To fill your screen manually, click <strong>Fullscreen</strong> inside <strong>SwitchDeck → Presentation</strong>. Click it again—or press <kbd>Esc</kbd> while clicking on the output window—to exit fullscreen without dropping your meeting share.
   </p>
 </DocsLayout>
