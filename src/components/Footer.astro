@@ -40,24 +40,24 @@ const currentYear = new Date().getFullYear();
           <h2 class="nav-group-title">Product</h2>
           <ul class="nav-list">
             <li><a href="/#features" class="footer-nav-link">Features</a></li>
+            <li><a href="/#how-it-works" class="footer-nav-link">How It Works</a></li>
             <li><a href="/docs/" class="footer-nav-link">Documentation</a></li>
-            <li><a href="/#download" class="footer-nav-link download-highlight">Download</a></li>
-            <li>
-              <a href={`/releases/${releaseData.releaseTag}/`} class="footer-nav-link">
-                Releases <span class="version-tag">v{releaseData.version}</span>
-              </a>
-            </li>
-            <li><a href={releaseData.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="footer-nav-link">GitHub Repository</a></li>
+            <li><a href="/#download" class="footer-nav-link download-highlight">Get App</a></li>
           </ul>
         </div>
 
-        <!-- Group 2: Help & Community -->
+        <!-- Group 2: Releases -->
         <div class="nav-group">
-          <h2 class="nav-group-title">Help &amp; Community</h2>
+          <h2 class="nav-group-title">Releases</h2>
           <ul class="nav-list">
-            <li><a href="/docs/getting-started/" class="footer-nav-link">Getting Started</a></li>
+            <li>
+              <a href={`/releases/${releaseData.releaseTag}/`} class="footer-nav-link">
+                Latest Release <span class="version-tag">v{releaseData.version}</span>
+              </a>
+            </li>
+            <li><a href="/releases/" class="footer-nav-link">All Versions</a></li>
             <li><a href="/docs/troubleshooting/" class="footer-nav-link">Troubleshooting</a></li>
-            <li><a href="/docs/shortcuts/" class="footer-nav-link">Keyboard Shortcuts</a></li>
+            <li><a href={releaseData.sourceRepoUrl} target="_blank" rel="noopener noreferrer" class="footer-nav-link">GitHub Repository</a></li>
           </ul>
         </div>
 
@@ -98,11 +98,16 @@ const currentYear = new Date().getFullYear();
 <style>
   .site-footer {
     position: relative;
+    font-family: var(--font-sans);
     background: #050507;
     border-top: 1px solid rgba(255, 255, 255, 0.07);
     padding-top: clamp(4.5rem, 8vw, 6.5rem);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     overflow: hidden;
+  }
+
+  .site-footer :global(*) {
+    font-family: var(--font-sans);
   }
 
   .footer-container {
@@ -144,8 +149,8 @@ const currentYear = new Date().getFullYear();
 
   .brand-title {
     font-family: var(--font-sans);
-    font-size: 1.14rem;
-    font-weight: 600;
+    font-size: 1.22rem;
+    font-weight: 700;
     letter-spacing: -0.02em;
     color: #ffffff;
   }
@@ -168,8 +173,9 @@ const currentYear = new Date().getFullYear();
   }
 
   .creator-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.68rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     opacity: 0.75;
@@ -209,7 +215,7 @@ const currentYear = new Date().getFullYear();
   }
 
   .nav-group-title {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -251,7 +257,7 @@ const currentYear = new Date().getFullYear();
   }
 
   .version-tag {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.68rem;
     font-weight: 600;
     color: var(--sc-accent);
@@ -297,13 +303,14 @@ const currentYear = new Date().getFullYear();
   }
 
   .platform-indicator {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 500;
     color: var(--sc-text-tertiary);
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
   }
 
-  /* --- Oversized Background Wordmark --- */
+  /* --- Oversized Background Wordmark (Sans-Serif Signature) --- */
   .footer-wordmark-wrapper {
     position: relative;
     width: 100%;
@@ -319,14 +326,13 @@ const currentYear = new Date().getFullYear();
   }
 
   .oversized-wordmark {
-    font-family: var(--font-display);
-    font-size: clamp(4.8rem, 15.2vw, 15.5rem);
-    font-weight: 400;
-    font-optical-sizing: auto;
-    letter-spacing: -0.028em;
+    font-family: var(--font-sans);
+    font-size: clamp(5.5rem, 17.5vw, 18.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
     text-transform: uppercase;
     white-space: nowrap;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 122, 89, 0.035) 70%, transparent 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 122, 89, 0.035) 70%, transparent 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: block;
@@ -376,7 +382,7 @@ const currentYear = new Date().getFullYear();
     }
 
     .oversized-wordmark {
-      font-size: clamp(4rem, 16vw, 7.5rem);
+      font-size: clamp(3.3rem, 15.2vw, 7.5rem);
       transform: translateY(8%);
     }
   }

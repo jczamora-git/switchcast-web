@@ -384,6 +384,33 @@ select:focus-visible,
   border-color: var(--sc-border-strong);
 }
 
+/* Subtle Architectural Background Grid Overlay (Homepage Only) */
+.bg-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(100%, 1050px);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 70% 58% at 50% 28%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 58% at 50% 28%, #000 55%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.home-main {
+  position: relative;
+  overflow-x: clip;
+}
+
+.home-main > section {
+  position: relative;
+  z-index: 1;
+}
+
 /* ==========================================================================
    ARCHITECTURAL EDITORIAL SHELL & HAIRLINE SYSTEM
    ========================================================================== */
