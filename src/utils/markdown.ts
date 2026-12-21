@@ -43,7 +43,7 @@ function formatInline(text: string): string {
   return result;
 }
 
-export function renderMarkdown(markdown: string): string {
+export function renderMarkdown(markdown: string, options: { skipH1?: boolean } = {}): string {
   if (!markdown) return '';
 
   const lines = markdown.split(/\r?\n/);
@@ -161,6 +161,9 @@ export function renderMarkdown(markdown: string): string {
       const match = trimmed.match(/^(#{1,6})\s+(.*)$/);
       if (match) {
         const level = match[1].length;
+        if (level === 1 && options.skipH1) {
+          continue;
+        }
         const text = match[2];
         html.push(`<h${level} class="release-heading h${level}">${formatInline(text)}</h${level}>`);
         continue;
@@ -203,5 +206,8 @@ export function renderMarkdown(markdown: string): string {
     html.push(`<pre class="code-block"><code>${escapeHtml(codeBlockContent.join('\n'))}</code></pre>`);
   }
 
-  return html.join('\n');
+  const rendered = html.join('\n');
+  return options.skipH1
+    ? rendered.replace(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi, '')
+    : rendered;
 }

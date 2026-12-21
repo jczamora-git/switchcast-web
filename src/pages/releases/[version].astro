@@ -46,7 +46,7 @@ const pageDescription = fullDesc.length > 155
 // Canonical URL is strictly the 'v' tagged route with trailing slash
 const canonicalUrl = getCanonicalUrl(`/releases/${release.tag}`);
 
-const formattedNotesHtml = renderMarkdown(release.releaseNotes);
+const formattedNotesHtml = renderMarkdown(release.releaseNotes, { skipH1: true });
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -680,10 +680,6 @@ if (!isAlias && release.downloadable && release.package?.downloadUrl) {
     margin-top: 2.25rem;
     margin-bottom: 1rem;
     line-height: 1.15;
-  }
-
-  .notes-content :global(.h1) {
-    display: none; /* Title already displayed in header */
   }
 
   .notes-content :global(.h2) {
