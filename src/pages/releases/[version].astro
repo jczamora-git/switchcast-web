@@ -36,7 +36,7 @@ const { release, isAlias = false } = Astro.props;
 
 const isInstaller = Boolean(release.package?.name?.endsWith('.exe'));
 
-const pageTitle = `SwitchCast v${release.version} — Download & Release Notes`;
+const pageTitle = `SwitchCast v${release.version} – Release Notes`;
 const baseSummary = release.summary || 'Release notes, changelog details, and SHA-256 verification.';
 const fullDesc = `Download SwitchCast v${release.version} for Windows. ${baseSummary}`;
 const pageDescription = fullDesc.length > 155 
@@ -80,8 +80,8 @@ if (!isAlias && release.downloadable && release.package?.downloadUrl) {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "SwitchCast",
-    "operatingSystem": "Windows 10 (1809+), Windows 11",
-    "applicationCategory": "BusinessApplication, MultimediaApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "PresentationApplication",
     "softwareVersion": release.version,
     ...(isoPublished ? { "datePublished": isoPublished } : {}),
     "fileSize": release.package.size,

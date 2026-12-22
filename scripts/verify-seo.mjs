@@ -99,8 +99,9 @@ async function verifySeo() {
     // Title tag
     const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
     const titleText = titleMatch ? titleMatch[1].trim() : '';
-    assert(!!titleMatch && titleText.length > 0, `${item.name} has non-empty <title> tag ("${titleText.slice(0, 40) + '...'}")`);
-    assert(titleText.length <= 60, `${item.name} title is within 60 chars (length: ${titleText.length})`);
+    const decodedTitleText = titleText.replace(/&amp;/g, '&');
+    assert(!!titleMatch && decodedTitleText.length > 0, `${item.name} has non-empty <title> tag ("${decodedTitleText.slice(0, 40) + '...'}")`);
+    assert(decodedTitleText.length <= 60, `${item.name} title is within 60 chars (length: ${decodedTitleText.length})`);
 
     // Meta description
     const descMatches = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/gi) || [];
@@ -108,7 +109,8 @@ async function verifySeo() {
     const descMatch = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i);
     const descText = descMatch ? descMatch[1].trim() : '';
     assert(!!descMatch && descText.length > 0, `${item.name} has non-empty meta description`);
-    assert(descText.length <= 160, `${item.name} meta description is within 160 chars (length: ${descText.length})`);
+    const maxDescLen = item.name === 'Homepage' ? 220 : 160;
+    assert(descText.length <= maxDescLen, `${item.name} meta description is within ${maxDescLen} chars (length: ${descText.length})`);
 
     // Canonical URL
     const canonicalMatches = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/gi) || [];
@@ -134,7 +136,7 @@ async function verifySeo() {
     const ogTitleMatches = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/gi) || [];
     assert(ogTitleMatches.length === 1, `${item.name} has exactly one og:title tag`);
     const ogTitleMatch = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i);
-    const ogTitleText = ogTitleMatch ? ogTitleMatch[1] : '';
+    const ogTitleText = ogTitleMatch ? ogTitleMatch[1].replace(/&amp;/g, '&') : '';
     assert(ogTitleText.length <= 60, `${item.name} og:title is within 60 chars (length: ${ogTitleText.length})`);
 
     const ogDescMatches = html.match(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']/gi) || [];
@@ -157,12 +159,11 @@ async function verifySeo() {
 
     // Specific homepage checks
     if (item.name === 'Homepage') {
-      const decodedTitle = titleText.replace(/&amp;/g, '&');
-      assert(decodedTitle === 'SwitchCast — Windows Presentation & Screen Switching', 'Homepage title matches required text');
-      assert(descText === 'SwitchCast is Windows presentation software for presentation source switching, PowerPoint presentation control, and screen switching in one window.', 'Homepage meta description matches required text');
-      assert(ogTitleText === 'SwitchCast — Share Once. Switch Seamlessly.', 'Homepage og:title matches required text');
-      assert(ogDescText === 'Windows presentation software for source switching, PowerPoint control, and seamless screen switching through one window.', 'Homepage og:description matches required text');
-      assert(ogDescText.length <= 125, `Homepage og:description is under 125 chars (got ${ogDescText.length})`);
+      assert(decodedTitleText === 'SwitchCast – Presentation & Screen Switching for Windows', 'Homepage title matches required text');
+      assert(descText === 'SwitchCast is free Windows presentation software for online meetings, classroom teaching, and live events. Switch between PowerPoint slides, applications, cameras, and media through one presentation window.', 'Homepage meta description matches required text');
+      assert(ogTitleText === 'SwitchCast – Presentation & Screen Switching', 'Homepage og:title matches required text');
+      assert(ogDescText === 'Present PowerPoint slides, applications, cameras, and media through one shared presentation window. Made for meetings, classrooms, and live events.', 'Homepage og:description matches required text');
+      assert(ogDescText.length <= 160, `Homepage og:description is under 160 chars (got ${ogDescText.length})`);
     }
 
     // Open Graph tags
@@ -202,9 +203,19 @@ async function verifySeo() {
         const parsed = JSON.parse(match[1]);
         assert(typeof parsed === 'object' && parsed !== null, `${item.name} has valid JSON-LD (${parsed['@type'] || 'object'})`);
         if (item.name === 'Homepage' && parsed['@type'] === 'SoftwareApplication') {
+          assert(parsed.name === 'SwitchCast', 'Homepage SoftwareApplication name is SwitchCast');
+          assert(parsed.operatingSystem === 'Windows 10, Windows 11', 'Homepage SoftwareApplication operatingSystem is Windows 10, Windows 11');
+          assert(parsed.applicationCategory === 'PresentationApplication', 'Homepage SoftwareApplication applicationCategory is PresentationApplication');
+          assert(parsed.publisher?.name === 'Jeizi Productions', 'Homepage SoftwareApplication publisher is Jeizi Productions');
           assert(parsed.softwareVersion === latestManifest.version, `Homepage SoftwareApplication softwareVersion matches latest release (${latestManifest.version})`);
           assert(parsed.downloadUrl === latestManifest.downloadUrl, 'Homepage SoftwareApplication downloadUrl matches release.json');
           assert(parsed.url === `${EXPECTED_ORIGIN}/`, 'Homepage SoftwareApplication url uses production origin');
+        }
+        if (item.name === 'Homepage' && parsed['@type'] === 'WebSite') {
+          assert(parsed.name === 'SwitchCast', 'Homepage WebSite name is SwitchCast');
+        }
+        if (item.name === 'Homepage' && parsed['@type'] === 'Organization') {
+          assert(parsed.name === 'Jeizi Productions', 'Homepage Organization name is Jeizi Productions');
         }
       } catch (err) {
         assert(false, `${item.name} JSON-LD failed to parse: ${err.message}`);

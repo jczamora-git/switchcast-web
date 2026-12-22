@@ -9,25 +9,26 @@ export const SITE_CONFIG = {
   // Production site URL (strictly absolute, no trailing slash on origin)
   origin: 'https://switchcast.jeiziproductions.com',
   siteName: 'SwitchCast',
+  descriptiveName: 'SwitchCast – Presentation & Screen Switching',
   
-  // Primary SEO Metadata (Concise & Optimized for SERP)
-  defaultTitle: 'SwitchCast — Windows Presentation & Screen Switching',
-  defaultDescription: 'SwitchCast is Windows presentation software for presentation source switching, PowerPoint presentation control, and screen switching in one window.',
+  // Primary SEO Metadata
+  defaultTitle: 'SwitchCast – Presentation & Screen Switching for Windows',
+  defaultDescription: 'SwitchCast is free Windows presentation software for online meetings, classroom teaching, and live events. Switch between PowerPoint slides, applications, cameras, and media through one presentation window.',
   
-  // Open Graph Social Preview (Concise, punchy messaging for Facebook / LinkedIn)
-  ogTitle: 'SwitchCast — Share Once. Switch Seamlessly.',
-  ogDescription: 'Windows presentation software for source switching, PowerPoint control, and seamless screen switching through one window.',
+  // Open Graph Social Preview
+  ogTitle: 'SwitchCast – Presentation & Screen Switching',
+  ogDescription: 'Present PowerPoint slides, applications, cameras, and media through one shared presentation window. Made for meetings, classrooms, and live events.',
   
   // Twitter / X Card Metadata
-  twitterTitle: 'SwitchCast — Share Once. Switch Seamlessly.',
-  twitterDescription: 'Windows presentation software for source switching, PowerPoint control, and seamless screen switching through one window.',
+  twitterTitle: 'SwitchCast – Presentation & Screen Switching',
+  twitterDescription: 'Present PowerPoint slides, applications, cameras, and media through one shared presentation window. Made for meetings, classrooms, and live events.',
   
   ogImage: {
     url: 'https://switchcast.jeiziproductions.com/og-switchcast.png',
     width: 1200,
     height: 630,
     type: 'image/png',
-    alt: 'SwitchCast — Windows Presentation & Screen Switching Software'
+    alt: 'SwitchCast – Presentation & Screen Switching for Windows'
   },
   twitter: {
     card: 'summary_large_image' as const

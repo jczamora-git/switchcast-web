@@ -22,9 +22,10 @@ const softwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "SwitchCast",
-  "operatingSystem": "Windows 10 (1809+), Windows 11",
+  "description": "A free Windows presentation and screen-switching application for online meetings, classroom teaching, projector presentations, and live events.",
+  "operatingSystem": "Windows 10, Windows 11",
   "softwareRequirements": releaseData.minWindowsVersion,
-  "applicationCategory": "BusinessApplication, MultimediaApplication",
+  "applicationCategory": "PresentationApplication",
   "softwareVersion": releaseData.version,
   ...(releaseIsoDate ? { "dateModified": releaseIsoDate } : {}),
   "fileSize": releaseData.packageSize,
@@ -46,14 +47,14 @@ const softwareSchema = {
     "@type": "Organization",
     "name": SITE_CONFIG.publisher.name,
     "url": SITE_CONFIG.publisher.url
-  },
-  "description": pageDescription
+  }
 };
 
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": SITE_CONFIG.siteName,
+  "description": `${SITE_CONFIG.descriptiveName} — free Windows presentation software by ${SITE_CONFIG.publisher.name}.`,
   "url": canonicalUrl,
   "inLanguage": "en",
   "publisher": {
